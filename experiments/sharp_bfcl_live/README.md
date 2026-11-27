@@ -11,7 +11,7 @@ Layout:
 - `tests/`, `pytest.ini`: CPU tests.
 - Not in this folder: wavs, N-best files, generations and model weights (external data root below).
 
-This folder is committed. Under `results/`, only the files the thesis cites are tracked (listed by path in the root `.gitignore`); the rest stays git-ignored by `**/results/*`.
+This folder is committed. The shipped `results/` files are committed; large artifacts (wavs, N-best, indexes, generations, logs) are not included.
 
 ## Environments
 

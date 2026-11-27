@@ -26,12 +26,12 @@ The two method chapters have their own repositories. This repository does not co
 | Section 4.5.5, held-out evaluation (SHARP on spoken BFCL v3 live) | `experiments/sharp_bfcl_live/` |
 | Appendix A, reproduction of tables and figures | `scripts/` and `results/` |
 
-`results/snapshot/` holds the cited numbers of chapters 3 and 4 (copied from the two companion repositories; `results/snapshot/MANIFEST.tsv` records each file's SHA-256 and the table or figure that cites it). Its path columns name locations in the author's private research repository, not in this one.
+`results/snapshot/` holds the cited numbers of chapters 3 and 4 (copied from the two companion repositories; `results/snapshot/MANIFEST.tsv` records each file's SHA-256 and the table or figure that cites it; a few files have two rows, where the later row records post-freeze drift of the original in the companion repository, and the shipped file is the row whose hash matches). Its path columns name locations in the author's private research repository, not in this one.
 
 ## Quick start
 
 ```bash
-python3 -m pip install matplotlib numpy      # only for the figure scripts
+python3 -m pip install matplotlib==3.10.9 numpy   # only for the figure scripts; the committed figures/*.pdf were made with 3.10.9 (other versions differ byte-wise)
 python3 scripts/reproduce_tables.py          # recompute the 17 numeric tables from results/snapshot (no external repo needed)
 python3 scripts/reproduce_all.py             # the same, through the runner
 ```
@@ -49,7 +49,7 @@ python3 scripts/make_ch2_figure.py           # no external input
 python3 scripts/reproduce_all.py --full      # tables + figures + audit (the audit needs paper/chapters/*.tex, not included)
 ```
 
-Without `PMC_ROOT` / `SHARP_ROOT` these scripts stop with a message that says which variable is missing. Figures are written to `figures/` (override with `THESIS_FIGURES_OUT`).
+Without `PMC_ROOT` / `SHARP_ROOT` these scripts stop with a message that says which variable is missing. Figures are written to `figures/` (override with `THESIS_FIGURES_OUT`). `figures/` holds the six reference PDFs the three `make_*` scripts write. `reproduce_all.py --full` regenerates each script's figures in a temporary directory and compares them byte-for-byte with `figures/` (MATCH / DIFFERS); running a `make_*` script directly overwrites `figures/`, and `git diff` then shows any difference.
 
 Experiment test suites (details and run order in each experiment's README). Two caveats, both verified: some tests call `git rev-parse HEAD`, so run them inside a git checkout; and `tests/common/test_colab_bundle.py::test_the_unpacked_bundle_builds_the_same_prompts_as_the_working_tree` strips `SHARP_ROOT` from the environment and relies on the monorepo default (`<parent of this repo>/icassp2027/current/sharp_slu`), so it fails in this standalone layout (458 of 459 pass in `tests/common`) unless that path exists.
 

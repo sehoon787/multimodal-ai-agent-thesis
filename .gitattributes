@@ -1,0 +1,2 @@
+# keep snapshot bytes exactly as MANIFEST.tsv records them (no EOL conversion)
+results/snapshot/** -text

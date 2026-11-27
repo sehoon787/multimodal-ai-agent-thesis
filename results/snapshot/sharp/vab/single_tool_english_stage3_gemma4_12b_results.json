@@ -1,0 +1,162 @@
+{
+  "provenance": {
+    "script": "scripts/vab_stage3_gpu.py",
+    "argv": [
+      "scripts/vab_stage3_gpu.py",
+      "--a-out",
+      "results/vab/gpu_outputs/out_gemma4_12b.jsonl",
+      "--b-out",
+      "results/vab/gpu_outputs/out_vab_b_gemma4_12b.jsonl",
+      "--model-id",
+      "google/gemma-4-12B-it",
+      "--arm",
+      "gemma4_12b"
+    ],
+    "track": "single_tool_english",
+    "arm": "gemma4_12b",
+    "model_id": "google/gemma-4-12B-it",
+    "device": "colab-a100 (batch, external)",
+    "generation": "GPU batch (scripts/vab_colab_batch.py), greedy do_sample=False",
+    "enable_thinking": false,
+    "git_rev": "1363c281",
+    "n": 400,
+    "n_b_escalation_outputs_used": 211,
+    "scoring": "deterministic AST exact-match, strict+fuzzy; NO LLM-as-judge",
+    "prompt_note": "A = VAB instruction verbatim ({functions} filled) + 1-best; B escalation = 5 transcripts + signature + baseline call"
+  },
+  "prestated_bars": {
+    "break_even_precision_at_edit": 0.5,
+    "note": "0.5 is a-priori symmetric (pre-registered); empirical p*=L/(G+L) reported alongside under edit_precision"
+  },
+  "n": 400,
+  "escalation": {
+    "n": 211,
+    "rate": 0.5275,
+    "extra_llm_calls": 211
+  },
+  "escalated_A_profile": {
+    "n_escalated": 211,
+    "A_wrong_fixable": 98,
+    "A_right_at_risk": 113
+  },
+  "metrics": {
+    "strict": {
+      "a": {
+        "tool_selection_acc": 0.99,
+        "arg_acc_all": 0.831609,
+        "arg_acc_excl_boolfloat": 0.85406,
+        "whole_call_acc_all": 0.6525,
+        "whole_call_acc_excl_boolfloat": 0.715
+      },
+      "b": {
+        "tool_selection_acc": 0.9925,
+        "arg_acc_all": 0.853246,
+        "arg_acc_excl_boolfloat": 0.872559,
+        "whole_call_acc_all": 0.6875,
+        "whole_call_acc_excl_boolfloat": 0.7475
+      },
+      "bootstrap_whole_call_all": {
+        "point": 0.035,
+        "lo": 0.0175,
+        "hi": 0.055,
+        "excludes_0": true,
+        "draws": 2000,
+        "seed": 42,
+        "n": 400
+      },
+      "bootstrap_whole_call_excl_boolfloat": {
+        "point": 0.0325,
+        "lo": 0.015,
+        "hi": 0.05,
+        "excludes_0": true,
+        "draws": 2000,
+        "seed": 42,
+        "n": 400
+      }
+    },
+    "fuzzy": {
+      "a": {
+        "tool_selection_acc": 0.99,
+        "arg_acc_all": 0.831609,
+        "arg_acc_excl_boolfloat": 0.85406,
+        "whole_call_acc_all": 0.6525,
+        "whole_call_acc_excl_boolfloat": 0.715
+      },
+      "b": {
+        "tool_selection_acc": 0.9925,
+        "arg_acc_all": 0.853246,
+        "arg_acc_excl_boolfloat": 0.872559,
+        "whole_call_acc_all": 0.6875,
+        "whole_call_acc_excl_boolfloat": 0.7475
+      },
+      "bootstrap_whole_call_all": {
+        "point": 0.035,
+        "lo": 0.0175,
+        "hi": 0.055,
+        "excludes_0": true,
+        "draws": 2000,
+        "seed": 42,
+        "n": 400
+      },
+      "bootstrap_whole_call_excl_boolfloat": {
+        "point": 0.0325,
+        "lo": 0.015,
+        "hi": 0.05,
+        "excludes_0": true,
+        "draws": 2000,
+        "seed": 42,
+        "n": 400
+      }
+    }
+  },
+  "movement_per_argument": {
+    "strict": {
+      "helped": 24,
+      "hurt": 1,
+      "neutral": 1038,
+      "net": 23
+    },
+    "fuzzy": {
+      "helped": 24,
+      "hurt": 1,
+      "neutral": 1038,
+      "net": 23
+    }
+  },
+  "edit_precision": {
+    "strict": {
+      "fixes": 15,
+      "breaks": 1,
+      "outcome_changing_edits": 16,
+      "precision_at_edit": 0.9375,
+      "prereg_break_even": 0.5,
+      "clears_prereg": true,
+      "empirical": {
+        "mean_gain_G": 1.2632,
+        "mean_loss_L": 1.0,
+        "p_star_empirical": 0.44186,
+        "n_beneficial": 19,
+        "n_harmful": 1,
+        "observed_arg_edit_precision": 0.95,
+        "clears_empirical": true
+      }
+    },
+    "fuzzy": {
+      "fixes": 15,
+      "breaks": 1,
+      "outcome_changing_edits": 16,
+      "precision_at_edit": 0.9375,
+      "prereg_break_even": 0.5,
+      "clears_prereg": true,
+      "empirical": {
+        "mean_gain_G": 1.2632,
+        "mean_loss_L": 1.0,
+        "p_star_empirical": 0.44186,
+        "n_beneficial": 19,
+        "n_harmful": 1,
+        "observed_arg_edit_precision": 0.95,
+        "clears_empirical": true
+      }
+    }
+  }
+}

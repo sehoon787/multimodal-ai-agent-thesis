@@ -1,0 +1,1031 @@
+{
+  "provenance": {
+    "script": "scripts/analysis/holm_correction_table1.py",
+    "command": "python3 scripts/analysis/holm_correction_table1.py",
+    "inputs": "committed stage-3 result JSONs + per-item outcomes: results/sources/vab/single_tool_english_stage3_<arm>_per_utt.csv (VAB) and a deterministic replay of scripts/{bfcl,a2t}_stage3.py scoring over the frozen results/{bfcl,a2t}/gpu_outputs/*.jsonl (BFCL, A2T)",
+    "arm_mapping_source": "each result JSON's own provenance.argv (mirrored in docs/PAPER_RESULT_PROVENANCE.md, 'Table 1 (5-model board, per cell)')",
+    "gpu": "none -- read-back + deterministic re-scoring, no new inference",
+    "method": "paired per-utterance percentile bootstrap (src/experiments/vab.bootstrap_delta's exact RNG stream), two-sided p = 2*min(P(delta*<=0), P(delta*>=0)); Holm-Bonferroni step-down over the family",
+    "draws": 2000,
+    "seed": 42,
+    "alpha": 0.05,
+    "family_size": 20,
+    "git_rev": "7dddd8cc",
+    "consistency_checks_passed": [
+      "recomputed bootstrap_delta == committed CI block, all 20 comparisons",
+      "committed CI-excludes-zero == (p_raw < 0.05), all 20 comparisons"
+    ]
+  },
+  "family_definition": {
+    "included": "20 model x axis deltas: 5 models x {VAB whole, BFCL-simple, BFCL-irrelevance, A2T EM} -- every starred-eligible cell of Table 1",
+    "excluded": "A2T Slot-F1 (5 cells): Table 1 reports point values only, no CI and no committed per-utterance bootstrap, so there is no p-value to correct and no significance claim attached to that column",
+    "scope_note": "This corrects the Table 1 family only. Table 2's boundary tests and the ablations are separate families and are NOT pooled in here -- pooling them would change every adjusted p in this file."
+  },
+  "headline": {
+    "n_comparisons": 20,
+    "n_starred_in_table1": 15,
+    "n_starred_surviving_holm": 15,
+    "n_starred_losing_significance": 0,
+    "lost": [],
+    "gained": [],
+    "statement": "15 of the 15 stars in Table 1 survive Holm-Bonferroni at alpha=0.05 over the family of 20 model x axis comparisons."
+  },
+  "family_size_sensitivity": {
+    "assumption": "any comparison pooled into the family beyond the current 20 is less significant than the star being tested (keeps its Holm rank) -- the most paper-favourable assumption, so these are UPPER bounds",
+    "per_star": [
+      {
+        "model": "Qwen3.5-9B",
+        "axis": "VAB whole",
+        "holm_rank": 1,
+        "p_used": 0.00011,
+        "p_basis": "200000-draw check",
+        "max_family_size_still_surviving": 454,
+        "note": null
+      },
+      {
+        "model": "Gemma-4-12B",
+        "axis": "VAB whole",
+        "holm_rank": 2,
+        "p_used": 4e-05,
+        "p_basis": "200000-draw check",
+        "max_family_size_still_surviving": 1250,
+        "note": null
+      },
+      {
+        "model": "Gemma-4-E4B",
+        "axis": "VAB whole",
+        "holm_rank": 3,
+        "p_used": 2e-05,
+        "p_basis": "200000-draw check",
+        "max_family_size_still_surviving": 2501,
+        "note": null
+      },
+      {
+        "model": "Qwen3.5-0.8B",
+        "axis": "VAB whole",
+        "holm_rank": 14,
+        "p_used": 0.003,
+        "p_basis": "2000-draw",
+        "max_family_size_still_surviving": 29,
+        "note": null
+      },
+      {
+        "model": "Qwen3.5-9B",
+        "axis": "BFCL-simple",
+        "holm_rank": 4,
+        "p_used": 7e-05,
+        "p_basis": "200000-draw check",
+        "max_family_size_still_surviving": 717,
+        "note": null
+      },
+      {
+        "model": "Gemma-4-12B",
+        "axis": "BFCL-simple",
+        "holm_rank": 5,
+        "p_used": 2e-05,
+        "p_basis": "200000-draw check",
+        "max_family_size_still_surviving": 2503,
+        "note": null
+      },
+      {
+        "model": "Gemma-4-E4B",
+        "axis": "BFCL-simple",
+        "holm_rank": 6,
+        "p_used": 0.0,
+        "p_basis": "200000-draw check",
+        "max_family_size_still_surviving": null,
+        "note": "p below both bootstrap resolutions -- no finite bound measured"
+      },
+      {
+        "model": "Qwen3.5-0.8B",
+        "axis": "BFCL-simple",
+        "holm_rank": 7,
+        "p_used": 0.00165,
+        "p_basis": "200000-draw check",
+        "max_family_size_still_surviving": 36,
+        "note": null
+      },
+      {
+        "model": "Qwen3.5-9B",
+        "axis": "BFCL-irrel",
+        "holm_rank": 8,
+        "p_used": 0.0,
+        "p_basis": "200000-draw check",
+        "max_family_size_still_surviving": null,
+        "note": "p below both bootstrap resolutions -- no finite bound measured"
+      },
+      {
+        "model": "Gemma-4-E4B",
+        "axis": "BFCL-irrel",
+        "holm_rank": 9,
+        "p_used": 0.0,
+        "p_basis": "200000-draw check",
+        "max_family_size_still_surviving": null,
+        "note": "p below both bootstrap resolutions -- no finite bound measured"
+      },
+      {
+        "model": "Qwen3.5-9B",
+        "axis": "A2T EM",
+        "holm_rank": 15,
+        "p_used": 0.007,
+        "p_basis": "2000-draw",
+        "max_family_size_still_surviving": 21,
+        "note": null
+      },
+      {
+        "model": "Llama-3.2-3B",
+        "axis": "A2T EM",
+        "holm_rank": 13,
+        "p_used": 0.002,
+        "p_basis": "2000-draw",
+        "max_family_size_still_surviving": 36,
+        "note": null
+      },
+      {
+        "model": "Gemma-4-12B",
+        "axis": "A2T EM",
+        "holm_rank": 12,
+        "p_used": 0.001,
+        "p_basis": "2000-draw",
+        "max_family_size_still_surviving": 60,
+        "note": null
+      },
+      {
+        "model": "Gemma-4-E4B",
+        "axis": "A2T EM",
+        "holm_rank": 10,
+        "p_used": 3e-05,
+        "p_basis": "200000-draw check",
+        "max_family_size_still_surviving": 1675,
+        "note": null
+      },
+      {
+        "model": "Qwen3.5-0.8B",
+        "axis": "A2T EM",
+        "holm_rank": 11,
+        "p_used": 0.0,
+        "p_basis": "200000-draw check",
+        "max_family_size_still_surviving": null,
+        "note": "p below both bootstrap resolutions -- no finite bound measured"
+      }
+    ],
+    "binding_star": "Qwen3.5-9B / A2T EM",
+    "max_family_size_all_stars_survive": 21,
+    "interpretation": "All 15 stars survive Holm only while the corrected family stays at or below 21 comparisons. The binding case is Qwen3.5-9B / A2T EM. Pooling Table 2's boundary tests or the ablations into the SAME family would push past that and cost that star -- which is why the family is declared as Table 1 only, and why that declaration has to be stated in the paper rather than left implicit."
+  },
+  "comparisons": [
+    {
+      "model": "Qwen3.5-9B",
+      "axis": "VAB whole",
+      "starred_in_table1": true,
+      "n": 400,
+      "delta_orientation": "B-A",
+      "delta_point": 0.035,
+      "ci95": [
+        0.0175,
+        0.055
+      ],
+      "ci_excludes_zero": true,
+      "p_raw": 0.0,
+      "p_raw_display": "<0.001",
+      "bootstrap_replicates_le_0": 0,
+      "bootstrap_replicates_ge_0": 2000,
+      "adopted_config_argv": [
+        "scripts/vab_stage3_gpu.py",
+        "--a-out",
+        "results/vab/gpu_outputs/out_qwen35_9b.jsonl",
+        "--b-out",
+        "results/vab/gpu_outputs/out_qwen35_9b_escalation.jsonl",
+        "--model-id",
+        "Qwen/Qwen3.5-9B",
+        "--arm",
+        "qwen35_9b"
+      ],
+      "result_json": "results/sources/vab/single_tool_english_stage3_qwen35_9b_results.json",
+      "ci_field": "metrics.strict.bootstrap_whole_call_all",
+      "ci_reproduced_from_per_item": true,
+      "resolution_check": {
+        "draws": 200000,
+        "rng": "numpy default_rng(42)",
+        "p_raw": 0.00011,
+        "resolution": 1e-05
+      },
+      "holm_rank": 1,
+      "holm_threshold": 0.0025,
+      "p_holm": 0.0,
+      "survives_holm": true
+    },
+    {
+      "model": "Gemma-4-12B",
+      "axis": "VAB whole",
+      "starred_in_table1": true,
+      "n": 400,
+      "delta_orientation": "B-A",
+      "delta_point": 0.035,
+      "ci95": [
+        0.0175,
+        0.055
+      ],
+      "ci_excludes_zero": true,
+      "p_raw": 0.0,
+      "p_raw_display": "<0.001",
+      "bootstrap_replicates_le_0": 0,
+      "bootstrap_replicates_ge_0": 2000,
+      "adopted_config_argv": [
+        "scripts/vab_stage3_gpu.py",
+        "--a-out",
+        "results/vab/gpu_outputs/out_gemma4_12b.jsonl",
+        "--b-out",
+        "results/vab/gpu_outputs/out_vab_b_gemma4_12b.jsonl",
+        "--model-id",
+        "google/gemma-4-12B-it",
+        "--arm",
+        "gemma4_12b"
+      ],
+      "result_json": "results/sources/vab/single_tool_english_stage3_gemma4_12b_results.json",
+      "ci_field": "metrics.strict.bootstrap_whole_call_all",
+      "ci_reproduced_from_per_item": true,
+      "resolution_check": {
+        "draws": 200000,
+        "rng": "numpy default_rng(42)",
+        "p_raw": 4e-05,
+        "resolution": 1e-05
+      },
+      "holm_rank": 2,
+      "holm_threshold": 0.002631578947368421,
+      "p_holm": 0.0,
+      "survives_holm": true
+    },
+    {
+      "model": "Gemma-4-E4B",
+      "axis": "VAB whole",
+      "starred_in_table1": true,
+      "n": 400,
+      "delta_orientation": "B-A",
+      "delta_point": 0.0625,
+      "ci95": [
+        0.0325,
+        0.0925
+      ],
+      "ci_excludes_zero": true,
+      "p_raw": 0.0,
+      "p_raw_display": "<0.001",
+      "bootstrap_replicates_le_0": 0,
+      "bootstrap_replicates_ge_0": 2000,
+      "adopted_config_argv": [
+        "scripts/vab_stage3_gpu.py",
+        "--a-out",
+        "results/vab/gpu_outputs/out_gemma4_e4b.jsonl",
+        "--b-out",
+        "results/vab/gpu_outputs/out_vab_b_gemma4_e4b.jsonl",
+        "--model-id",
+        "google/gemma-4-E4B-it",
+        "--arm",
+        "gemma4_e4b"
+      ],
+      "result_json": "results/sources/vab/single_tool_english_stage3_gemma4_e4b_results.json",
+      "ci_field": "metrics.strict.bootstrap_whole_call_all",
+      "ci_reproduced_from_per_item": true,
+      "resolution_check": {
+        "draws": 200000,
+        "rng": "numpy default_rng(42)",
+        "p_raw": 2e-05,
+        "resolution": 1e-05
+      },
+      "holm_rank": 3,
+      "holm_threshold": 0.002777777777777778,
+      "p_holm": 0.0,
+      "survives_holm": true
+    },
+    {
+      "model": "Qwen3.5-9B",
+      "axis": "BFCL-simple",
+      "starred_in_table1": true,
+      "n": 400,
+      "delta_orientation": "B-A",
+      "delta_point": 0.04,
+      "ci95": [
+        0.02,
+        0.0625
+      ],
+      "ci_excludes_zero": true,
+      "p_raw": 0.0,
+      "p_raw_display": "<0.001",
+      "bootstrap_replicates_le_0": 0,
+      "bootstrap_replicates_ge_0": 2000,
+      "adopted_config_argv": [
+        "scripts/bfcl_stage3.py",
+        "--category",
+        "simple",
+        "--a-out",
+        "results/bfcl/gpu_outputs/out_bfcl_simple.jsonl",
+        "--b-out",
+        "results/bfcl/gpu_outputs/out_bfcl_simple_escalation.jsonl",
+        "--model-id",
+        "Qwen/Qwen3.5-9B"
+      ],
+      "result_json": "results/sources/bfcl/bfcl_simple_stage3_results.json",
+      "ci_field": "bootstrap_delta_B_minus_A",
+      "ci_reproduced_from_per_item": true,
+      "resolution_check": {
+        "draws": 200000,
+        "rng": "numpy default_rng(42)",
+        "p_raw": 7e-05,
+        "resolution": 1e-05
+      },
+      "holm_rank": 4,
+      "holm_threshold": 0.0029411764705882353,
+      "p_holm": 0.0,
+      "survives_holm": true
+    },
+    {
+      "model": "Gemma-4-12B",
+      "axis": "BFCL-simple",
+      "starred_in_table1": true,
+      "n": 400,
+      "delta_orientation": "B-A",
+      "delta_point": 0.045,
+      "ci95": [
+        0.0225,
+        0.0675
+      ],
+      "ci_excludes_zero": true,
+      "p_raw": 0.0,
+      "p_raw_display": "<0.001",
+      "bootstrap_replicates_le_0": 0,
+      "bootstrap_replicates_ge_0": 2000,
+      "adopted_config_argv": [
+        "scripts/bfcl_stage3.py",
+        "--category",
+        "simple",
+        "--a-out",
+        "results/bfcl/gpu_outputs/out_bfcl_simple_gemma4_12b.jsonl",
+        "--b-out",
+        "results/bfcl/gpu_outputs/out_bfcl_simple_a2_gemma4_12b.jsonl",
+        "--model-id",
+        "google/gemma-4-12B-it",
+        "--arm",
+        "gemma4_12b",
+        "--m1-guard"
+      ],
+      "result_json": "results/sources/bfcl/bfcl_simple_stage3_gemma4_12b_m1_results.json",
+      "ci_field": "bootstrap_delta_B_minus_A",
+      "ci_reproduced_from_per_item": true,
+      "resolution_check": {
+        "draws": 200000,
+        "rng": "numpy default_rng(42)",
+        "p_raw": 2e-05,
+        "resolution": 1e-05
+      },
+      "holm_rank": 5,
+      "holm_threshold": 0.003125,
+      "p_holm": 0.0,
+      "survives_holm": true
+    },
+    {
+      "model": "Gemma-4-E4B",
+      "axis": "BFCL-simple",
+      "starred_in_table1": true,
+      "n": 400,
+      "delta_orientation": "B-A",
+      "delta_point": 0.07,
+      "ci95": [
+        0.04,
+        0.1
+      ],
+      "ci_excludes_zero": true,
+      "p_raw": 0.0,
+      "p_raw_display": "<0.001",
+      "bootstrap_replicates_le_0": 0,
+      "bootstrap_replicates_ge_0": 2000,
+      "adopted_config_argv": [
+        "scripts/bfcl_stage3.py",
+        "--category",
+        "simple",
+        "--a-out",
+        "results/bfcl/gpu_outputs/out_bfcl_simple_gemma4_e4b.jsonl",
+        "--b-out",
+        "results/bfcl/gpu_outputs/out_bfcl_simple_a2_gemma4_e4b.jsonl",
+        "--model-id",
+        "google/gemma-4-E4B-it",
+        "--arm",
+        "gemma4_e4b",
+        "--m1-guard"
+      ],
+      "result_json": "results/sources/bfcl/bfcl_simple_stage3_gemma4_e4b_m1_results.json",
+      "ci_field": "bootstrap_delta_B_minus_A",
+      "ci_reproduced_from_per_item": true,
+      "resolution_check": {
+        "draws": 200000,
+        "rng": "numpy default_rng(42)",
+        "p_raw": 0.0,
+        "resolution": 1e-05
+      },
+      "holm_rank": 6,
+      "holm_threshold": 0.0033333333333333335,
+      "p_holm": 0.0,
+      "survives_holm": true
+    },
+    {
+      "model": "Qwen3.5-0.8B",
+      "axis": "BFCL-simple",
+      "starred_in_table1": true,
+      "n": 400,
+      "delta_orientation": "B-A",
+      "delta_point": 0.0175,
+      "ci95": [
+        0.0075,
+        0.0325
+      ],
+      "ci_excludes_zero": true,
+      "p_raw": 0.0,
+      "p_raw_display": "<0.001",
+      "bootstrap_replicates_le_0": 0,
+      "bootstrap_replicates_ge_0": 2000,
+      "adopted_config_argv": [
+        "scripts/bfcl_stage3.py",
+        "--category",
+        "simple",
+        "--a-out",
+        "results/bfcl/gpu_outputs/out_bfcl_simple_qwen35_08b.jsonl",
+        "--b-out",
+        "results/bfcl/gpu_outputs/out_bfcl_simple_a2_qwen35_08b.jsonl",
+        "--model-id",
+        "Qwen/Qwen3.5-0.8B",
+        "--arm",
+        "qwen35_08b",
+        "--m1-guard"
+      ],
+      "result_json": "results/sources/bfcl/bfcl_simple_stage3_qwen35_08b_m1_results.json",
+      "ci_field": "bootstrap_delta_B_minus_A",
+      "ci_reproduced_from_per_item": true,
+      "resolution_check": {
+        "draws": 200000,
+        "rng": "numpy default_rng(42)",
+        "p_raw": 0.00165,
+        "resolution": 1e-05
+      },
+      "holm_rank": 7,
+      "holm_threshold": 0.0035714285714285718,
+      "p_holm": 0.0,
+      "survives_holm": true
+    },
+    {
+      "model": "Qwen3.5-9B",
+      "axis": "BFCL-irrel",
+      "starred_in_table1": true,
+      "n": 240,
+      "delta_orientation": "A-B (false-call rate, lower better)",
+      "delta_point": 0.270833,
+      "ci95": [
+        0.216667,
+        0.333333
+      ],
+      "ci_excludes_zero": true,
+      "p_raw": 0.0,
+      "p_raw_display": "<0.001",
+      "bootstrap_replicates_le_0": 0,
+      "bootstrap_replicates_ge_0": 2000,
+      "adopted_config_argv": [
+        "scripts/bfcl_stage3.py",
+        "--category",
+        "irrelevance",
+        "--a-out",
+        "results/bfcl/gpu_outputs/out_bfcl_irrelevance.jsonl",
+        "--b-out",
+        "results/bfcl/gpu_outputs/out_bfcl_irrelevance_a2_escalation.jsonl",
+        "--model-id",
+        "Qwen/Qwen3.5-9B",
+        "--arm",
+        "qwen35_9b"
+      ],
+      "result_json": "results/sources/bfcl/bfcl_irrelevance_stage3_qwen35_9b_results.json",
+      "ci_field": "restraint_delta_A_minus_B",
+      "ci_reproduced_from_per_item": true,
+      "resolution_check": {
+        "draws": 200000,
+        "rng": "numpy default_rng(42)",
+        "p_raw": 0.0,
+        "resolution": 1e-05
+      },
+      "holm_rank": 8,
+      "holm_threshold": 0.0038461538461538464,
+      "p_holm": 0.0,
+      "survives_holm": true
+    },
+    {
+      "model": "Gemma-4-E4B",
+      "axis": "BFCL-irrel",
+      "starred_in_table1": true,
+      "n": 240,
+      "delta_orientation": "A-B (false-call rate, lower better)",
+      "delta_point": 0.1125,
+      "ci95": [
+        0.070833,
+        0.158333
+      ],
+      "ci_excludes_zero": true,
+      "p_raw": 0.0,
+      "p_raw_display": "<0.001",
+      "bootstrap_replicates_le_0": 0,
+      "bootstrap_replicates_ge_0": 2000,
+      "adopted_config_argv": [
+        "scripts/bfcl_stage3.py",
+        "--category",
+        "irrelevance",
+        "--a-out",
+        "results/bfcl/gpu_outputs/out_bfcl_irrelevance_gemma4_e4b.jsonl",
+        "--b-out",
+        "results/bfcl/gpu_outputs/out_bfcl_irrelevance_a2_gemma4_e4b.jsonl",
+        "--model-id",
+        "google/gemma-4-E4B-it",
+        "--arm",
+        "gemma4_e4b"
+      ],
+      "result_json": "results/sources/bfcl/bfcl_irrelevance_stage3_gemma4_e4b_results.json",
+      "ci_field": "restraint_delta_A_minus_B",
+      "ci_reproduced_from_per_item": true,
+      "resolution_check": {
+        "draws": 200000,
+        "rng": "numpy default_rng(42)",
+        "p_raw": 0.0,
+        "resolution": 1e-05
+      },
+      "holm_rank": 9,
+      "holm_threshold": 0.004166666666666667,
+      "p_holm": 0.0,
+      "survives_holm": true
+    },
+    {
+      "model": "Gemma-4-E4B",
+      "axis": "A2T EM",
+      "starred_in_table1": true,
+      "n": 400,
+      "delta_orientation": "B-A",
+      "delta_point": 0.0775,
+      "ci95": [
+        0.045,
+        0.1125
+      ],
+      "ci_excludes_zero": true,
+      "p_raw": 0.0,
+      "p_raw_display": "<0.001",
+      "bootstrap_replicates_le_0": 0,
+      "bootstrap_replicates_ge_0": 2000,
+      "adopted_config_argv": [
+        "scripts/a2t_stage3.py",
+        "--a-out",
+        "results/a2t/gpu_outputs/out_a2t_tier2_gemma4_e4b.jsonl",
+        "--b-out",
+        "results/a2t/gpu_outputs/out_a2t_tier2_b1prime_gemma4_e4b.jsonl",
+        "--model-id",
+        "google/gemma-4-E4B-it",
+        "--allowed-values-vocab",
+        "results/a2t/a2t_tier2_value_vocab.json",
+        "--arm",
+        "gemma4_e4b"
+      ],
+      "result_json": "results/sources/a2t/a2t_tier2_parametric_stage3_b1prime_gemma4_e4b_results.json",
+      "ci_field": "exact_match_bootstrap_B_minus_A",
+      "ci_reproduced_from_per_item": true,
+      "resolution_check": {
+        "draws": 200000,
+        "rng": "numpy default_rng(42)",
+        "p_raw": 3e-05,
+        "resolution": 1e-05
+      },
+      "holm_rank": 10,
+      "holm_threshold": 0.004545454545454546,
+      "p_holm": 0.0,
+      "survives_holm": true
+    },
+    {
+      "model": "Qwen3.5-0.8B",
+      "axis": "A2T EM",
+      "starred_in_table1": true,
+      "n": 400,
+      "delta_orientation": "B-A",
+      "delta_point": 0.155,
+      "ci95": [
+        0.12,
+        0.19
+      ],
+      "ci_excludes_zero": true,
+      "p_raw": 0.0,
+      "p_raw_display": "<0.001",
+      "bootstrap_replicates_le_0": 0,
+      "bootstrap_replicates_ge_0": 2000,
+      "adopted_config_argv": [
+        "scripts/a2t_stage3.py",
+        "--arm",
+        "qwen35_08b",
+        "--model-id",
+        "Qwen/Qwen3.5-0.8B",
+        "--allowed-values-vocab",
+        "results/a2t/a2t_tier2_value_vocab.json",
+        "--a-out",
+        "results/a2t/gpu_outputs/out_a2t_tier2_qwen35_08b.jsonl",
+        "--b-out",
+        "results/a2t/gpu_outputs/out_a2t_tier2_b1prime_qwen35_08b.jsonl"
+      ],
+      "result_json": "results/sources/a2t/a2t_tier2_parametric_stage3_b1prime_qwen35_08b_results.json",
+      "ci_field": "exact_match_bootstrap_B_minus_A",
+      "ci_reproduced_from_per_item": true,
+      "resolution_check": {
+        "draws": 200000,
+        "rng": "numpy default_rng(42)",
+        "p_raw": 0.0,
+        "resolution": 1e-05
+      },
+      "holm_rank": 11,
+      "holm_threshold": 0.005,
+      "p_holm": 0.0,
+      "survives_holm": true
+    },
+    {
+      "model": "Gemma-4-12B",
+      "axis": "A2T EM",
+      "starred_in_table1": true,
+      "n": 400,
+      "delta_orientation": "B-A",
+      "delta_point": 0.0575,
+      "ci95": [
+        0.02,
+        0.0925
+      ],
+      "ci_excludes_zero": true,
+      "p_raw": 0.001,
+      "p_raw_display": "0.001",
+      "bootstrap_replicates_le_0": 1,
+      "bootstrap_replicates_ge_0": 1999,
+      "adopted_config_argv": [
+        "scripts/a2t_stage3.py",
+        "--a-out",
+        "results/a2t/gpu_outputs/out_a2t_tier2_gemma4_12b.jsonl",
+        "--b-out",
+        "results/a2t/gpu_outputs/out_a2t_tier2_b1prime_gemma4_12b.jsonl",
+        "--model-id",
+        "google/gemma-4-12B-it",
+        "--allowed-values-vocab",
+        "results/a2t/a2t_tier2_value_vocab.json",
+        "--arm",
+        "gemma4_12b"
+      ],
+      "result_json": "results/sources/a2t/a2t_tier2_parametric_stage3_b1prime_gemma4_12b_results.json",
+      "ci_field": "exact_match_bootstrap_B_minus_A",
+      "ci_reproduced_from_per_item": true,
+      "resolution_check": {
+        "draws": 200000,
+        "rng": "numpy default_rng(42)",
+        "p_raw": 0.00263,
+        "resolution": 1e-05
+      },
+      "holm_rank": 12,
+      "holm_threshold": 0.005555555555555556,
+      "p_holm": 0.009000000000000001,
+      "survives_holm": true
+    },
+    {
+      "model": "Llama-3.2-3B",
+      "axis": "A2T EM",
+      "starred_in_table1": true,
+      "n": 400,
+      "delta_orientation": "B-A",
+      "delta_point": 0.0625,
+      "ci95": [
+        0.03,
+        0.0975
+      ],
+      "ci_excludes_zero": true,
+      "p_raw": 0.002,
+      "p_raw_display": "0.002",
+      "bootstrap_replicates_le_0": 2,
+      "bootstrap_replicates_ge_0": 2000,
+      "adopted_config_argv": [
+        "scripts/a2t_stage3.py",
+        "--a-out",
+        "results/a2t/gpu_outputs/out_a2t_tier2_llama3b.jsonl",
+        "--b-out",
+        "results/a2t/gpu_outputs/out_a2t_tier2_b1prime_llama3b.jsonl",
+        "--model-id",
+        "meta-llama/Llama-3.2-3B-Instruct",
+        "--allowed-values-vocab",
+        "results/a2t/a2t_tier2_value_vocab.json",
+        "--arm",
+        "llama3b"
+      ],
+      "result_json": "results/sources/a2t/a2t_tier2_parametric_stage3_b1prime_llama3b_results.json",
+      "ci_field": "exact_match_bootstrap_B_minus_A",
+      "ci_reproduced_from_per_item": true,
+      "resolution_check": {
+        "draws": 200000,
+        "rng": "numpy default_rng(42)",
+        "p_raw": 0.00051,
+        "resolution": 1e-05
+      },
+      "holm_rank": 13,
+      "holm_threshold": 0.00625,
+      "p_holm": 0.016,
+      "survives_holm": true
+    },
+    {
+      "model": "Qwen3.5-0.8B",
+      "axis": "VAB whole",
+      "starred_in_table1": true,
+      "n": 400,
+      "delta_orientation": "B-A",
+      "delta_point": 0.0275,
+      "ci95": [
+        0.01,
+        0.0475
+      ],
+      "ci_excludes_zero": true,
+      "p_raw": 0.003,
+      "p_raw_display": "0.003",
+      "bootstrap_replicates_le_0": 3,
+      "bootstrap_replicates_ge_0": 1999,
+      "adopted_config_argv": [
+        "scripts/vab_stage3_gpu.py",
+        "--a-out",
+        "results/vab/gpu_outputs/out_qwen35_08b.jsonl",
+        "--b-out",
+        "results/vab/gpu_outputs/out_vab_b_qwen35_08b.jsonl",
+        "--model-id",
+        "Qwen/Qwen3.5-0.8B",
+        "--arm",
+        "qwen35_08b"
+      ],
+      "result_json": "results/sources/vab/single_tool_english_stage3_qwen35_08b_results.json",
+      "ci_field": "metrics.strict.bootstrap_whole_call_all",
+      "ci_reproduced_from_per_item": true,
+      "resolution_check": {
+        "draws": 200000,
+        "rng": "numpy default_rng(42)",
+        "p_raw": 0.00319,
+        "resolution": 1e-05
+      },
+      "holm_rank": 14,
+      "holm_threshold": 0.0071428571428571435,
+      "p_holm": 0.021,
+      "survives_holm": true
+    },
+    {
+      "model": "Qwen3.5-9B",
+      "axis": "A2T EM",
+      "starred_in_table1": true,
+      "n": 400,
+      "delta_orientation": "B-A",
+      "delta_point": 0.05,
+      "ci95": [
+        0.015,
+        0.085
+      ],
+      "ci_excludes_zero": true,
+      "p_raw": 0.007,
+      "p_raw_display": "0.007",
+      "bootstrap_replicates_le_0": 7,
+      "bootstrap_replicates_ge_0": 1999,
+      "adopted_config_argv": [
+        "scripts/a2t_stage3.py",
+        "--a-out",
+        "results/a2t/gpu_outputs/out_a2t_tier2.jsonl",
+        "--b-out",
+        "results/a2t/gpu_outputs/out_a2t_tier2_b1prime.jsonl",
+        "--model-id",
+        "Qwen/Qwen3.5-9B",
+        "--allowed-values-vocab",
+        "results/a2t/a2t_tier2_value_vocab.json"
+      ],
+      "result_json": "results/sources/a2t/a2t_tier2_parametric_stage3_b1prime_results.json",
+      "ci_field": "exact_match_bootstrap_B_minus_A",
+      "ci_reproduced_from_per_item": true,
+      "resolution_check": {
+        "draws": 200000,
+        "rng": "numpy default_rng(42)",
+        "p_raw": 0.00582,
+        "resolution": 1e-05
+      },
+      "holm_rank": 15,
+      "holm_threshold": 0.008333333333333333,
+      "p_holm": 0.042,
+      "survives_holm": true
+    },
+    {
+      "model": "Llama-3.2-3B",
+      "axis": "VAB whole",
+      "starred_in_table1": false,
+      "n": 400,
+      "delta_orientation": "B-A",
+      "delta_point": 0.015,
+      "ci95": [
+        -0.0025,
+        0.0375
+      ],
+      "ci_excludes_zero": false,
+      "p_raw": 0.18,
+      "p_raw_display": "0.18",
+      "bootstrap_replicates_le_0": 180,
+      "bootstrap_replicates_ge_0": 1881,
+      "adopted_config_argv": [
+        "scripts/vab_stage3_gpu.py",
+        "--a-out",
+        "results/vab/gpu_outputs/out_llama3b.jsonl",
+        "--b-out",
+        "results/vab/gpu_outputs/out_llama3b_escalation.jsonl",
+        "--model-id",
+        "meta-llama/Llama-3.2-3B-Instruct",
+        "--arm",
+        "llama3b"
+      ],
+      "result_json": "results/sources/vab/single_tool_english_stage3_llama3b_results.json",
+      "ci_field": "metrics.strict.bootstrap_whole_call_all",
+      "ci_reproduced_from_per_item": true,
+      "resolution_check": {
+        "draws": 200000,
+        "rng": "numpy default_rng(42)",
+        "p_raw": 0.16244,
+        "resolution": 1e-05
+      },
+      "holm_rank": 16,
+      "holm_threshold": 0.01,
+      "p_holm": 0.8999999999999999,
+      "survives_holm": false
+    },
+    {
+      "model": "Gemma-4-12B",
+      "axis": "BFCL-irrel",
+      "starred_in_table1": false,
+      "n": 240,
+      "delta_orientation": "A-B (false-call rate, lower better)",
+      "delta_point": 0.008333,
+      "ci95": [
+        0.0,
+        0.020833
+      ],
+      "ci_excludes_zero": false,
+      "p_raw": 0.235,
+      "p_raw_display": "0.235",
+      "bootstrap_replicates_le_0": 235,
+      "bootstrap_replicates_ge_0": 2000,
+      "adopted_config_argv": [
+        "scripts/bfcl_stage3.py",
+        "--category",
+        "irrelevance",
+        "--a-out",
+        "results/bfcl/gpu_outputs/out_bfcl_irrelevance_gemma4_12b.jsonl",
+        "--b-out",
+        "results/bfcl/gpu_outputs/out_bfcl_irrelevance_a2_gemma4_12b.jsonl",
+        "--model-id",
+        "google/gemma-4-12B-it",
+        "--arm",
+        "gemma4_12b",
+        "--decline-aware"
+      ],
+      "result_json": "results/sources/bfcl/bfcl_irrelevance_stage3_gemma4_12b_a1_results.json",
+      "ci_field": "restraint_delta_A_minus_B",
+      "ci_reproduced_from_per_item": true,
+      "resolution_check": {
+        "draws": 200000,
+        "rng": "numpy default_rng(42)",
+        "p_raw": 0.26801,
+        "resolution": 1e-05
+      },
+      "holm_rank": 17,
+      "holm_threshold": 0.0125,
+      "p_holm": 0.94,
+      "survives_holm": false
+    },
+    {
+      "model": "Llama-3.2-3B",
+      "axis": "BFCL-irrel",
+      "starred_in_table1": false,
+      "n": 240,
+      "delta_orientation": "A-B (false-call rate, lower better)",
+      "delta_point": 0.004167,
+      "ci95": [
+        0.0,
+        0.0125
+      ],
+      "ci_excludes_zero": false,
+      "p_raw": 0.715,
+      "p_raw_display": "0.715",
+      "bootstrap_replicates_le_0": 715,
+      "bootstrap_replicates_ge_0": 2000,
+      "adopted_config_argv": [
+        "scripts/bfcl_stage3.py",
+        "--category",
+        "irrelevance",
+        "--a-out",
+        "results/bfcl/gpu_outputs/out_bfcl_irrelevance_llama3b.jsonl",
+        "--b-out",
+        "results/bfcl/gpu_outputs/out_bfcl_irrelevance_a2_llama3b.jsonl",
+        "--model-id",
+        "meta-llama/Llama-3.2-3B-Instruct",
+        "--arm",
+        "llama3b",
+        "--decline-aware"
+      ],
+      "result_json": "results/sources/bfcl/bfcl_irrelevance_stage3_llama3b_a1_results.json",
+      "ci_field": "restraint_delta_A_minus_B",
+      "ci_reproduced_from_per_item": true,
+      "resolution_check": {
+        "draws": 200000,
+        "rng": "numpy default_rng(42)",
+        "p_raw": 0.73435,
+        "resolution": 1e-05
+      },
+      "holm_rank": 18,
+      "holm_threshold": 0.016666666666666666,
+      "p_holm": 1.0,
+      "survives_holm": false
+    },
+    {
+      "model": "Qwen3.5-0.8B",
+      "axis": "BFCL-irrel",
+      "starred_in_table1": false,
+      "n": 240,
+      "delta_orientation": "A-B (false-call rate, lower better)",
+      "delta_point": 0.004167,
+      "ci95": [
+        -0.008333,
+        0.020833
+      ],
+      "ci_excludes_zero": false,
+      "p_raw": 0.815,
+      "p_raw_display": "0.815",
+      "bootstrap_replicates_le_0": 815,
+      "bootstrap_replicates_ge_0": 1630,
+      "adopted_config_argv": [
+        "scripts/bfcl_stage3.py",
+        "--category",
+        "irrelevance",
+        "--a-out",
+        "results/bfcl/gpu_outputs/out_bfcl_irrelevance_qwen35_08b.jsonl",
+        "--b-out",
+        "results/bfcl/gpu_outputs/out_bfcl_irrelevance_a2_qwen35_08b.jsonl",
+        "--model-id",
+        "Qwen/Qwen3.5-0.8B",
+        "--arm",
+        "qwen35_08b",
+        "--decline-aware"
+      ],
+      "result_json": "results/sources/bfcl/bfcl_irrelevance_stage3_qwen35_08b_a1_results.json",
+      "ci_field": "restraint_delta_A_minus_B",
+      "ci_reproduced_from_per_item": true,
+      "resolution_check": {
+        "draws": 200000,
+        "rng": "numpy default_rng(42)",
+        "p_raw": 0.78633,
+        "resolution": 1e-05
+      },
+      "holm_rank": 19,
+      "holm_threshold": 0.025,
+      "p_holm": 1.0,
+      "survives_holm": false
+    },
+    {
+      "model": "Llama-3.2-3B",
+      "axis": "BFCL-simple",
+      "starred_in_table1": false,
+      "n": 400,
+      "delta_orientation": "B-A",
+      "delta_point": 0.0025,
+      "ci95": [
+        -0.015,
+        0.02
+      ],
+      "ci_excludes_zero": false,
+      "p_raw": 0.894,
+      "p_raw_display": "0.894",
+      "bootstrap_replicates_le_0": 894,
+      "bootstrap_replicates_ge_0": 1333,
+      "adopted_config_argv": [
+        "scripts/bfcl_stage3.py",
+        "--category",
+        "simple",
+        "--a-out",
+        "results/bfcl/gpu_outputs/out_bfcl_simple_llama3b.jsonl",
+        "--b-out",
+        "results/bfcl/gpu_outputs/out_bfcl_simple_a2_llama3b.jsonl",
+        "--model-id",
+        "meta-llama/Llama-3.2-3B-Instruct",
+        "--arm",
+        "llama3b",
+        "--m1-guard"
+      ],
+      "result_json": "results/sources/bfcl/bfcl_simple_stage3_llama3b_m1_results.json",
+      "ci_field": "bootstrap_delta_B_minus_A",
+      "ci_reproduced_from_per_item": true,
+      "resolution_check": {
+        "draws": 200000,
+        "rng": "numpy default_rng(42)",
+        "p_raw": 0.87992,
+        "resolution": 1e-05
+      },
+      "holm_rank": 20,
+      "holm_threshold": 0.05,
+      "p_holm": 1.0,
+      "survives_holm": false
+    }
+  ]
+}

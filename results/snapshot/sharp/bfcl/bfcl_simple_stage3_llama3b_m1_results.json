@@ -1,0 +1,51 @@
+{
+  "provenance": {
+    "script": "scripts/bfcl_stage3.py",
+    "argv": [
+      "scripts/bfcl_stage3.py",
+      "--category",
+      "simple",
+      "--a-out",
+      "results/bfcl/gpu_outputs/out_bfcl_simple_llama3b.jsonl",
+      "--b-out",
+      "results/bfcl/gpu_outputs/out_bfcl_simple_a2_llama3b.jsonl",
+      "--model-id",
+      "meta-llama/Llama-3.2-3B-Instruct",
+      "--arm",
+      "llama3b",
+      "--m1-guard"
+    ],
+    "track": "bfcl_simple",
+    "arm": "llama3b",
+    "model_id": "meta-llama/Llama-3.2-3B-Instruct",
+    "git_rev": "1363c281",
+    "n": 400,
+    "official_scoring": "gorilla bfcl_eval AST checker (faithful port) — our number IS official",
+    "gates": "V2-A2 escalation SET (decline_aware=False)",
+    "m1_edit_acceptance_guard": true,
+    "generation": "GPU batch, greedy do_sample=False"
+  },
+  "category": "simple",
+  "escalation": {
+    "n": 235,
+    "rate": 0.5875
+  },
+  "whole_call_acc_A": 0.87,
+  "whole_call_acc_B": 0.8725,
+  "bootstrap_delta_B_minus_A": {
+    "point": 0.0025,
+    "lo": -0.015,
+    "hi": 0.02,
+    "excludes_0": false,
+    "draws": 2000,
+    "seed": 42,
+    "n": 400
+  },
+  "edit_precision": {
+    "fixes": 6,
+    "breaks": 5,
+    "precision_at_edit": 0.545455,
+    "prereg_break_even": 0.5,
+    "clears_prereg": true
+  }
+}

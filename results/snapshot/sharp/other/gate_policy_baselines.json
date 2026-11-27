@@ -1,0 +1,635 @@
+{
+  "verification": {
+    "n_gold": 400,
+    "n_gate_fired": 219,
+    "n_remainder": 181,
+    "n_overlap": 0,
+    "n_union": 400,
+    "union_equals_gold": true,
+    "model_id_gate": [
+      "Qwen/Qwen3.5-9B"
+    ],
+    "model_id_remainder": [
+      "Qwen/Qwen3.5-9B"
+    ],
+    "recomputed_gate_matches_recorded": true,
+    "n_prompt_hash_mismatches": 0,
+    "prompt_hash_mismatch_ids": [],
+    "identical_prompt_construction": true
+  },
+  "policies": {
+    "A_1best": {
+      "n": 400,
+      "escalation_rate": 0.0,
+      "n_escalated": 0,
+      "A_whole_strict": 0.6775,
+      "B_whole_strict": 0.6775,
+      "delta_whole_strict": 0.0,
+      "bootstrap_whole_strict": {
+        "point": 0.0,
+        "lo": 0.0,
+        "hi": 0.0,
+        "excludes_0": false,
+        "draws": 2000,
+        "seed": 42,
+        "n": 400
+      },
+      "A_arg_acc_strict": 0.849483,
+      "B_arg_acc_strict": 0.849483,
+      "edit_precision_strict": {
+        "fixes": 0,
+        "breaks": 0,
+        "outcome_changing_edits": 0,
+        "precision_at_edit": null,
+        "prereg_break_even": 0.5,
+        "clears_prereg": null,
+        "empirical": {
+          "mean_gain_G": null,
+          "mean_loss_L": null,
+          "p_star_empirical": null,
+          "n_beneficial": 0,
+          "n_harmful": 0,
+          "observed_arg_edit_precision": null,
+          "clears_empirical": null
+        }
+      },
+      "movement_strict": {
+        "helped": 0,
+        "hurt": 0,
+        "neutral": 1063,
+        "net": 0
+      }
+    },
+    "sharp_gate": {
+      "n": 400,
+      "escalation_rate": 0.5475,
+      "n_escalated": 219,
+      "A_whole_strict": 0.6775,
+      "B_whole_strict": 0.7125,
+      "delta_whole_strict": 0.035,
+      "bootstrap_whole_strict": {
+        "point": 0.035,
+        "lo": 0.0175,
+        "hi": 0.055,
+        "excludes_0": true,
+        "draws": 2000,
+        "seed": 42,
+        "n": 400
+      },
+      "A_arg_acc_strict": 0.849483,
+      "B_arg_acc_strict": 0.868297,
+      "edit_precision_strict": {
+        "fixes": 15,
+        "breaks": 1,
+        "outcome_changing_edits": 16,
+        "precision_at_edit": 0.9375,
+        "prereg_break_even": 0.5,
+        "clears_prereg": true,
+        "empirical": {
+          "mean_gain_G": 1.1667,
+          "mean_loss_L": 1.0,
+          "p_star_empirical": 0.461538,
+          "n_beneficial": 18,
+          "n_harmful": 1,
+          "observed_arg_edit_precision": 0.947368,
+          "clears_empirical": true
+        }
+      },
+      "movement_strict": {
+        "helped": 21,
+        "hurt": 1,
+        "neutral": 1041,
+        "net": 20
+      }
+    },
+    "always_adjudicate": {
+      "n": 400,
+      "escalation_rate": 1.0,
+      "n_escalated": 400,
+      "A_whole_strict": 0.6775,
+      "B_whole_strict": 0.7225,
+      "delta_whole_strict": 0.045,
+      "bootstrap_whole_strict": {
+        "point": 0.045,
+        "lo": 0.025,
+        "hi": 0.0675,
+        "excludes_0": true,
+        "draws": 2000,
+        "seed": 42,
+        "n": 400
+      },
+      "A_arg_acc_strict": 0.849483,
+      "B_arg_acc_strict": 0.87206,
+      "edit_precision_strict": {
+        "fixes": 19,
+        "breaks": 1,
+        "outcome_changing_edits": 20,
+        "precision_at_edit": 0.95,
+        "prereg_break_even": 0.5,
+        "clears_prereg": true,
+        "empirical": {
+          "mean_gain_G": 1.1364,
+          "mean_loss_L": 1.0,
+          "p_star_empirical": 0.468085,
+          "n_beneficial": 22,
+          "n_harmful": 1,
+          "observed_arg_edit_precision": 0.956522,
+          "clears_empirical": true
+        }
+      },
+      "movement_strict": {
+        "helped": 25,
+        "hurt": 1,
+        "neutral": 1037,
+        "net": 24
+      }
+    }
+  },
+  "ablations": {
+    "schema_only": {
+      "n": 400,
+      "escalation_rate": 0.015,
+      "n_escalated": 6,
+      "A_whole_strict": 0.6775,
+      "B_whole_strict": 0.68,
+      "delta_whole_strict": 0.0025,
+      "bootstrap_whole_strict": {
+        "point": 0.0025,
+        "lo": 0.0,
+        "hi": 0.0075,
+        "excludes_0": false,
+        "draws": 2000,
+        "seed": 42,
+        "n": 400
+      },
+      "A_arg_acc_strict": 0.849483,
+      "B_arg_acc_strict": 0.852305,
+      "edit_precision_strict": {
+        "fixes": 1,
+        "breaks": 0,
+        "outcome_changing_edits": 1,
+        "precision_at_edit": 1.0,
+        "prereg_break_even": 0.5,
+        "clears_prereg": true,
+        "empirical": {
+          "mean_gain_G": 3.0,
+          "mean_loss_L": null,
+          "p_star_empirical": 0.0,
+          "n_beneficial": 1,
+          "n_harmful": 0,
+          "observed_arg_edit_precision": 1.0,
+          "clears_empirical": true
+        }
+      },
+      "movement_strict": {
+        "helped": 3,
+        "hurt": 0,
+        "neutral": 1060,
+        "net": 3
+      }
+    },
+    "grounding_only": {
+      "n": 400,
+      "escalation_rate": 0.39,
+      "n_escalated": 156,
+      "A_whole_strict": 0.6775,
+      "B_whole_strict": 0.69,
+      "delta_whole_strict": 0.0125,
+      "bootstrap_whole_strict": {
+        "point": 0.0125,
+        "lo": 0.0025,
+        "hi": 0.025,
+        "excludes_0": true,
+        "draws": 2000,
+        "seed": 42,
+        "n": 400
+      },
+      "A_arg_acc_strict": 0.849483,
+      "B_arg_acc_strict": 0.857008,
+      "edit_precision_strict": {
+        "fixes": 5,
+        "breaks": 0,
+        "outcome_changing_edits": 5,
+        "precision_at_edit": 1.0,
+        "prereg_break_even": 0.5,
+        "clears_prereg": true,
+        "empirical": {
+          "mean_gain_G": 1.0,
+          "mean_loss_L": null,
+          "p_star_empirical": 0.0,
+          "n_beneficial": 8,
+          "n_harmful": 0,
+          "observed_arg_edit_precision": 1.0,
+          "clears_empirical": true
+        }
+      },
+      "movement_strict": {
+        "helped": 8,
+        "hurt": 0,
+        "neutral": 1055,
+        "net": 8
+      }
+    },
+    "consensus_only": {
+      "n": 400,
+      "escalation_rate": 0.2075,
+      "n_escalated": 83,
+      "A_whole_strict": 0.6775,
+      "B_whole_strict": 0.705,
+      "delta_whole_strict": 0.0275,
+      "bootstrap_whole_strict": {
+        "point": 0.0275,
+        "lo": 0.01,
+        "hi": 0.045,
+        "excludes_0": true,
+        "draws": 2000,
+        "seed": 42,
+        "n": 400
+      },
+      "A_arg_acc_strict": 0.849483,
+      "B_arg_acc_strict": 0.860771,
+      "edit_precision_strict": {
+        "fixes": 12,
+        "breaks": 1,
+        "outcome_changing_edits": 13,
+        "precision_at_edit": 0.923077,
+        "prereg_break_even": 0.5,
+        "clears_prereg": true,
+        "empirical": {
+          "mean_gain_G": 1.0833,
+          "mean_loss_L": 1.0,
+          "p_star_empirical": 0.48,
+          "n_beneficial": 12,
+          "n_harmful": 1,
+          "observed_arg_edit_precision": 0.923077,
+          "clears_empirical": true
+        }
+      },
+      "movement_strict": {
+        "helped": 13,
+        "hurt": 1,
+        "neutral": 1049,
+        "net": 12
+      }
+    },
+    "schema+grounding": {
+      "n": 400,
+      "escalation_rate": 0.4025,
+      "n_escalated": 161,
+      "A_whole_strict": 0.6775,
+      "B_whole_strict": 0.6925,
+      "delta_whole_strict": 0.015,
+      "bootstrap_whole_strict": {
+        "point": 0.015,
+        "lo": 0.005,
+        "hi": 0.0275,
+        "excludes_0": true,
+        "draws": 2000,
+        "seed": 42,
+        "n": 400
+      },
+      "A_arg_acc_strict": 0.849483,
+      "B_arg_acc_strict": 0.859831,
+      "edit_precision_strict": {
+        "fixes": 6,
+        "breaks": 0,
+        "outcome_changing_edits": 6,
+        "precision_at_edit": 1.0,
+        "prereg_break_even": 0.5,
+        "clears_prereg": true,
+        "empirical": {
+          "mean_gain_G": 1.2222,
+          "mean_loss_L": null,
+          "p_star_empirical": 0.0,
+          "n_beneficial": 9,
+          "n_harmful": 0,
+          "observed_arg_edit_precision": 1.0,
+          "clears_empirical": true
+        }
+      },
+      "movement_strict": {
+        "helped": 11,
+        "hurt": 0,
+        "neutral": 1052,
+        "net": 11
+      }
+    },
+    "schema+consensus": {
+      "n": 400,
+      "escalation_rate": 0.22,
+      "n_escalated": 88,
+      "A_whole_strict": 0.6775,
+      "B_whole_strict": 0.7075,
+      "delta_whole_strict": 0.03,
+      "bootstrap_whole_strict": {
+        "point": 0.03,
+        "lo": 0.0125,
+        "hi": 0.0475,
+        "excludes_0": true,
+        "draws": 2000,
+        "seed": 42,
+        "n": 400
+      },
+      "A_arg_acc_strict": 0.849483,
+      "B_arg_acc_strict": 0.863594,
+      "edit_precision_strict": {
+        "fixes": 13,
+        "breaks": 1,
+        "outcome_changing_edits": 14,
+        "precision_at_edit": 0.928571,
+        "prereg_break_even": 0.5,
+        "clears_prereg": true,
+        "empirical": {
+          "mean_gain_G": 1.2308,
+          "mean_loss_L": 1.0,
+          "p_star_empirical": 0.448276,
+          "n_beneficial": 13,
+          "n_harmful": 1,
+          "observed_arg_edit_precision": 0.928571,
+          "clears_empirical": true
+        }
+      },
+      "movement_strict": {
+        "helped": 16,
+        "hurt": 1,
+        "neutral": 1046,
+        "net": 15
+      }
+    },
+    "grounding+consensus": {
+      "n": 400,
+      "escalation_rate": 0.5375,
+      "n_escalated": 215,
+      "A_whole_strict": 0.6775,
+      "B_whole_strict": 0.71,
+      "delta_whole_strict": 0.0325,
+      "bootstrap_whole_strict": {
+        "point": 0.0325,
+        "lo": 0.015,
+        "hi": 0.05,
+        "excludes_0": true,
+        "draws": 2000,
+        "seed": 42,
+        "n": 400
+      },
+      "A_arg_acc_strict": 0.849483,
+      "B_arg_acc_strict": 0.865475,
+      "edit_precision_strict": {
+        "fixes": 14,
+        "breaks": 1,
+        "outcome_changing_edits": 15,
+        "precision_at_edit": 0.933333,
+        "prereg_break_even": 0.5,
+        "clears_prereg": true,
+        "empirical": {
+          "mean_gain_G": 1.0588,
+          "mean_loss_L": 1.0,
+          "p_star_empirical": 0.485714,
+          "n_beneficial": 17,
+          "n_harmful": 1,
+          "observed_arg_edit_precision": 0.944444,
+          "clears_empirical": true
+        }
+      },
+      "movement_strict": {
+        "helped": 18,
+        "hurt": 1,
+        "neutral": 1044,
+        "net": 17
+      }
+    },
+    "full_schema+grounding+consensus": {
+      "n": 400,
+      "escalation_rate": 0.5475,
+      "n_escalated": 219,
+      "A_whole_strict": 0.6775,
+      "B_whole_strict": 0.7125,
+      "delta_whole_strict": 0.035,
+      "bootstrap_whole_strict": {
+        "point": 0.035,
+        "lo": 0.0175,
+        "hi": 0.055,
+        "excludes_0": true,
+        "draws": 2000,
+        "seed": 42,
+        "n": 400
+      },
+      "A_arg_acc_strict": 0.849483,
+      "B_arg_acc_strict": 0.868297,
+      "edit_precision_strict": {
+        "fixes": 15,
+        "breaks": 1,
+        "outcome_changing_edits": 16,
+        "precision_at_edit": 0.9375,
+        "prereg_break_even": 0.5,
+        "clears_prereg": true,
+        "empirical": {
+          "mean_gain_G": 1.1667,
+          "mean_loss_L": 1.0,
+          "p_star_empirical": 0.461538,
+          "n_beneficial": 18,
+          "n_harmful": 1,
+          "observed_arg_edit_precision": 0.947368,
+          "clears_empirical": true
+        }
+      },
+      "movement_strict": {
+        "helped": 21,
+        "hurt": 1,
+        "neutral": 1041,
+        "net": 20
+      }
+    },
+    "full_matches_real_gate": true,
+    "gate_only_no_correction_sanity": {
+      "n_escalated": 219,
+      "escalation_rate": 0.5475,
+      "A_whole_strict": 0.6775,
+      "B_whole_strict": 0.6775,
+      "delta_whole_strict": 0.0,
+      "expectation": "delta must be exactly 0 (B==A everywhere) -- confirms gain comes from the escalation-call EDIT, not from the gate's selection alone"
+    }
+  },
+  "random_gate": {
+    "budget": 219,
+    "n_seeds": 200,
+    "seeds": "0..199",
+    "mean_delta": 0.0244,
+    "stdev_delta": 0.005346,
+    "pctl5_delta": 0.0175,
+    "pctl95_delta": 0.0325,
+    "sharp_delta": 0.035,
+    "sharp_empirical_p_value_one_sided": 0.04,
+    "sharp_beats_all_random_draws": false,
+    "note": "empirical p-value = fraction of the 200 random-subset deltas >= the SHARP gate's delta (one-sided: is random-at-same-budget ever as good as the gate?)."
+  },
+  "confidence_gate": {
+    "n": 400,
+    "escalation_rate": 0.5475,
+    "n_escalated": 219,
+    "A_whole_strict": 0.6775,
+    "B_whole_strict": 0.7175,
+    "delta_whole_strict": 0.04,
+    "bootstrap_whole_strict": {
+      "point": 0.04,
+      "lo": 0.02,
+      "hi": 0.06,
+      "excludes_0": true,
+      "draws": 2000,
+      "seed": 42,
+      "n": 400
+    },
+    "A_arg_acc_strict": 0.849483,
+    "B_arg_acc_strict": 0.870179,
+    "edit_precision_strict": {
+      "fixes": 17,
+      "breaks": 1,
+      "outcome_changing_edits": 18,
+      "precision_at_edit": 0.944444,
+      "prereg_break_even": 0.5,
+      "clears_prereg": true,
+      "empirical": {
+        "mean_gain_G": 1.15,
+        "mean_loss_L": 1.0,
+        "p_star_empirical": 0.465116,
+        "n_beneficial": 20,
+        "n_harmful": 1,
+        "observed_arg_edit_precision": 0.952381,
+        "clears_empirical": true
+      }
+    },
+    "movement_strict": {
+      "helped": 23,
+      "hurt": 1,
+      "neutral": 1039,
+      "net": 22
+    },
+    "field_used": "candidates[0]['avg_logprob'] (rank-0 = 1-best) in .cache/nbest/vab/single_tool_english/<uid>.json",
+    "overlap_with_sharp_gate": 129
+  },
+  "oracle_gate": {
+    "n": 400,
+    "escalation_rate": 0.3225,
+    "n_escalated": 129,
+    "A_whole_strict": 0.6775,
+    "B_whole_strict": 0.725,
+    "delta_whole_strict": 0.0475,
+    "bootstrap_whole_strict": {
+      "point": 0.0475,
+      "lo": 0.0275,
+      "hi": 0.07,
+      "excludes_0": true,
+      "draws": 2000,
+      "seed": 42,
+      "n": 400
+    },
+    "A_arg_acc_strict": 0.849483,
+    "B_arg_acc_strict": 0.873001,
+    "edit_precision_strict": {
+      "fixes": 19,
+      "breaks": 0,
+      "outcome_changing_edits": 19,
+      "precision_at_edit": 1.0,
+      "prereg_break_even": 0.5,
+      "clears_prereg": true,
+      "empirical": {
+        "mean_gain_G": 1.1364,
+        "mean_loss_L": null,
+        "p_star_empirical": 0.0,
+        "n_beneficial": 22,
+        "n_harmful": 0,
+        "observed_arg_edit_precision": 1.0,
+        "clears_empirical": true
+      }
+    },
+    "movement_strict": {
+      "helped": 25,
+      "hurt": 0,
+      "neutral": 1038,
+      "net": 25
+    },
+    "label": "ORACLE / UPPER BOUND — requires gold labels, not achievable by any real gate; reported as headroom only."
+  },
+  "oracle_nbest_headroom": {
+    "source_file": "results/vab/single_tool_english_stage2_ceiling.json",
+    "definition": "existing Stage-2 carry-rate analysis (argument-level, substring-carry of gold values in the transcript; NOT whole-call): fraction of scored gold ARGUMENTS whose value is present as a substring of the target text.",
+    "strict_gold_carry": 0.793979,
+    "strict_whisper_1best_carry": 0.690499,
+    "strict_whisper_5best_union_carry": 0.761054,
+    "fuzzy_gold_carry": 0.816557,
+    "fuzzy_whisper_1best_carry": 0.74412,
+    "fuzzy_whisper_5best_union_carry": 0.773283
+  },
+  "cost": {
+    "A_1best": {
+      "escalation_rate": 0.0,
+      "adjudication_calls": 0,
+      "total_llm_calls_per_utt": 1.0
+    },
+    "sharp_gate": {
+      "escalation_rate": 0.5475,
+      "adjudication_calls": 219,
+      "total_llm_calls_per_utt": 1.5475
+    },
+    "always_adjudicate": {
+      "escalation_rate": 1.0,
+      "adjudication_calls": 400,
+      "total_llm_calls_per_utt": 2.0
+    },
+    "random_gate_matched_budget": {
+      "escalation_rate": 0.5475,
+      "adjudication_calls": 219,
+      "total_llm_calls_per_utt": 1.5475
+    },
+    "confidence_gate": {
+      "escalation_rate": 0.5475,
+      "adjudication_calls": 219,
+      "total_llm_calls_per_utt": 1.5475
+    },
+    "oracle_gate": {
+      "escalation_rate": 0.3225,
+      "adjudication_calls": 129,
+      "total_llm_calls_per_utt": 1.3225
+    },
+    "ablation:schema_only": {
+      "escalation_rate": 0.015,
+      "adjudication_calls": 6,
+      "total_llm_calls_per_utt": 1.015
+    },
+    "ablation:grounding_only": {
+      "escalation_rate": 0.39,
+      "adjudication_calls": 156,
+      "total_llm_calls_per_utt": 1.39
+    },
+    "ablation:consensus_only": {
+      "escalation_rate": 0.2075,
+      "adjudication_calls": 83,
+      "total_llm_calls_per_utt": 1.2075
+    },
+    "ablation:schema+grounding": {
+      "escalation_rate": 0.4025,
+      "adjudication_calls": 161,
+      "total_llm_calls_per_utt": 1.4025
+    },
+    "ablation:schema+consensus": {
+      "escalation_rate": 0.22,
+      "adjudication_calls": 88,
+      "total_llm_calls_per_utt": 1.22
+    },
+    "ablation:grounding+consensus": {
+      "escalation_rate": 0.5375,
+      "adjudication_calls": 215,
+      "total_llm_calls_per_utt": 1.5375
+    },
+    "ablation:full_schema+grounding+consensus": {
+      "escalation_rate": 0.5475,
+      "adjudication_calls": 219,
+      "total_llm_calls_per_utt": 1.5475
+    },
+    "ablation:gate_only_no_correction_sanity": {
+      "escalation_rate": 0.5475,
+      "adjudication_calls": 219,
+      "total_llm_calls_per_utt": 1.5475
+    }
+  }
+}

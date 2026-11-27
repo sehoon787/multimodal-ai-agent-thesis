@@ -1,0 +1,56 @@
+{
+  "provenance": {
+    "script": "scripts/bfcl_stage3.py",
+    "argv": [
+      "scripts/bfcl_stage3.py",
+      "--category",
+      "irrelevance",
+      "--a-out",
+      "results/bfcl/gpu_outputs/out_bfcl_irrelevance_gemma4_12b.jsonl",
+      "--b-out",
+      "results/bfcl/gpu_outputs/out_bfcl_irrelevance_a2_gemma4_12b.jsonl",
+      "--model-id",
+      "google/gemma-4-12B-it",
+      "--arm",
+      "gemma4_12b",
+      "--decline-aware"
+    ],
+    "track": "bfcl_irrelevance",
+    "arm": "gemma4_12b",
+    "model_id": "google/gemma-4-12B-it",
+    "git_rev": "1363c281",
+    "n": 240,
+    "official_scoring": "gorilla bfcl_eval AST checker (faithful port) — our number IS official",
+    "gates": "V2-A1 gate (decline_aware=True): a no-call gated on 'unparseable' ALONE is treated as a legitimate decline and NOT escalated -- scored OFFLINE from the same A2-prompt B generation, no new GPU calls",
+    "m1_edit_acceptance_guard": false,
+    "generation": "GPU batch, greedy do_sample=False"
+  },
+  "category": "irrelevance",
+  "escalation": {
+    "n": 24,
+    "rate": 0.1
+  },
+  "false_call_rate_A": 0.1375,
+  "false_call_rate_B": 0.129167,
+  "restraint_delta_A_minus_B": {
+    "point": 0.008333,
+    "lo": 0.0,
+    "hi": 0.020833,
+    "excludes_0": false,
+    "draws": 2000,
+    "seed": 42,
+    "n": 240
+  },
+  "escalation_split": {
+    "A_declined": {
+      "n": 207,
+      "escalated": 3,
+      "rate": 0.014493
+    },
+    "A_called": {
+      "n": 33,
+      "escalated": 21,
+      "rate": 0.636364
+    }
+  }
+}

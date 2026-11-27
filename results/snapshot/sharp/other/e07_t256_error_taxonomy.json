@@ -1,0 +1,181 @@
+{
+ "provenance": {
+  "script": "scripts/analysis/_analysis_e07_error_taxonomy.py",
+  "variant": "t256",
+  "reads": [
+   "out_bfcl_{cat}_t256_{arm}.jsonl (frozen A; live mirror or the committed sources/bfcl/gpu_outputs copies)",
+   "results/sources/bfcl/bfcl_{cat}_gold.json + devsplit manifests"
+  ],
+  "half": "frozen test half only (n=100/cell)",
+  "classes": [
+   "unparseable",
+   "count",
+   "names",
+   "args(repairable)"
+  ]
+ },
+ "categories": {
+  "multiple": {
+   "arms": {
+    "qwen35_9b": {
+     "a_errors": 20,
+     "unparseable": 5,
+     "count": 3,
+     "names": 2,
+     "args": 10,
+     "repairable_share": 0.5
+    },
+    "llama3b": {
+     "a_errors": 18,
+     "unparseable": 1,
+     "count": 3,
+     "names": 0,
+     "args": 14,
+     "repairable_share": 0.7778
+    },
+    "gemma4_12b": {
+     "a_errors": 20,
+     "unparseable": 5,
+     "count": 2,
+     "names": 0,
+     "args": 13,
+     "repairable_share": 0.65
+    },
+    "gemma4_e4b": {
+     "a_errors": 18,
+     "unparseable": 2,
+     "count": 2,
+     "names": 0,
+     "args": 14,
+     "repairable_share": 0.7778
+    },
+    "qwen35_08b": {
+     "a_errors": 40,
+     "unparseable": 12,
+     "count": 1,
+     "names": 10,
+     "args": 17,
+     "repairable_share": 0.425
+    }
+   },
+   "all_arms": {
+    "a_errors": 116,
+    "unparseable": 25,
+    "count": 11,
+    "names": 12,
+    "args": 68,
+    "repairable_share": 0.5862,
+    "structural_share": 0.4138
+   },
+   "n_test_half": 100
+  },
+  "parallel": {
+   "arms": {
+    "qwen35_9b": {
+     "a_errors": 35,
+     "unparseable": 3,
+     "count": 16,
+     "names": 4,
+     "args": 12,
+     "repairable_share": 0.3429
+    },
+    "llama3b": {
+     "a_errors": 34,
+     "unparseable": 8,
+     "count": 10,
+     "names": 0,
+     "args": 16,
+     "repairable_share": 0.4706
+    },
+    "gemma4_12b": {
+     "a_errors": 41,
+     "unparseable": 9,
+     "count": 12,
+     "names": 0,
+     "args": 20,
+     "repairable_share": 0.4878
+    },
+    "gemma4_e4b": {
+     "a_errors": 37,
+     "unparseable": 7,
+     "count": 10,
+     "names": 0,
+     "args": 20,
+     "repairable_share": 0.5405
+    },
+    "qwen35_08b": {
+     "a_errors": 70,
+     "unparseable": 14,
+     "count": 32,
+     "names": 10,
+     "args": 14,
+     "repairable_share": 0.2
+    }
+   },
+   "all_arms": {
+    "a_errors": 217,
+    "unparseable": 41,
+    "count": 80,
+    "names": 14,
+    "args": 82,
+    "repairable_share": 0.3779,
+    "structural_share": 0.6221
+   },
+   "n_test_half": 100
+  },
+  "parallel_multiple": {
+   "arms": {
+    "qwen35_9b": {
+     "a_errors": 53,
+     "unparseable": 2,
+     "count": 34,
+     "names": 5,
+     "args": 12,
+     "repairable_share": 0.2264
+    },
+    "llama3b": {
+     "a_errors": 49,
+     "unparseable": 9,
+     "count": 27,
+     "names": 3,
+     "args": 10,
+     "repairable_share": 0.2041
+    },
+    "gemma4_12b": {
+     "a_errors": 50,
+     "unparseable": 21,
+     "count": 13,
+     "names": 1,
+     "args": 15,
+     "repairable_share": 0.3
+    },
+    "gemma4_e4b": {
+     "a_errors": 55,
+     "unparseable": 15,
+     "count": 22,
+     "names": 1,
+     "args": 17,
+     "repairable_share": 0.3091
+    },
+    "qwen35_08b": {
+     "a_errors": 81,
+     "unparseable": 9,
+     "count": 46,
+     "names": 9,
+     "args": 17,
+     "repairable_share": 0.2099
+    }
+   },
+   "all_arms": {
+    "a_errors": 288,
+    "unparseable": 56,
+    "count": 142,
+    "names": 19,
+    "args": 71,
+    "repairable_share": 0.2465,
+    "structural_share": 0.7535
+   },
+   "n_test_half": 100
+  }
+ }
+}

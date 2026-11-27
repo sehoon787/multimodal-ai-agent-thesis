@@ -1,0 +1,205 @@
+{
+  "prereg": "PREREG_SBL.md v1.1 secs 1-2; manifest schema per DEVIATIONS_SBL.md",
+  "data_card_py": {
+    "file": "bfcl_live/data_card.py",
+    "sha256": "631c0c3ede6a2c5e40cecc9a5c7df140e53c6e8f550586d4a52a3043f4668abb"
+  },
+  "sharp_gold_files": {
+    "bfcl_irrelevance_gold.json": "6c30bcc515cc748573ec0ce65989cca411c3727deb63822efd0d02514235898e",
+    "bfcl_multiple_gold.json": "862f85c473e9c8f0fc9cc2e352ab702c1b51b662529871b590fda08df41a4844",
+    "bfcl_parallel_gold.json": "7447849cdc806d0ae4d5567100e69d1e0f5f1a4c43f217808df572a303da7b13",
+    "bfcl_parallel_multiple_gold.json": "974cb2612cc01d29297db4151ed1eaa86fcea0f0ba7c84f56793689a1f831601",
+    "bfcl_simple_gold.json": "b5a6ad19bdda7b57551359409885ee9e37a56426580daeeadfa25f23b004b6be"
+  },
+  "n_gold_strings": 11150,
+  "rule_f_normalization": "lowercase, whitespace collapsed; string values only, dict keys excluded",
+  "seeds": {
+    "multiple": 20261211,
+    "irrelevance": 20261212,
+    "voice": 20261213
+  },
+  "voices": [
+    "af_heart",
+    "af_bella",
+    "am_fenrir",
+    "am_michael",
+    "bf_emma",
+    "bf_isabella",
+    "bm_fable",
+    "bm_george"
+  ],
+  "categories": {
+    "simple": {
+      "source": {
+        "items": {
+          "file": "/Volumes/Barracuda/sharp_bfcl_live/data/v3/BFCL_v3_live_simple.json",
+          "sha256": "10e5cedb6dc73cd16bc430755643c658d6032a69363dfc41a22a84988eaa312a"
+        },
+        "answers": {
+          "file": "/Volumes/Barracuda/sharp_bfcl_live/data/v3/possible_answer/BFCL_v3_live_simple.json",
+          "sha256": "4a1988780cdd8a723967587614cb84a9f53aa5d6fd37f83c78a0dd7acc2f3d15"
+        }
+      },
+      "eligible_a_to_d": {
+        "file": "eligible_simple.json",
+        "sha256": "2d7c538076ef7c317b7554dfd96e4f9866189c186dcf1bc3ba51f3feba154c37",
+        "n": 207
+      },
+      "excluded": [],
+      "n_excluded": {
+        "e": 0,
+        "f": 0
+      },
+      "eligible_a_to_f": {
+        "file": "eligible_simple.json",
+        "sha256": "2d7c538076ef7c317b7554dfd96e4f9866189c186dcf1bc3ba51f3feba154c37",
+        "n": 207
+      },
+      "sample": {
+        "n": 207,
+        "seed": null
+      },
+      "manifest": {
+        "file": "manifest_simple.jsonl",
+        "sha256": "c7d7488e9878f18ccace049ee8263ca4117a69a4ef60b6999f9e5d7b0620472f"
+      },
+      "voice_counts": {
+        "af_bella": 27,
+        "af_heart": 30,
+        "am_fenrir": 29,
+        "am_michael": 26,
+        "bf_emma": 16,
+        "bf_isabella": 29,
+        "bm_fable": 32,
+        "bm_george": 18
+      }
+    },
+    "multiple": {
+      "source": {
+        "items": {
+          "file": "/Volumes/Barracuda/sharp_bfcl_live/data/v3/BFCL_v3_live_multiple.json",
+          "sha256": "791d1faaf5ba5579196cd45a5fb37fa096d88848d6077f33cb6e2d22ebf58206"
+        },
+        "answers": {
+          "file": "/Volumes/Barracuda/sharp_bfcl_live/data/v3/possible_answer/BFCL_v3_live_multiple.json",
+          "sha256": "97e90d59c5bd76c55a2920ce93e5566e9046307d3f558578f085f9d3a56c3084"
+        }
+      },
+      "eligible_a_to_d": {
+        "file": "eligible_multiple.json",
+        "sha256": "da56179bf86fe034a0c729fdbaf6ac355f25e00e42b7f7f8c60e3519ad2098c2",
+        "n": 967
+      },
+      "excluded": [
+        {
+          "id": "live_multiple_190-84-0",
+          "rule": "f",
+          "text_normalized": "find out the rewards for playing fortnite on playstation platform with different missions and trophies"
+        }
+      ],
+      "n_excluded": {
+        "e": 0,
+        "f": 1
+      },
+      "eligible_a_to_f": {
+        "file": "eligible_multiple.json",
+        "sha256": "6733f0d211e3459f0ee470c6ea4aa021a903a81b4cd7e3208e6e0a553ff74d91",
+        "n": 966
+      },
+      "sample": {
+        "n": 500,
+        "seed": 20261211
+      },
+      "manifest": {
+        "file": "manifest_multiple.jsonl",
+        "sha256": "dc21217efbc6a96d88a4a461148aad417d7127b3a326e695bfc97814eeb9672f"
+      },
+      "voice_counts": {
+        "af_bella": 63,
+        "af_heart": 61,
+        "am_fenrir": 82,
+        "am_michael": 65,
+        "bf_emma": 58,
+        "bf_isabella": 59,
+        "bm_fable": 61,
+        "bm_george": 51
+      }
+    },
+    "irrelevance": {
+      "source": {
+        "items": {
+          "file": "/Volumes/Barracuda/sharp_bfcl_live/data/v3/BFCL_v3_live_irrelevance.json",
+          "sha256": "0d259e1c3ab6ba06c2a51911e2f49ecaa2eac3723a4a14f183a7687955e61338"
+        },
+        "answers": {
+          "file": "/Volumes/Barracuda/sharp_bfcl_live/data/v3/possible_answer/BFCL_v3_live_irrelevance.json",
+          "sha256": null
+        }
+      },
+      "eligible_a_to_d": {
+        "file": "eligible_irrelevance.json",
+        "sha256": "8f3d48444faec8a5e5a1bc519fca8f788066a368425ce3849593f5f68d7a7d94",
+        "n": 603
+      },
+      "excluded": [
+        {
+          "id": "live_irrelevance_300-74-0",
+          "rule": "f",
+          "text_normalized": "retrieve the average house price in california"
+        },
+        {
+          "id": "live_irrelevance_486-140-0",
+          "rule": "f",
+          "text_normalized": "what is the gold price today in usa?"
+        },
+        {
+          "id": "live_irrelevance_793-302-0",
+          "rule": "f",
+          "text_normalized": "calculate the derivative of the function 3x^2 + 2x - 1."
+        },
+        {
+          "id": "live_irrelevance_835-326-0",
+          "rule": "f",
+          "text_normalized": "calculate the area of a triangle given the base is 10 meters and height is 5 meters."
+        },
+        {
+          "id": "live_irrelevance_838-328-0",
+          "rule": "f",
+          "text_normalized": "what is the equivalent of $20 in british pounds?"
+        },
+        {
+          "id": "live_irrelevance_841-331-0",
+          "rule": "f",
+          "text_normalized": "calculate the area of a triangle given the base is 10 meters and height is 5 meters."
+        }
+      ],
+      "n_excluded": {
+        "e": 0,
+        "f": 6
+      },
+      "eligible_a_to_f": {
+        "file": "eligible_irrelevance.json",
+        "sha256": "65780cc6debeaed9b3bb9f68376f8bc943a355f474a43278410e310c1c83c7c6",
+        "n": 597
+      },
+      "sample": {
+        "n": 500,
+        "seed": 20261212
+      },
+      "manifest": {
+        "file": "manifest_irrelevance.jsonl",
+        "sha256": "a06b757fbaa0e62668a2587f09390170dfc72c355bf5a517cf01615c3a2e8230"
+      },
+      "voice_counts": {
+        "af_bella": 73,
+        "af_heart": 57,
+        "am_fenrir": 63,
+        "am_michael": 44,
+        "bf_emma": 71,
+        "bf_isabella": 55,
+        "bm_fable": 61,
+        "bm_george": 76
+      }
+    }
+  }
+}

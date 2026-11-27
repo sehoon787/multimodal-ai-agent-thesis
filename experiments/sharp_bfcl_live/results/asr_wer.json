@@ -1,0 +1,23 @@
+{
+  "normalizer": "sharp vab.norm (lowercase, strip punctuation, collapse whitespace; numerals not expanded)",
+  "categories": {
+    "simple": {
+      "n_utts": 207,
+      "n_ref_words": 3927,
+      "n_errors": 452,
+      "wer": 0.11510058568882098
+    },
+    "multiple": {
+      "n_utts": 500,
+      "n_ref_words": 9327,
+      "n_errors": 745,
+      "wer": 0.07987562989171224
+    },
+    "irrelevance": {
+      "n_utts": 500,
+      "n_ref_words": 6810,
+      "n_errors": 577,
+      "wer": 0.08472834067547724
+    }
+  }
+}

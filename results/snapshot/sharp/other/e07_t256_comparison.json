@@ -1,0 +1,1612 @@
+{
+ "provenance": {
+  "script": "scripts/analysis/_analysis_e07_t256_comparison.py",
+  "scorer": "scripts/pipeline/bfcl_stage3.compute via scripts/pipeline/devlane_score.py",
+  "protocol": "guard (M1) chosen on the dev half, test half scored once under it (docs/E07_MULTICALL_GATE_DESIGN.md)",
+  "bootstrap": {
+   "draws": 2000,
+   "seed": 42,
+   "paired": "per-utterance",
+   "ci": "95% percentile"
+  },
+  "old": "max_new_tokens=64 (vab_colab_batch.MAX_NEW_TOKENS)",
+  "new": "max_new_tokens=256 (run_toolcall_gpu.E07_T256_MAX_NEW_TOKENS), `_t256` files",
+  "truncation_heuristic": "stripped completion's last character not in '])}>\"'",
+  "taxonomy": {
+   "old": "results/diagnostics/e07_error_taxonomy.json",
+   "new": "results/diagnostics/e07_t256_error_taxonomy.json"
+  }
+ },
+ "cells": [
+  {
+   "category": "multiple",
+   "arm": "qwen35_9b",
+   "old": {
+    "state": "READY",
+    "a_file": "results/devlane_outputs/out_bfcl_multiple_qwen35_9b.jsonl",
+    "b_file": "results/devlane_outputs/out_bfcl_multiple_e07b_qwen35_9b.jsonl",
+    "guard_chosen": false,
+    "n_test_half": 100,
+    "A": 0.83,
+    "B": 0.87,
+    "delta": {
+     "point": 0.04,
+     "lo": -0.02,
+     "hi": 0.1,
+     "excludes_0": false,
+     "draws": 2000,
+     "seed": 42,
+     "n": 100
+    },
+    "escalation_rate": 0.54,
+    "edit_precision": {
+     "fixes": 7,
+     "breaks": 3,
+     "precision_at_edit": 0.7,
+     "prereg_break_even": 0.5,
+     "clears_prereg": true
+    },
+    "arity_guard_delta": {
+     "point": 0.04,
+     "lo": -0.02,
+     "hi": 0.1,
+     "excludes_0": false,
+     "draws": 2000,
+     "seed": 42,
+     "n": 100
+    },
+    "arity_guard_B": 0.87,
+    "trunc_A": {
+     "n": 200,
+     "truncated": 0,
+     "rate": 0.0
+    },
+    "trunc_B": {
+     "n": 110,
+     "truncated": 0,
+     "rate": 0.0
+    }
+   },
+   "new": {
+    "state": "READY",
+    "a_file": "results/devlane_outputs/out_bfcl_multiple_t256_qwen35_9b.jsonl",
+    "b_file": "results/devlane_outputs/out_bfcl_multiple_t256_e07b_qwen35_9b.jsonl",
+    "guard_chosen": false,
+    "n_test_half": 100,
+    "A": 0.83,
+    "B": 0.87,
+    "delta": {
+     "point": 0.04,
+     "lo": -0.02,
+     "hi": 0.1,
+     "excludes_0": false,
+     "draws": 2000,
+     "seed": 42,
+     "n": 100
+    },
+    "escalation_rate": 0.54,
+    "edit_precision": {
+     "fixes": 7,
+     "breaks": 3,
+     "precision_at_edit": 0.7,
+     "prereg_break_even": 0.5,
+     "clears_prereg": true
+    },
+    "arity_guard_delta": {
+     "point": 0.04,
+     "lo": -0.02,
+     "hi": 0.1,
+     "excludes_0": false,
+     "draws": 2000,
+     "seed": 42,
+     "n": 100
+    },
+    "arity_guard_B": 0.87,
+    "trunc_A": {
+     "n": 200,
+     "truncated": 0,
+     "rate": 0.0
+    },
+    "trunc_B": {
+     "n": 110,
+     "truncated": 0,
+     "rate": 0.0
+    }
+   },
+   "arg_error_share_old": {
+    "a_errors": 20,
+    "args": 10,
+    "share": 0.5
+   },
+   "arg_error_share_new": {
+    "a_errors": 20,
+    "args": 10,
+    "share": 0.5
+   }
+  },
+  {
+   "category": "multiple",
+   "arm": "llama3b",
+   "old": {
+    "state": "READY",
+    "a_file": "results/devlane_outputs/out_bfcl_multiple_llama3b.jsonl",
+    "b_file": "results/devlane_outputs/out_bfcl_multiple_e07b_llama3b.jsonl",
+    "guard_chosen": true,
+    "n_test_half": 100,
+    "A": 0.85,
+    "B": 0.86,
+    "delta": {
+     "point": 0.01,
+     "lo": -0.02,
+     "hi": 0.05,
+     "excludes_0": false,
+     "draws": 2000,
+     "seed": 42,
+     "n": 100
+    },
+    "escalation_rate": 0.52,
+    "edit_precision": {
+     "fixes": 2,
+     "breaks": 1,
+     "precision_at_edit": 0.666667,
+     "prereg_break_even": 0.5,
+     "clears_prereg": true
+    },
+    "arity_guard_delta": {
+     "point": 0.01,
+     "lo": -0.02,
+     "hi": 0.05,
+     "excludes_0": false,
+     "draws": 2000,
+     "seed": 42,
+     "n": 100
+    },
+    "arity_guard_B": 0.86,
+    "trunc_A": {
+     "n": 200,
+     "truncated": 0,
+     "rate": 0.0
+    },
+    "trunc_B": {
+     "n": 105,
+     "truncated": 1,
+     "rate": 0.0095
+    }
+   },
+   "new": {
+    "state": "READY",
+    "a_file": "results/devlane_outputs/out_bfcl_multiple_t256_llama3b.jsonl",
+    "b_file": "results/devlane_outputs/out_bfcl_multiple_t256_e07b_llama3b.jsonl",
+    "guard_chosen": true,
+    "n_test_half": 100,
+    "A": 0.85,
+    "B": 0.86,
+    "delta": {
+     "point": 0.01,
+     "lo": -0.02,
+     "hi": 0.05,
+     "excludes_0": false,
+     "draws": 2000,
+     "seed": 42,
+     "n": 100
+    },
+    "escalation_rate": 0.51,
+    "edit_precision": {
+     "fixes": 2,
+     "breaks": 1,
+     "precision_at_edit": 0.666667,
+     "prereg_break_even": 0.5,
+     "clears_prereg": true
+    },
+    "arity_guard_delta": {
+     "point": 0.01,
+     "lo": -0.02,
+     "hi": 0.05,
+     "excludes_0": false,
+     "draws": 2000,
+     "seed": 42,
+     "n": 100
+    },
+    "arity_guard_B": 0.86,
+    "trunc_A": {
+     "n": 200,
+     "truncated": 0,
+     "rate": 0.0
+    },
+    "trunc_B": {
+     "n": 104,
+     "truncated": 1,
+     "rate": 0.0096
+    }
+   },
+   "arg_error_share_old": {
+    "a_errors": 17,
+    "args": 12,
+    "share": 0.7059
+   },
+   "arg_error_share_new": {
+    "a_errors": 18,
+    "args": 14,
+    "share": 0.7778
+   }
+  },
+  {
+   "category": "multiple",
+   "arm": "gemma4_12b",
+   "old": {
+    "state": "READY",
+    "a_file": "results/devlane_outputs/out_bfcl_multiple_gemma4_12b.jsonl",
+    "b_file": "results/devlane_outputs/out_bfcl_multiple_e07b_gemma4_12b.jsonl",
+    "guard_chosen": false,
+    "n_test_half": 100,
+    "A": 0.82,
+    "B": 0.9,
+    "delta": {
+     "point": 0.08,
+     "lo": 0.03,
+     "hi": 0.13,
+     "excludes_0": true,
+     "draws": 2000,
+     "seed": 42,
+     "n": 100
+    },
+    "escalation_rate": 0.48,
+    "edit_precision": {
+     "fixes": 8,
+     "breaks": 0,
+     "precision_at_edit": 1.0,
+     "prereg_break_even": 0.5,
+     "clears_prereg": true
+    },
+    "arity_guard_delta": {
+     "point": 0.08,
+     "lo": 0.03,
+     "hi": 0.13,
+     "excludes_0": true,
+     "draws": 2000,
+     "seed": 42,
+     "n": 100
+    },
+    "arity_guard_B": 0.9,
+    "trunc_A": {
+     "n": 200,
+     "truncated": 7,
+     "rate": 0.035
+    },
+    "trunc_B": {
+     "n": 95,
+     "truncated": 0,
+     "rate": 0.0
+    }
+   },
+   "new": {
+    "state": "READY",
+    "a_file": "results/devlane_outputs/out_bfcl_multiple_t256_gemma4_12b.jsonl",
+    "b_file": "results/devlane_outputs/out_bfcl_multiple_t256_e07b_gemma4_12b.jsonl",
+    "guard_chosen": false,
+    "n_test_half": 100,
+    "A": 0.82,
+    "B": 0.9,
+    "delta": {
+     "point": 0.08,
+     "lo": 0.03,
+     "hi": 0.13,
+     "excludes_0": true,
+     "draws": 2000,
+     "seed": 42,
+     "n": 100
+    },
+    "escalation_rate": 0.48,
+    "edit_precision": {
+     "fixes": 8,
+     "breaks": 0,
+     "precision_at_edit": 1.0,
+     "prereg_break_even": 0.5,
+     "clears_prereg": true
+    },
+    "arity_guard_delta": {
+     "point": 0.08,
+     "lo": 0.03,
+     "hi": 0.13,
+     "excludes_0": true,
+     "draws": 2000,
+     "seed": 42,
+     "n": 100
+    },
+    "arity_guard_B": 0.9,
+    "trunc_A": {
+     "n": 200,
+     "truncated": 6,
+     "rate": 0.03
+    },
+    "trunc_B": {
+     "n": 95,
+     "truncated": 0,
+     "rate": 0.0
+    }
+   },
+   "arg_error_share_old": {
+    "a_errors": 20,
+    "args": 13,
+    "share": 0.65
+   },
+   "arg_error_share_new": {
+    "a_errors": 20,
+    "args": 13,
+    "share": 0.65
+   }
+  },
+  {
+   "category": "multiple",
+   "arm": "gemma4_e4b",
+   "old": {
+    "state": "READY",
+    "a_file": "results/devlane_outputs/out_bfcl_multiple_gemma4_e4b.jsonl",
+    "b_file": "results/devlane_outputs/out_bfcl_multiple_e07b_gemma4_e4b.jsonl",
+    "guard_chosen": false,
+    "n_test_half": 100,
+    "A": 0.84,
+    "B": 0.91,
+    "delta": {
+     "point": 0.07,
+     "lo": 0.02,
+     "hi": 0.13,
+     "excludes_0": true,
+     "draws": 2000,
+     "seed": 42,
+     "n": 100
+    },
+    "escalation_rate": 0.5,
+    "edit_precision": {
+     "fixes": 8,
+     "breaks": 1,
+     "precision_at_edit": 0.888889,
+     "prereg_break_even": 0.5,
+     "clears_prereg": true
+    },
+    "arity_guard_delta": {
+     "point": 0.07,
+     "lo": 0.02,
+     "hi": 0.13,
+     "excludes_0": true,
+     "draws": 2000,
+     "seed": 42,
+     "n": 100
+    },
+    "arity_guard_B": 0.91,
+    "trunc_A": {
+     "n": 200,
+     "truncated": 3,
+     "rate": 0.015
+    },
+    "trunc_B": {
+     "n": 99,
+     "truncated": 0,
+     "rate": 0.0
+    }
+   },
+   "new": {
+    "state": "READY",
+    "a_file": "results/devlane_outputs/out_bfcl_multiple_t256_gemma4_e4b.jsonl",
+    "b_file": "results/devlane_outputs/out_bfcl_multiple_t256_e07b_gemma4_e4b.jsonl",
+    "guard_chosen": false,
+    "n_test_half": 100,
+    "A": 0.84,
+    "B": 0.91,
+    "delta": {
+     "point": 0.07,
+     "lo": 0.02,
+     "hi": 0.13,
+     "excludes_0": true,
+     "draws": 2000,
+     "seed": 42,
+     "n": 100
+    },
+    "escalation_rate": 0.5,
+    "edit_precision": {
+     "fixes": 8,
+     "breaks": 1,
+     "precision_at_edit": 0.888889,
+     "prereg_break_even": 0.5,
+     "clears_prereg": true
+    },
+    "arity_guard_delta": {
+     "point": 0.07,
+     "lo": 0.02,
+     "hi": 0.13,
+     "excludes_0": true,
+     "draws": 2000,
+     "seed": 42,
+     "n": 100
+    },
+    "arity_guard_B": 0.91,
+    "trunc_A": {
+     "n": 200,
+     "truncated": 2,
+     "rate": 0.01
+    },
+    "trunc_B": {
+     "n": 99,
+     "truncated": 0,
+     "rate": 0.0
+    }
+   },
+   "arg_error_share_old": {
+    "a_errors": 18,
+    "args": 14,
+    "share": 0.7778
+   },
+   "arg_error_share_new": {
+    "a_errors": 18,
+    "args": 14,
+    "share": 0.7778
+   }
+  },
+  {
+   "category": "multiple",
+   "arm": "qwen35_08b",
+   "old": {
+    "state": "READY",
+    "a_file": "results/devlane_outputs/out_bfcl_multiple_qwen35_08b.jsonl",
+    "b_file": "results/devlane_outputs/out_bfcl_multiple_e07b_qwen35_08b.jsonl",
+    "guard_chosen": true,
+    "n_test_half": 100,
+    "A": 0.6,
+    "B": 0.62,
+    "delta": {
+     "point": 0.02,
+     "lo": -0.02,
+     "hi": 0.06,
+     "excludes_0": false,
+     "draws": 2000,
+     "seed": 42,
+     "n": 100
+    },
+    "escalation_rate": 0.66,
+    "edit_precision": {
+     "fixes": 3,
+     "breaks": 1,
+     "precision_at_edit": 0.75,
+     "prereg_break_even": 0.5,
+     "clears_prereg": true
+    },
+    "arity_guard_delta": {
+     "point": 0.02,
+     "lo": -0.02,
+     "hi": 0.06,
+     "excludes_0": false,
+     "draws": 2000,
+     "seed": 42,
+     "n": 100
+    },
+    "arity_guard_B": 0.62,
+    "trunc_A": {
+     "n": 200,
+     "truncated": 4,
+     "rate": 0.02
+    },
+    "trunc_B": {
+     "n": 135,
+     "truncated": 0,
+     "rate": 0.0
+    }
+   },
+   "new": {
+    "state": "READY",
+    "a_file": "results/devlane_outputs/out_bfcl_multiple_t256_qwen35_08b.jsonl",
+    "b_file": "results/devlane_outputs/out_bfcl_multiple_t256_e07b_qwen35_08b.jsonl",
+    "guard_chosen": true,
+    "n_test_half": 100,
+    "A": 0.6,
+    "B": 0.62,
+    "delta": {
+     "point": 0.02,
+     "lo": -0.02,
+     "hi": 0.06,
+     "excludes_0": false,
+     "draws": 2000,
+     "seed": 42,
+     "n": 100
+    },
+    "escalation_rate": 0.66,
+    "edit_precision": {
+     "fixes": 3,
+     "breaks": 1,
+     "precision_at_edit": 0.75,
+     "prereg_break_even": 0.5,
+     "clears_prereg": true
+    },
+    "arity_guard_delta": {
+     "point": 0.02,
+     "lo": -0.02,
+     "hi": 0.06,
+     "excludes_0": false,
+     "draws": 2000,
+     "seed": 42,
+     "n": 100
+    },
+    "arity_guard_B": 0.62,
+    "trunc_A": {
+     "n": 200,
+     "truncated": 3,
+     "rate": 0.015
+    },
+    "trunc_B": {
+     "n": 135,
+     "truncated": 0,
+     "rate": 0.0
+    }
+   },
+   "arg_error_share_old": {
+    "a_errors": 40,
+    "args": 17,
+    "share": 0.425
+   },
+   "arg_error_share_new": {
+    "a_errors": 40,
+    "args": 17,
+    "share": 0.425
+   }
+  },
+  {
+   "category": "parallel",
+   "arm": "qwen35_9b",
+   "old": {
+    "state": "READY",
+    "a_file": "results/devlane_outputs/out_bfcl_parallel_qwen35_9b.jsonl",
+    "b_file": "results/devlane_outputs/out_bfcl_parallel_e07b_qwen35_9b.jsonl",
+    "guard_chosen": false,
+    "n_test_half": 100,
+    "A": 0.52,
+    "B": 0.55,
+    "delta": {
+     "point": 0.03,
+     "lo": -0.01,
+     "hi": 0.08,
+     "excludes_0": false,
+     "draws": 2000,
+     "seed": 42,
+     "n": 100
+    },
+    "escalation_rate": 0.62,
+    "edit_precision": {
+     "fixes": 4,
+     "breaks": 1,
+     "precision_at_edit": 0.8,
+     "prereg_break_even": 0.5,
+     "clears_prereg": true
+    },
+    "arity_guard_delta": {
+     "point": 0.02,
+     "lo": -0.01,
+     "hi": 0.06,
+     "excludes_0": false,
+     "draws": 2000,
+     "seed": 42,
+     "n": 100
+    },
+    "arity_guard_B": 0.54,
+    "trunc_A": {
+     "n": 200,
+     "truncated": 51,
+     "rate": 0.255
+    },
+    "trunc_B": {
+     "n": 127,
+     "truncated": 30,
+     "rate": 0.2362
+    }
+   },
+   "new": {
+    "state": "READY",
+    "a_file": "results/devlane_outputs/out_bfcl_parallel_t256_qwen35_9b.jsonl",
+    "b_file": "results/devlane_outputs/out_bfcl_parallel_t256_e07b_qwen35_9b.jsonl",
+    "guard_chosen": false,
+    "n_test_half": 100,
+    "A": 0.65,
+    "B": 0.67,
+    "delta": {
+     "point": 0.02,
+     "lo": -0.02,
+     "hi": 0.07,
+     "excludes_0": false,
+     "draws": 2000,
+     "seed": 42,
+     "n": 100
+    },
+    "escalation_rate": 0.61,
+    "edit_precision": {
+     "fixes": 4,
+     "breaks": 2,
+     "precision_at_edit": 0.666667,
+     "prereg_break_even": 0.5,
+     "clears_prereg": true
+    },
+    "arity_guard_delta": {
+     "point": 0.02,
+     "lo": -0.01,
+     "hi": 0.06,
+     "excludes_0": false,
+     "draws": 2000,
+     "seed": 42,
+     "n": 100
+    },
+    "arity_guard_B": 0.67,
+    "trunc_A": {
+     "n": 200,
+     "truncated": 1,
+     "rate": 0.005
+    },
+    "trunc_B": {
+     "n": 126,
+     "truncated": 0,
+     "rate": 0.0
+    }
+   },
+   "arg_error_share_old": {
+    "a_errors": 48,
+    "args": 6,
+    "share": 0.125
+   },
+   "arg_error_share_new": {
+    "a_errors": 35,
+    "args": 12,
+    "share": 0.3429
+   }
+  },
+  {
+   "category": "parallel",
+   "arm": "llama3b",
+   "old": {
+    "state": "READY",
+    "a_file": "results/devlane_outputs/out_bfcl_parallel_llama3b.jsonl",
+    "b_file": "results/devlane_outputs/out_bfcl_parallel_e07b_llama3b.jsonl",
+    "guard_chosen": true,
+    "n_test_half": 100,
+    "A": 0.57,
+    "B": 0.47,
+    "delta": {
+     "point": -0.1,
+     "lo": -0.16,
+     "hi": -0.04,
+     "excludes_0": true,
+     "draws": 2000,
+     "seed": 42,
+     "n": 100
+    },
+    "escalation_rate": 0.6,
+    "edit_precision": {
+     "fixes": 0,
+     "breaks": 10,
+     "precision_at_edit": 0.0,
+     "prereg_break_even": 0.5,
+     "clears_prereg": false
+    },
+    "arity_guard_delta": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "excludes_0": false,
+     "draws": 2000,
+     "seed": 42,
+     "n": 100
+    },
+    "arity_guard_B": 0.57,
+    "trunc_A": {
+     "n": 200,
+     "truncated": 37,
+     "rate": 0.185
+    },
+    "trunc_B": {
+     "n": 117,
+     "truncated": 18,
+     "rate": 0.1538
+    }
+   },
+   "new": {
+    "state": "READY",
+    "a_file": "results/devlane_outputs/out_bfcl_parallel_t256_llama3b.jsonl",
+    "b_file": "results/devlane_outputs/out_bfcl_parallel_t256_e07b_llama3b.jsonl",
+    "guard_chosen": true,
+    "n_test_half": 100,
+    "A": 0.66,
+    "B": 0.55,
+    "delta": {
+     "point": -0.11,
+     "lo": -0.17,
+     "hi": -0.05,
+     "excludes_0": true,
+     "draws": 2000,
+     "seed": 42,
+     "n": 100
+    },
+    "escalation_rate": 0.6,
+    "edit_precision": {
+     "fixes": 0,
+     "breaks": 11,
+     "precision_at_edit": 0.0,
+     "prereg_break_even": 0.5,
+     "clears_prereg": false
+    },
+    "arity_guard_delta": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "excludes_0": false,
+     "draws": 2000,
+     "seed": 42,
+     "n": 100
+    },
+    "arity_guard_B": 0.66,
+    "trunc_A": {
+     "n": 200,
+     "truncated": 0,
+     "rate": 0.0
+    },
+    "trunc_B": {
+     "n": 119,
+     "truncated": 1,
+     "rate": 0.0084
+    }
+   },
+   "arg_error_share_old": {
+    "a_errors": 43,
+    "args": 11,
+    "share": 0.2558
+   },
+   "arg_error_share_new": {
+    "a_errors": 34,
+    "args": 16,
+    "share": 0.4706
+   }
+  },
+  {
+   "category": "parallel",
+   "arm": "gemma4_12b",
+   "old": {
+    "state": "READY",
+    "a_file": "results/devlane_outputs/out_bfcl_parallel_gemma4_12b.jsonl",
+    "b_file": "results/devlane_outputs/out_bfcl_parallel_e07b_gemma4_12b.jsonl",
+    "guard_chosen": false,
+    "n_test_half": 100,
+    "A": 0.38,
+    "B": 0.41,
+    "delta": {
+     "point": 0.03,
+     "lo": 0.0,
+     "hi": 0.07,
+     "excludes_0": false,
+     "draws": 2000,
+     "seed": 42,
+     "n": 100
+    },
+    "escalation_rate": 0.57,
+    "edit_precision": {
+     "fixes": 3,
+     "breaks": 0,
+     "precision_at_edit": 1.0,
+     "prereg_break_even": 0.5,
+     "clears_prereg": true
+    },
+    "arity_guard_delta": {
+     "point": 0.03,
+     "lo": 0.0,
+     "hi": 0.07,
+     "excludes_0": false,
+     "draws": 2000,
+     "seed": 42,
+     "n": 100
+    },
+    "arity_guard_B": 0.41,
+    "trunc_A": {
+     "n": 200,
+     "truncated": 94,
+     "rate": 0.47
+    },
+    "trunc_B": {
+     "n": 112,
+     "truncated": 33,
+     "rate": 0.2946
+    }
+   },
+   "new": {
+    "state": "READY",
+    "a_file": "results/devlane_outputs/out_bfcl_parallel_t256_gemma4_12b.jsonl",
+    "b_file": "results/devlane_outputs/out_bfcl_parallel_t256_e07b_gemma4_12b.jsonl",
+    "guard_chosen": false,
+    "n_test_half": 100,
+    "A": 0.59,
+    "B": 0.63,
+    "delta": {
+     "point": 0.04,
+     "lo": 0.01,
+     "hi": 0.09,
+     "excludes_0": true,
+     "draws": 2000,
+     "seed": 42,
+     "n": 100
+    },
+    "escalation_rate": 0.59,
+    "edit_precision": {
+     "fixes": 4,
+     "breaks": 0,
+     "precision_at_edit": 1.0,
+     "prereg_break_even": 0.5,
+     "clears_prereg": true
+    },
+    "arity_guard_delta": {
+     "point": 0.04,
+     "lo": 0.01,
+     "hi": 0.09,
+     "excludes_0": true,
+     "draws": 2000,
+     "seed": 42,
+     "n": 100
+    },
+    "arity_guard_B": 0.63,
+    "trunc_A": {
+     "n": 200,
+     "truncated": 19,
+     "rate": 0.095
+    },
+    "trunc_B": {
+     "n": 116,
+     "truncated": 0,
+     "rate": 0.0
+    }
+   },
+   "arg_error_share_old": {
+    "a_errors": 62,
+    "args": 8,
+    "share": 0.129
+   },
+   "arg_error_share_new": {
+    "a_errors": 41,
+    "args": 20,
+    "share": 0.4878
+   }
+  },
+  {
+   "category": "parallel",
+   "arm": "gemma4_e4b",
+   "old": {
+    "state": "READY",
+    "a_file": "results/devlane_outputs/out_bfcl_parallel_gemma4_e4b.jsonl",
+    "b_file": "results/devlane_outputs/out_bfcl_parallel_e07b_gemma4_e4b.jsonl",
+    "guard_chosen": false,
+    "n_test_half": 100,
+    "A": 0.41,
+    "B": 0.45,
+    "delta": {
+     "point": 0.04,
+     "lo": 0.01,
+     "hi": 0.08,
+     "excludes_0": true,
+     "draws": 2000,
+     "seed": 42,
+     "n": 100
+    },
+    "escalation_rate": 0.56,
+    "edit_precision": {
+     "fixes": 4,
+     "breaks": 0,
+     "precision_at_edit": 1.0,
+     "prereg_break_even": 0.5,
+     "clears_prereg": true
+    },
+    "arity_guard_delta": {
+     "point": 0.04,
+     "lo": 0.01,
+     "hi": 0.08,
+     "excludes_0": true,
+     "draws": 2000,
+     "seed": 42,
+     "n": 100
+    },
+    "arity_guard_B": 0.45,
+    "trunc_A": {
+     "n": 200,
+     "truncated": 78,
+     "rate": 0.39
+    },
+    "trunc_B": {
+     "n": 110,
+     "truncated": 23,
+     "rate": 0.2091
+    }
+   },
+   "new": {
+    "state": "READY",
+    "a_file": "results/devlane_outputs/out_bfcl_parallel_t256_gemma4_e4b.jsonl",
+    "b_file": "results/devlane_outputs/out_bfcl_parallel_t256_e07b_gemma4_e4b.jsonl",
+    "guard_chosen": false,
+    "n_test_half": 100,
+    "A": 0.63,
+    "B": 0.68,
+    "delta": {
+     "point": 0.05,
+     "lo": 0.01,
+     "hi": 0.1,
+     "excludes_0": true,
+     "draws": 2000,
+     "seed": 42,
+     "n": 100
+    },
+    "escalation_rate": 0.57,
+    "edit_precision": {
+     "fixes": 5,
+     "breaks": 0,
+     "precision_at_edit": 1.0,
+     "prereg_break_even": 0.5,
+     "clears_prereg": true
+    },
+    "arity_guard_delta": {
+     "point": 0.05,
+     "lo": 0.01,
+     "hi": 0.1,
+     "excludes_0": true,
+     "draws": 2000,
+     "seed": 42,
+     "n": 100
+    },
+    "arity_guard_B": 0.68,
+    "trunc_A": {
+     "n": 200,
+     "truncated": 7,
+     "rate": 0.035
+    },
+    "trunc_B": {
+     "n": 114,
+     "truncated": 0,
+     "rate": 0.0
+    }
+   },
+   "arg_error_share_old": {
+    "a_errors": 59,
+    "args": 8,
+    "share": 0.1356
+   },
+   "arg_error_share_new": {
+    "a_errors": 37,
+    "args": 20,
+    "share": 0.5405
+   }
+  },
+  {
+   "category": "parallel",
+   "arm": "qwen35_08b",
+   "old": {
+    "state": "READY",
+    "a_file": "results/devlane_outputs/out_bfcl_parallel_qwen35_08b.jsonl",
+    "b_file": "results/devlane_outputs/out_bfcl_parallel_e07b_qwen35_08b.jsonl",
+    "guard_chosen": false,
+    "n_test_half": 100,
+    "A": 0.22,
+    "B": 0.23,
+    "delta": {
+     "point": 0.01,
+     "lo": 0.0,
+     "hi": 0.03,
+     "excludes_0": false,
+     "draws": 2000,
+     "seed": 42,
+     "n": 100
+    },
+    "escalation_rate": 0.7,
+    "edit_precision": {
+     "fixes": 1,
+     "breaks": 0,
+     "precision_at_edit": 1.0,
+     "prereg_break_even": 0.5,
+     "clears_prereg": true
+    },
+    "arity_guard_delta": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "excludes_0": false,
+     "draws": 2000,
+     "seed": 42,
+     "n": 100
+    },
+    "arity_guard_B": 0.22,
+    "trunc_A": {
+     "n": 200,
+     "truncated": 51,
+     "rate": 0.255
+    },
+    "trunc_B": {
+     "n": 141,
+     "truncated": 9,
+     "rate": 0.0638
+    }
+   },
+   "new": {
+    "state": "READY",
+    "a_file": "results/devlane_outputs/out_bfcl_parallel_t256_qwen35_08b.jsonl",
+    "b_file": "results/devlane_outputs/out_bfcl_parallel_t256_e07b_qwen35_08b.jsonl",
+    "guard_chosen": false,
+    "n_test_half": 100,
+    "A": 0.3,
+    "B": 0.31,
+    "delta": {
+     "point": 0.01,
+     "lo": 0.0,
+     "hi": 0.03,
+     "excludes_0": false,
+     "draws": 2000,
+     "seed": 42,
+     "n": 100
+    },
+    "escalation_rate": 0.69,
+    "edit_precision": {
+     "fixes": 1,
+     "breaks": 0,
+     "precision_at_edit": 1.0,
+     "prereg_break_even": 0.5,
+     "clears_prereg": true
+    },
+    "arity_guard_delta": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "excludes_0": false,
+     "draws": 2000,
+     "seed": 42,
+     "n": 100
+    },
+    "arity_guard_B": 0.3,
+    "trunc_A": {
+     "n": 200,
+     "truncated": 1,
+     "rate": 0.005
+    },
+    "trunc_B": {
+     "n": 140,
+     "truncated": 1,
+     "rate": 0.0071
+    }
+   },
+   "arg_error_share_old": {
+    "a_errors": 78,
+    "args": 12,
+    "share": 0.1538
+   },
+   "arg_error_share_new": {
+    "a_errors": 70,
+    "args": 14,
+    "share": 0.2
+   }
+  },
+  {
+   "category": "parallel_multiple",
+   "arm": "qwen35_9b",
+   "old": {
+    "state": "READY",
+    "a_file": "results/devlane_outputs/out_bfcl_parallel_multiple_qwen35_9b.jsonl",
+    "b_file": "results/devlane_outputs/out_bfcl_parallel_multiple_e07b_qwen35_9b.jsonl",
+    "guard_chosen": false,
+    "n_test_half": 100,
+    "A": 0.37,
+    "B": 0.35,
+    "delta": {
+     "point": -0.02,
+     "lo": -0.05,
+     "hi": 0.0,
+     "excludes_0": false,
+     "draws": 2000,
+     "seed": 42,
+     "n": 100
+    },
+    "escalation_rate": 0.64,
+    "edit_precision": {
+     "fixes": 0,
+     "breaks": 2,
+     "precision_at_edit": 0.0,
+     "prereg_break_even": 0.5,
+     "clears_prereg": false
+    },
+    "arity_guard_delta": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "excludes_0": false,
+     "draws": 2000,
+     "seed": 42,
+     "n": 100
+    },
+    "arity_guard_B": 0.37,
+    "trunc_A": {
+     "n": 200,
+     "truncated": 45,
+     "rate": 0.225
+    },
+    "trunc_B": {
+     "n": 122,
+     "truncated": 9,
+     "rate": 0.0738
+    }
+   },
+   "new": {
+    "state": "READY",
+    "a_file": "results/devlane_outputs/out_bfcl_parallel_multiple_t256_qwen35_9b.jsonl",
+    "b_file": "results/devlane_outputs/out_bfcl_parallel_multiple_t256_e07b_qwen35_9b.jsonl",
+    "guard_chosen": false,
+    "n_test_half": 100,
+    "A": 0.47,
+    "B": 0.48,
+    "delta": {
+     "point": 0.01,
+     "lo": -0.05,
+     "hi": 0.07,
+     "excludes_0": false,
+     "draws": 2000,
+     "seed": 42,
+     "n": 100
+    },
+    "escalation_rate": 0.66,
+    "edit_precision": {
+     "fixes": 5,
+     "breaks": 4,
+     "precision_at_edit": 0.555556,
+     "prereg_break_even": 0.5,
+     "clears_prereg": true
+    },
+    "arity_guard_delta": {
+     "point": 0.01,
+     "lo": -0.02,
+     "hi": 0.05,
+     "excludes_0": false,
+     "draws": 2000,
+     "seed": 42,
+     "n": 100
+    },
+    "arity_guard_B": 0.48,
+    "trunc_A": {
+     "n": 200,
+     "truncated": 7,
+     "rate": 0.035
+    },
+    "trunc_B": {
+     "n": 133,
+     "truncated": 0,
+     "rate": 0.0
+    }
+   },
+   "arg_error_share_old": {
+    "a_errors": 63,
+    "args": 8,
+    "share": 0.127
+   },
+   "arg_error_share_new": {
+    "a_errors": 53,
+    "args": 12,
+    "share": 0.2264
+   }
+  },
+  {
+   "category": "parallel_multiple",
+   "arm": "llama3b",
+   "old": {
+    "state": "READY",
+    "a_file": "results/devlane_outputs/out_bfcl_parallel_multiple_llama3b.jsonl",
+    "b_file": "results/devlane_outputs/out_bfcl_parallel_multiple_e07b_llama3b.jsonl",
+    "guard_chosen": true,
+    "n_test_half": 100,
+    "A": 0.41,
+    "B": 0.39,
+    "delta": {
+     "point": -0.02,
+     "lo": -0.05,
+     "hi": 0.0,
+     "excludes_0": false,
+     "draws": 2000,
+     "seed": 42,
+     "n": 100
+    },
+    "escalation_rate": 0.61,
+    "edit_precision": {
+     "fixes": 0,
+     "breaks": 2,
+     "precision_at_edit": 0.0,
+     "prereg_break_even": 0.5,
+     "clears_prereg": false
+    },
+    "arity_guard_delta": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "excludes_0": false,
+     "draws": 2000,
+     "seed": 42,
+     "n": 100
+    },
+    "arity_guard_B": 0.41,
+    "trunc_A": {
+     "n": 200,
+     "truncated": 34,
+     "rate": 0.17
+    },
+    "trunc_B": {
+     "n": 118,
+     "truncated": 25,
+     "rate": 0.2119
+    }
+   },
+   "new": {
+    "state": "READY",
+    "a_file": "results/devlane_outputs/out_bfcl_parallel_multiple_t256_llama3b.jsonl",
+    "b_file": "results/devlane_outputs/out_bfcl_parallel_multiple_t256_e07b_llama3b.jsonl",
+    "guard_chosen": true,
+    "n_test_half": 100,
+    "A": 0.51,
+    "B": 0.49,
+    "delta": {
+     "point": -0.02,
+     "lo": -0.06,
+     "hi": 0.02,
+     "excludes_0": false,
+     "draws": 2000,
+     "seed": 42,
+     "n": 100
+    },
+    "escalation_rate": 0.64,
+    "edit_precision": {
+     "fixes": 1,
+     "breaks": 3,
+     "precision_at_edit": 0.25,
+     "prereg_break_even": 0.5,
+     "clears_prereg": false
+    },
+    "arity_guard_delta": {
+     "point": 0.01,
+     "lo": 0.0,
+     "hi": 0.03,
+     "excludes_0": false,
+     "draws": 2000,
+     "seed": 42,
+     "n": 100
+    },
+    "arity_guard_B": 0.52,
+    "trunc_A": {
+     "n": 200,
+     "truncated": 0,
+     "rate": 0.0
+    },
+    "trunc_B": {
+     "n": 127,
+     "truncated": 4,
+     "rate": 0.0315
+    }
+   },
+   "arg_error_share_old": {
+    "a_errors": 59,
+    "args": 8,
+    "share": 0.1356
+   },
+   "arg_error_share_new": {
+    "a_errors": 49,
+    "args": 10,
+    "share": 0.2041
+   }
+  },
+  {
+   "category": "parallel_multiple",
+   "arm": "gemma4_12b",
+   "old": {
+    "state": "READY",
+    "a_file": "results/devlane_outputs/out_bfcl_parallel_multiple_gemma4_12b.jsonl",
+    "b_file": "results/devlane_outputs/out_bfcl_parallel_multiple_e07b_gemma4_12b.jsonl",
+    "guard_chosen": false,
+    "n_test_half": 100,
+    "A": 0.36,
+    "B": 0.37,
+    "delta": {
+     "point": 0.01,
+     "lo": 0.0,
+     "hi": 0.03,
+     "excludes_0": false,
+     "draws": 2000,
+     "seed": 42,
+     "n": 100
+    },
+    "escalation_rate": 0.61,
+    "edit_precision": {
+     "fixes": 1,
+     "breaks": 0,
+     "precision_at_edit": 1.0,
+     "prereg_break_even": 0.5,
+     "clears_prereg": true
+    },
+    "arity_guard_delta": {
+     "point": 0.01,
+     "lo": 0.0,
+     "hi": 0.03,
+     "excludes_0": false,
+     "draws": 2000,
+     "seed": 42,
+     "n": 100
+    },
+    "arity_guard_B": 0.37,
+    "trunc_A": {
+     "n": 200,
+     "truncated": 100,
+     "rate": 0.5
+    },
+    "trunc_B": {
+     "n": 113,
+     "truncated": 28,
+     "rate": 0.2478
+    }
+   },
+   "new": {
+    "state": "READY",
+    "a_file": "results/devlane_outputs/out_bfcl_parallel_multiple_t256_gemma4_12b.jsonl",
+    "b_file": "results/devlane_outputs/out_bfcl_parallel_multiple_t256_e07b_gemma4_12b.jsonl",
+    "guard_chosen": true,
+    "n_test_half": 100,
+    "A": 0.5,
+    "B": 0.53,
+    "delta": {
+     "point": 0.03,
+     "lo": -0.01,
+     "hi": 0.08,
+     "excludes_0": false,
+     "draws": 2000,
+     "seed": 42,
+     "n": 100
+    },
+    "escalation_rate": 0.65,
+    "edit_precision": {
+     "fixes": 4,
+     "breaks": 1,
+     "precision_at_edit": 0.8,
+     "prereg_break_even": 0.5,
+     "clears_prereg": true
+    },
+    "arity_guard_delta": {
+     "point": 0.02,
+     "lo": -0.02,
+     "hi": 0.06,
+     "excludes_0": false,
+     "draws": 2000,
+     "seed": 42,
+     "n": 100
+    },
+    "arity_guard_B": 0.52,
+    "trunc_A": {
+     "n": 200,
+     "truncated": 44,
+     "rate": 0.22
+    },
+    "trunc_B": {
+     "n": 127,
+     "truncated": 11,
+     "rate": 0.0866
+    }
+   },
+   "arg_error_share_old": {
+    "a_errors": 64,
+    "args": 5,
+    "share": 0.0781
+   },
+   "arg_error_share_new": {
+    "a_errors": 50,
+    "args": 15,
+    "share": 0.3
+   }
+  },
+  {
+   "category": "parallel_multiple",
+   "arm": "gemma4_e4b",
+   "old": {
+    "state": "READY",
+    "a_file": "results/devlane_outputs/out_bfcl_parallel_multiple_gemma4_e4b.jsonl",
+    "b_file": "results/devlane_outputs/out_bfcl_parallel_multiple_e07b_gemma4_e4b.jsonl",
+    "guard_chosen": false,
+    "n_test_half": 100,
+    "A": 0.35,
+    "B": 0.33,
+    "delta": {
+     "point": -0.02,
+     "lo": -0.05,
+     "hi": 0.0,
+     "excludes_0": false,
+     "draws": 2000,
+     "seed": 42,
+     "n": 100
+    },
+    "escalation_rate": 0.58,
+    "edit_precision": {
+     "fixes": 0,
+     "breaks": 2,
+     "precision_at_edit": 0.0,
+     "prereg_break_even": 0.5,
+     "clears_prereg": false
+    },
+    "arity_guard_delta": {
+     "point": -0.01,
+     "lo": -0.03,
+     "hi": 0.0,
+     "excludes_0": false,
+     "draws": 2000,
+     "seed": 42,
+     "n": 100
+    },
+    "arity_guard_B": 0.34,
+    "trunc_A": {
+     "n": 200,
+     "truncated": 80,
+     "rate": 0.4
+    },
+    "trunc_B": {
+     "n": 106,
+     "truncated": 10,
+     "rate": 0.0943
+    }
+   },
+   "new": {
+    "state": "READY",
+    "a_file": "results/devlane_outputs/out_bfcl_parallel_multiple_t256_gemma4_e4b.jsonl",
+    "b_file": "results/devlane_outputs/out_bfcl_parallel_multiple_t256_e07b_gemma4_e4b.jsonl",
+    "guard_chosen": true,
+    "n_test_half": 100,
+    "A": 0.45,
+    "B": 0.44,
+    "delta": {
+     "point": -0.01,
+     "lo": -0.06,
+     "hi": 0.04,
+     "excludes_0": false,
+     "draws": 2000,
+     "seed": 42,
+     "n": 100
+    },
+    "escalation_rate": 0.62,
+    "edit_precision": {
+     "fixes": 3,
+     "breaks": 4,
+     "precision_at_edit": 0.428571,
+     "prereg_break_even": 0.5,
+     "clears_prereg": false
+    },
+    "arity_guard_delta": {
+     "point": 0.0,
+     "lo": -0.04,
+     "hi": 0.04,
+     "excludes_0": false,
+     "draws": 2000,
+     "seed": 42,
+     "n": 100
+    },
+    "arity_guard_B": 0.45,
+    "trunc_A": {
+     "n": 200,
+     "truncated": 27,
+     "rate": 0.135
+    },
+    "trunc_B": {
+     "n": 121,
+     "truncated": 0,
+     "rate": 0.0
+    }
+   },
+   "arg_error_share_old": {
+    "a_errors": 65,
+    "args": 8,
+    "share": 0.1231
+   },
+   "arg_error_share_new": {
+    "a_errors": 55,
+    "args": 17,
+    "share": 0.3091
+   }
+  },
+  {
+   "category": "parallel_multiple",
+   "arm": "qwen35_08b",
+   "old": {
+    "state": "READY",
+    "a_file": "results/devlane_outputs/out_bfcl_parallel_multiple_qwen35_08b.jsonl",
+    "b_file": "results/devlane_outputs/out_bfcl_parallel_multiple_e07b_qwen35_08b.jsonl",
+    "guard_chosen": false,
+    "n_test_half": 100,
+    "A": 0.16,
+    "B": 0.16,
+    "delta": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "excludes_0": false,
+     "draws": 2000,
+     "seed": 42,
+     "n": 100
+    },
+    "escalation_rate": 0.63,
+    "edit_precision": {
+     "fixes": 0,
+     "breaks": 0,
+     "precision_at_edit": null,
+     "prereg_break_even": 0.5,
+     "clears_prereg": null
+    },
+    "arity_guard_delta": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "excludes_0": false,
+     "draws": 2000,
+     "seed": 42,
+     "n": 100
+    },
+    "arity_guard_B": 0.16,
+    "trunc_A": {
+     "n": 200,
+     "truncated": 61,
+     "rate": 0.305
+    },
+    "trunc_B": {
+     "n": 125,
+     "truncated": 3,
+     "rate": 0.024
+    }
+   },
+   "new": {
+    "state": "READY",
+    "a_file": "results/devlane_outputs/out_bfcl_parallel_multiple_t256_qwen35_08b.jsonl",
+    "b_file": "results/devlane_outputs/out_bfcl_parallel_multiple_t256_e07b_qwen35_08b.jsonl",
+    "guard_chosen": false,
+    "n_test_half": 100,
+    "A": 0.19,
+    "B": 0.19,
+    "delta": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "excludes_0": false,
+     "draws": 2000,
+     "seed": 42,
+     "n": 100
+    },
+    "escalation_rate": 0.65,
+    "edit_precision": {
+     "fixes": 0,
+     "breaks": 0,
+     "precision_at_edit": null,
+     "prereg_break_even": 0.5,
+     "clears_prereg": null
+    },
+    "arity_guard_delta": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "excludes_0": false,
+     "draws": 2000,
+     "seed": 42,
+     "n": 100
+    },
+    "arity_guard_B": 0.19,
+    "trunc_A": {
+     "n": 200,
+     "truncated": 21,
+     "rate": 0.105
+    },
+    "trunc_B": {
+     "n": 133,
+     "truncated": 1,
+     "rate": 0.0075
+    }
+   },
+   "arg_error_share_old": {
+    "a_errors": 84,
+    "args": 13,
+    "share": 0.1548
+   },
+   "arg_error_share_new": {
+    "a_errors": 81,
+    "args": 17,
+    "share": 0.2099
+   }
+  }
+ ]
+}

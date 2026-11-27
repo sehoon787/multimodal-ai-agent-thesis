@@ -1,0 +1,42 @@
+{
+  "metric": "fraction of gold entity filler values (fold-normalized, whole-word-boundary substring match) present in ANY of the (up to 5) N-best candidate texts, per SLURP ASR tier -- an upper bound on how often the harness COULD recover the correct argument by selection alone, independent of whether it does",
+  "tiers": {
+    "base.en": {
+      "n_utts": 2000,
+      "n_utts_missing_cache": 11078,
+      "n_entities": 1802,
+      "n_empty_fillers_excluded": 0,
+      "n_covered": 1235,
+      "coverage": 0.6853496115427303,
+      "wer": 0.271822
+    },
+    "small.en": {
+      "n_utts": 2000,
+      "n_utts_missing_cache": 11078,
+      "n_entities": 1802,
+      "n_empty_fillers_excluded": 0,
+      "n_covered": 1328,
+      "coverage": 0.7369589345172031,
+      "wer": 0.209231
+    },
+    "medium.en": {
+      "n_utts": 2000,
+      "n_utts_missing_cache": 11078,
+      "n_entities": 1802,
+      "n_empty_fillers_excluded": 0,
+      "n_covered": 1386,
+      "coverage": 0.7691453940066593,
+      "wer": 0.169792
+    },
+    "large-v3": {
+      "n_utts": 2000,
+      "n_utts_missing_cache": 11078,
+      "n_entities": 1802,
+      "n_empty_fillers_excluded": 0,
+      "n_covered": 1417,
+      "coverage": 0.7863485016648168,
+      "wer": 0.148646
+    }
+  },
+  "coverage_monotone_falling_as_wer_rises": true
+}

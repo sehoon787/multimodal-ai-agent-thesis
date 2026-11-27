@@ -1,0 +1,51 @@
+{
+  "provenance": {
+    "script": "scripts/bfcl_stage3.py",
+    "argv": [
+      "scripts/bfcl_stage3.py",
+      "--category",
+      "simple",
+      "--a-out",
+      "results/bfcl/gpu_outputs/out_bfcl_simple_qwen35_08b.jsonl",
+      "--b-out",
+      "results/bfcl/gpu_outputs/out_bfcl_simple_a2_qwen35_08b.jsonl",
+      "--model-id",
+      "Qwen/Qwen3.5-0.8B",
+      "--arm",
+      "qwen35_08b",
+      "--m1-guard"
+    ],
+    "track": "bfcl_simple",
+    "arm": "qwen35_08b",
+    "model_id": "Qwen/Qwen3.5-0.8B",
+    "git_rev": "1363c281",
+    "n": 400,
+    "official_scoring": "gorilla bfcl_eval AST checker (faithful port) — our number IS official",
+    "gates": "V2-A2 escalation SET (decline_aware=False)",
+    "m1_edit_acceptance_guard": true,
+    "generation": "GPU batch, greedy do_sample=False"
+  },
+  "category": "simple",
+  "escalation": {
+    "n": 296,
+    "rate": 0.74
+  },
+  "whole_call_acc_A": 0.585,
+  "whole_call_acc_B": 0.6025,
+  "bootstrap_delta_B_minus_A": {
+    "point": 0.0175,
+    "lo": 0.0075,
+    "hi": 0.0325,
+    "excludes_0": true,
+    "draws": 2000,
+    "seed": 42,
+    "n": 400
+  },
+  "edit_precision": {
+    "fixes": 7,
+    "breaks": 0,
+    "precision_at_edit": 1.0,
+    "prereg_break_even": 0.5,
+    "clears_prereg": true
+  }
+}

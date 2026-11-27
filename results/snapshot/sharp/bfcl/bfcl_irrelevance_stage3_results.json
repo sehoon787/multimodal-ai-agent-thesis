@@ -1,0 +1,53 @@
+{
+  "provenance": {
+    "script": "scripts/bfcl_stage3.py",
+    "argv": [
+      "scripts/bfcl_stage3.py",
+      "--category",
+      "irrelevance",
+      "--a-out",
+      "results/bfcl/gpu_outputs/out_bfcl_irrelevance.jsonl",
+      "--b-out",
+      "results/bfcl/gpu_outputs/out_bfcl_irrelevance_escalation.jsonl",
+      "--model-id",
+      "Qwen/Qwen3.5-9B"
+    ],
+    "track": "bfcl_irrelevance",
+    "arm": null,
+    "model_id": "Qwen/Qwen3.5-9B",
+    "git_rev": "1363c281",
+    "n": 240,
+    "official_scoring": "gorilla bfcl_eval AST checker (faithful port) — our number IS official",
+    "gates": "V2-A2 escalation SET (decline_aware=False)",
+    "m1_edit_acceptance_guard": false,
+    "generation": "GPU batch, greedy do_sample=False"
+  },
+  "category": "irrelevance",
+  "escalation": {
+    "n": 225,
+    "rate": 0.9375
+  },
+  "false_call_rate_A": 0.4875,
+  "false_call_rate_B": 0.775,
+  "restraint_delta_A_minus_B": {
+    "point": -0.2875,
+    "lo": -0.345833,
+    "hi": -0.233333,
+    "excludes_0": true,
+    "draws": 2000,
+    "seed": 42,
+    "n": 240
+  },
+  "escalation_split": {
+    "A_declined": {
+      "n": 123,
+      "escalated": 123,
+      "rate": 1.0
+    },
+    "A_called": {
+      "n": 117,
+      "escalated": 102,
+      "rate": 0.871795
+    }
+  }
+}

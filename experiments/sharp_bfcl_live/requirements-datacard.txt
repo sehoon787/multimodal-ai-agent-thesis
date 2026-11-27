@@ -1,0 +1,3 @@
+# Captured 2026-11-27 after the runs; run-time versions are recorded in the result JSONs and environment.json files.
+langdetect==1.0.9
+six==1.17.0

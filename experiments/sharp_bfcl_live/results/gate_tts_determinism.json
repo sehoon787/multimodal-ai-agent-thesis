@@ -1,0 +1,137 @@
+{
+  "n": 24,
+  "n_identical": 24,
+  "pass": true,
+  "per_file": {
+    "live_multiple_72-32-0.wav": true,
+    "live_multiple_65-26-1.wav": true,
+    "live_irrelevance_694-225-4.wav": true,
+    "live_simple_77-38-0.wav": true,
+    "live_multiple_809-176-0.wav": true,
+    "live_multiple_185-80-0.wav": true,
+    "live_multiple_953-201-1.wav": true,
+    "live_multiple_1009-238-0.wav": true,
+    "live_multiple_975-214-1.wav": true,
+    "live_simple_190-115-0.wav": true,
+    "live_multiple_808-175-14.wav": true,
+    "live_multiple_950-199-1.wav": true,
+    "live_multiple_913-191-1.wav": true,
+    "live_irrelevance_55-2-43.wav": true,
+    "live_irrelevance_611-194-4.wav": true,
+    "live_simple_226-118-0.wav": true,
+    "live_irrelevance_869-354-1.wav": true,
+    "live_irrelevance_286-68-0.wav": true,
+    "live_multiple_725-166-0.wav": true,
+    "live_multiple_957-203-1.wav": true,
+    "live_irrelevance_92-2-80.wav": true,
+    "live_multiple_450-145-1.wav": true,
+    "live_multiple_392-138-0.wav": true,
+    "live_irrelevance_551-169-4.wav": true
+  },
+  "vs_run_output": {
+    "n": 24,
+    "n_identical": 24
+  },
+  "gate": "T",
+  "seed": 20261214,
+  "per_voice": 3,
+  "items": [
+    {
+      "id": "live_multiple_72-32-0",
+      "voice": "af_heart"
+    },
+    {
+      "id": "live_multiple_65-26-1",
+      "voice": "af_heart"
+    },
+    {
+      "id": "live_irrelevance_694-225-4",
+      "voice": "af_heart"
+    },
+    {
+      "id": "live_simple_77-38-0",
+      "voice": "af_bella"
+    },
+    {
+      "id": "live_multiple_809-176-0",
+      "voice": "af_bella"
+    },
+    {
+      "id": "live_multiple_185-80-0",
+      "voice": "af_bella"
+    },
+    {
+      "id": "live_multiple_953-201-1",
+      "voice": "am_fenrir"
+    },
+    {
+      "id": "live_multiple_1009-238-0",
+      "voice": "am_fenrir"
+    },
+    {
+      "id": "live_multiple_975-214-1",
+      "voice": "am_fenrir"
+    },
+    {
+      "id": "live_simple_190-115-0",
+      "voice": "am_michael"
+    },
+    {
+      "id": "live_multiple_808-175-14",
+      "voice": "am_michael"
+    },
+    {
+      "id": "live_multiple_950-199-1",
+      "voice": "am_michael"
+    },
+    {
+      "id": "live_multiple_913-191-1",
+      "voice": "bf_emma"
+    },
+    {
+      "id": "live_irrelevance_55-2-43",
+      "voice": "bf_emma"
+    },
+    {
+      "id": "live_irrelevance_611-194-4",
+      "voice": "bf_emma"
+    },
+    {
+      "id": "live_simple_226-118-0",
+      "voice": "bf_isabella"
+    },
+    {
+      "id": "live_irrelevance_869-354-1",
+      "voice": "bf_isabella"
+    },
+    {
+      "id": "live_irrelevance_286-68-0",
+      "voice": "bf_isabella"
+    },
+    {
+      "id": "live_multiple_725-166-0",
+      "voice": "bm_fable"
+    },
+    {
+      "id": "live_multiple_957-203-1",
+      "voice": "bm_fable"
+    },
+    {
+      "id": "live_irrelevance_92-2-80",
+      "voice": "bm_fable"
+    },
+    {
+      "id": "live_multiple_450-145-1",
+      "voice": "bm_george"
+    },
+    {
+      "id": "live_multiple_392-138-0",
+      "voice": "bm_george"
+    },
+    {
+      "id": "live_irrelevance_551-169-4",
+      "voice": "bm_george"
+    }
+  ],
+  "note": "two fresh processes, byte-compared"
+}

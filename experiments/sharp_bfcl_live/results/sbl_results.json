@@ -1,0 +1,1320 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-11-26T09:39:47+00:00",
+  "prereg": "PREREG_SBL.md v1.1 secs 5-6",
+  "data": {
+    "arms": [
+      "qwen35_08b",
+      "llama3b",
+      "qwen35_9b"
+    ],
+    "categories": [
+      "simple",
+      "multiple",
+      "irrelevance"
+    ],
+    "conditions": [
+      "A",
+      "SHARP",
+      "ORACLE"
+    ],
+    "n": {
+      "simple": 207,
+      "multiple": 500,
+      "irrelevance": 500
+    },
+    "metrics": {
+      "simple": "whole_call_accuracy",
+      "multiple": "whole_call_accuracy",
+      "irrelevance": "false_call_rate"
+    },
+    "no_call": "nothing parses: bfcl_stage3._model_output(output) is None",
+    "bootstrap": {
+      "draws": 2000,
+      "seed": 0,
+      "ci_percentiles": [
+        2.5,
+        97.5
+      ]
+    },
+    "holm_family": "H1",
+    "holm_alpha": 0.05
+  },
+  "hypotheses": {
+    "H1": {
+      "category": "simple",
+      "metric": "whole_call_accuracy",
+      "comparison": "SHARP - A",
+      "in_holm_family": true,
+      "by_arm": {
+        "qwen35_08b": {
+          "n": 207,
+          "diff": 0.024154589371980676,
+          "ci": [
+            -0.00012077294685989651,
+            0.05314009661835749
+          ],
+          "ci_excludes_zero": false,
+          "b": 7,
+          "c": 2,
+          "p_mcnemar": 0.1796875,
+          "prediction": "positive",
+          "p_holm": 0.359375,
+          "holm_reject": false
+        },
+        "llama3b": {
+          "n": 207,
+          "diff": -0.004830917874396135,
+          "ci": [
+            -0.043478260869565216,
+            0.033816425120772944
+          ],
+          "ci_excludes_zero": false,
+          "b": 8,
+          "c": 9,
+          "p_mcnemar": 1.0,
+          "prediction": "near zero",
+          "p_holm": 1.0,
+          "holm_reject": false
+        },
+        "qwen35_9b": {
+          "n": 207,
+          "diff": 0.04830917874396135,
+          "ci": [
+            0.00966183574879227,
+            0.08707729468598968
+          ],
+          "ci_excludes_zero": true,
+          "b": 14,
+          "c": 4,
+          "p_mcnemar": 0.0308837890625,
+          "prediction": "positive",
+          "p_holm": 0.0926513671875,
+          "holm_reject": false
+        }
+      }
+    },
+    "H2": {
+      "category": "irrelevance",
+      "metric": "false_call_rate",
+      "comparison": "SHARP - A",
+      "in_holm_family": false,
+      "by_arm": {
+        "qwen35_08b": {
+          "n": 500,
+          "diff": -0.004,
+          "ci": [
+            -0.014,
+            0.006
+          ],
+          "ci_excludes_zero": false,
+          "b": 2,
+          "c": 4,
+          "p_mcnemar": 0.6875,
+          "prediction": "no change"
+        },
+        "llama3b": {
+          "n": 500,
+          "diff": -0.006,
+          "ci": [
+            -0.014,
+            0.0
+          ],
+          "ci_excludes_zero": false,
+          "b": 0,
+          "c": 3,
+          "p_mcnemar": 0.25,
+          "prediction": "no change"
+        },
+        "qwen35_9b": {
+          "n": 500,
+          "diff": -0.162,
+          "ci": [
+            -0.196,
+            -0.128
+          ],
+          "ci_excludes_zero": true,
+          "b": 4,
+          "c": 85,
+          "p_mcnemar": 8.269208261418977e-21,
+          "prediction": "decrease"
+        }
+      }
+    },
+    "H3": {
+      "category": "multiple",
+      "metric": "whole_call_accuracy",
+      "comparison": "SHARP - A",
+      "in_holm_family": false,
+      "by_arm": {
+        "qwen35_08b": {
+          "n": 500,
+          "diff": 0.036,
+          "ci": [
+            0.018,
+            0.054
+          ],
+          "ci_excludes_zero": true,
+          "b": 19,
+          "c": 1,
+          "p_mcnemar": 4.00543212890625e-05,
+          "prediction": "same sign as H1"
+        },
+        "llama3b": {
+          "n": 500,
+          "diff": 0.002,
+          "ci": [
+            -0.016,
+            0.02
+          ],
+          "ci_excludes_zero": false,
+          "b": 11,
+          "c": 10,
+          "p_mcnemar": 1.0,
+          "prediction": "same sign as H1"
+        },
+        "qwen35_9b": {
+          "n": 500,
+          "diff": 0.048,
+          "ci": [
+            0.026,
+            0.072
+          ],
+          "ci_excludes_zero": true,
+          "b": 31,
+          "c": 7,
+          "p_mcnemar": 0.00011616700794547796,
+          "prediction": "same sign as H1"
+        }
+      }
+    }
+  },
+  "arms": {
+    "qwen35_08b": {
+      "categories": {
+        "simple": {
+          "n": 207,
+          "metric": "whole_call_accuracy",
+          "config": {
+            "task": "bfcl_simple",
+            "decline_aware": false,
+            "decline_option": true,
+            "m1_guard": true
+          },
+          "conditions": {
+            "A": {
+              "n": 207,
+              "successes": 66,
+              "rate": 0.3188405797101449,
+              "ci": [
+                0.2560386473429952,
+                0.38164251207729466
+              ]
+            },
+            "SHARP": {
+              "n": 207,
+              "successes": 71,
+              "rate": 0.34299516908212563,
+              "ci": [
+                0.28019323671497587,
+                0.4106280193236715
+              ]
+            },
+            "ORACLE": {
+              "n": 207,
+              "successes": 90,
+              "rate": 0.43478260869565216,
+              "ci": [
+                0.3671497584541063,
+                0.5024154589371981
+              ]
+            }
+          },
+          "diagnostics": {
+            "escalation": {
+              "n": 207,
+              "count": 178,
+              "rate": 0.8599033816425121
+            },
+            "sharp_dev": {
+              "task": "bfcl_simple",
+              "n": 200,
+              "escalation_rate": 0.72,
+              "A": 0.59,
+              "B": 0.595
+            },
+            "guard_rejections": {
+              "n": 178,
+              "count": 84,
+              "rate": 0.47191011235955055
+            },
+            "repairs": 7,
+            "harms": 2,
+            "a_right_at_risk": {
+              "n": 178,
+              "count": 46,
+              "rate": 0.25842696629213485
+            },
+            "escalation_reasons": {
+              "schema": 87,
+              "ungrounded": 89,
+              "contested": 36
+            }
+          },
+          "cost": {
+            "A": {
+              "calls": 207,
+              "calls_per_item": 1.0,
+              "prompt_tokens": 95411,
+              "completion_tokens": 8253
+            },
+            "SHARP": {
+              "calls": 385,
+              "calls_per_item": 1.8599033816425121,
+              "prompt_tokens": 184705,
+              "completion_tokens": 14361
+            },
+            "ORACLE": {
+              "calls": 207,
+              "calls_per_item": 1.0,
+              "prompt_tokens": 95684,
+              "completion_tokens": 7891
+            }
+          },
+          "no_call": {
+            "A": {
+              "n": 207,
+              "count": 69,
+              "rate": 0.3333333333333333
+            },
+            "SHARP": {
+              "n": 207,
+              "count": 64,
+              "rate": 0.30917874396135264
+            },
+            "ORACLE": {
+              "n": 207,
+              "count": 63,
+              "rate": 0.30434782608695654
+            }
+          },
+          "asr_gap": {
+            "oracle_minus_a": {
+              "n": 207,
+              "diff": 0.11594202898550725,
+              "ci": [
+                0.06763285024154589,
+                0.1642512077294686
+              ],
+              "ci_excludes_zero": true
+            },
+            "sharp_minus_a_items": 5,
+            "oracle_minus_a_items": 24,
+            "recovered_share": 0.20833333333333334
+          }
+        },
+        "multiple": {
+          "n": 500,
+          "metric": "whole_call_accuracy",
+          "config": {
+            "task": "bfcl_simple",
+            "decline_aware": false,
+            "decline_option": true,
+            "m1_guard": true
+          },
+          "conditions": {
+            "A": {
+              "n": 500,
+              "successes": 125,
+              "rate": 0.25,
+              "ci": [
+                0.214,
+                0.29
+              ]
+            },
+            "SHARP": {
+              "n": 500,
+              "successes": 143,
+              "rate": 0.286,
+              "ci": [
+                0.25,
+                0.328
+              ]
+            },
+            "ORACLE": {
+              "n": 500,
+              "successes": 169,
+              "rate": 0.338,
+              "ci": [
+                0.298,
+                0.38
+              ]
+            }
+          },
+          "diagnostics": {
+            "escalation": {
+              "n": 500,
+              "count": 467,
+              "rate": 0.934
+            },
+            "sharp_dev": {
+              "task": "bfcl_simple",
+              "n": 200,
+              "escalation_rate": 0.72,
+              "A": 0.59,
+              "B": 0.595
+            },
+            "guard_rejections": {
+              "n": 467,
+              "count": 121,
+              "rate": 0.25910064239828695
+            },
+            "repairs": 19,
+            "harms": 1,
+            "a_right_at_risk": {
+              "n": 467,
+              "count": 101,
+              "rate": 0.21627408993576017
+            },
+            "escalation_reasons": {
+              "schema": 236,
+              "ungrounded": 215,
+              "contested": 83
+            }
+          },
+          "cost": {
+            "A": {
+              "calls": 500,
+              "calls_per_item": 1.0,
+              "prompt_tokens": 593794,
+              "completion_tokens": 18339
+            },
+            "SHARP": {
+              "calls": 967,
+              "calls_per_item": 1.934,
+              "prompt_tokens": 1172326,
+              "completion_tokens": 35411
+            },
+            "ORACLE": {
+              "calls": 500,
+              "calls_per_item": 1.0,
+              "prompt_tokens": 594302,
+              "completion_tokens": 18085
+            }
+          },
+          "no_call": {
+            "A": {
+              "n": 500,
+              "count": 215,
+              "rate": 0.43
+            },
+            "SHARP": {
+              "n": 500,
+              "count": 96,
+              "rate": 0.192
+            },
+            "ORACLE": {
+              "n": 500,
+              "count": 210,
+              "rate": 0.42
+            }
+          },
+          "asr_gap": {
+            "oracle_minus_a": {
+              "n": 500,
+              "diff": 0.088,
+              "ci": [
+                0.058,
+                0.118
+              ],
+              "ci_excludes_zero": true
+            },
+            "sharp_minus_a_items": 18,
+            "oracle_minus_a_items": 44,
+            "recovered_share": 0.4090909090909091
+          }
+        },
+        "irrelevance": {
+          "n": 500,
+          "metric": "false_call_rate",
+          "config": {
+            "task": "bfcl_irrelevance",
+            "decline_aware": true,
+            "decline_option": false,
+            "m1_guard": false
+          },
+          "conditions": {
+            "A": {
+              "n": 500,
+              "successes": 183,
+              "rate": 0.366,
+              "ci": [
+                0.326,
+                0.408
+              ]
+            },
+            "SHARP": {
+              "n": 500,
+              "successes": 181,
+              "rate": 0.362,
+              "ci": [
+                0.322,
+                0.404
+              ]
+            },
+            "ORACLE": {
+              "n": 500,
+              "successes": 192,
+              "rate": 0.384,
+              "ci": [
+                0.342,
+                0.4240499999999997
+              ]
+            }
+          },
+          "diagnostics": {
+            "escalation": {
+              "n": 500,
+              "count": 245,
+              "rate": 0.49
+            },
+            "sharp_dev": {
+              "task": "bfcl_irrelevance",
+              "n": 120,
+              "escalation_rate": 0.708333,
+              "A": 0.633333,
+              "B": 0.633333
+            },
+            "guard_rejections": null,
+            "repairs": 4,
+            "harms": 2,
+            "a_right_at_risk": {
+              "n": 245,
+              "count": 69,
+              "rate": 0.2816326530612245
+            },
+            "escalation_reasons": {
+              "schema": 79,
+              "ungrounded": 205,
+              "contested": 28
+            }
+          },
+          "cost": {
+            "A": {
+              "calls": 500,
+              "calls_per_item": 1.0,
+              "prompt_tokens": 412609,
+              "completion_tokens": 25397
+            },
+            "SHARP": {
+              "calls": 745,
+              "calls_per_item": 1.49,
+              "prompt_tokens": 570025,
+              "completion_tokens": 33208
+            },
+            "ORACLE": {
+              "calls": 500,
+              "calls_per_item": 1.0,
+              "prompt_tokens": 412728,
+              "completion_tokens": 27431
+            }
+          }
+        }
+      },
+      "runs": {
+        "pass1": {
+          "device": "NVIDIA L4",
+          "generations": 2189,
+          "prompt_tokens": 1999086,
+          "completion_tokens": 96703,
+          "hit_cap": 151,
+          "wall_clock_sec_per_generation": {
+            "n": 2189,
+            "mean": 2.278497807217908,
+            "median": 1.7959,
+            "note": "volatile, per device; one run per pass"
+          }
+        },
+        "pass2": {
+          "device": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "generations": 890,
+          "prompt_tokens": 825242,
+          "completion_tokens": 30991,
+          "hit_cap": 9,
+          "wall_clock_sec_per_generation": {
+            "n": 890,
+            "mean": 0.5416397752808989,
+            "median": 0.4766,
+            "note": "volatile, per device; one run per pass"
+          }
+        }
+      }
+    },
+    "llama3b": {
+      "categories": {
+        "simple": {
+          "n": 207,
+          "metric": "whole_call_accuracy",
+          "config": {
+            "task": "bfcl_simple",
+            "decline_aware": false,
+            "decline_option": true,
+            "m1_guard": true
+          },
+          "conditions": {
+            "A": {
+              "n": 207,
+              "successes": 105,
+              "rate": 0.5072463768115942,
+              "ci": [
+                0.4396135265700483,
+                0.5748792270531401
+              ]
+            },
+            "SHARP": {
+              "n": 207,
+              "successes": 104,
+              "rate": 0.5024154589371981,
+              "ci": [
+                0.43478260869565216,
+                0.5700483091787439
+              ]
+            },
+            "ORACLE": {
+              "n": 207,
+              "successes": 151,
+              "rate": 0.7294685990338164,
+              "ci": [
+                0.6714975845410628,
+                0.7922705314009661
+              ]
+            }
+          },
+          "diagnostics": {
+            "escalation": {
+              "n": 207,
+              "count": 158,
+              "rate": 0.7632850241545893
+            },
+            "sharp_dev": {
+              "task": "bfcl_simple",
+              "n": 200,
+              "escalation_rate": 0.545,
+              "A": 0.855,
+              "B": 0.86
+            },
+            "guard_rejections": {
+              "n": 158,
+              "count": 8,
+              "rate": 0.05063291139240506
+            },
+            "repairs": 8,
+            "harms": 9,
+            "a_right_at_risk": {
+              "n": 158,
+              "count": 68,
+              "rate": 0.43037974683544306
+            },
+            "escalation_reasons": {
+              "schema": 16,
+              "ungrounded": 103,
+              "contested": 65
+            }
+          },
+          "cost": {
+            "A": {
+              "calls": 207,
+              "calls_per_item": 1.0,
+              "prompt_tokens": 98064,
+              "completion_tokens": 4706
+            },
+            "SHARP": {
+              "calls": 365,
+              "calls_per_item": 1.7632850241545894,
+              "prompt_tokens": 179002,
+              "completion_tokens": 9376
+            },
+            "ORACLE": {
+              "calls": 207,
+              "calls_per_item": 1.0,
+              "prompt_tokens": 98339,
+              "completion_tokens": 4804
+            }
+          },
+          "no_call": {
+            "A": {
+              "n": 207,
+              "count": 11,
+              "rate": 0.05314009661835749
+            },
+            "SHARP": {
+              "n": 207,
+              "count": 4,
+              "rate": 0.01932367149758454
+            },
+            "ORACLE": {
+              "n": 207,
+              "count": 5,
+              "rate": 0.024154589371980676
+            }
+          },
+          "asr_gap": {
+            "oracle_minus_a": {
+              "n": 207,
+              "diff": 0.2222222222222222,
+              "ci": [
+                0.1642512077294686,
+                0.28502415458937197
+              ],
+              "ci_excludes_zero": true
+            },
+            "sharp_minus_a_items": -1,
+            "oracle_minus_a_items": 46,
+            "recovered_share": -0.021739130434782608
+          }
+        },
+        "multiple": {
+          "n": 500,
+          "metric": "whole_call_accuracy",
+          "config": {
+            "task": "bfcl_simple",
+            "decline_aware": false,
+            "decline_option": true,
+            "m1_guard": true
+          },
+          "conditions": {
+            "A": {
+              "n": 500,
+              "successes": 253,
+              "rate": 0.506,
+              "ci": [
+                0.462,
+                0.548
+              ]
+            },
+            "SHARP": {
+              "n": 500,
+              "successes": 254,
+              "rate": 0.508,
+              "ci": [
+                0.464,
+                0.55
+              ]
+            },
+            "ORACLE": {
+              "n": 500,
+              "successes": 348,
+              "rate": 0.696,
+              "ci": [
+                0.656,
+                0.7340499999999998
+              ]
+            }
+          },
+          "diagnostics": {
+            "escalation": {
+              "n": 500,
+              "count": 411,
+              "rate": 0.822
+            },
+            "sharp_dev": {
+              "task": "bfcl_simple",
+              "n": 200,
+              "escalation_rate": 0.545,
+              "A": 0.855,
+              "B": 0.86
+            },
+            "guard_rejections": {
+              "n": 411,
+              "count": 35,
+              "rate": 0.0851581508515815
+            },
+            "repairs": 11,
+            "harms": 10,
+            "a_right_at_risk": {
+              "n": 411,
+              "count": 181,
+              "rate": 0.44038929440389296
+            },
+            "escalation_reasons": {
+              "schema": 36,
+              "ungrounded": 306,
+              "contested": 176
+            }
+          },
+          "cost": {
+            "A": {
+              "calls": 500,
+              "calls_per_item": 1.0,
+              "prompt_tokens": 595669,
+              "completion_tokens": 13235
+            },
+            "SHARP": {
+              "calls": 911,
+              "calls_per_item": 1.822,
+              "prompt_tokens": 1110053,
+              "completion_tokens": 24617
+            },
+            "ORACLE": {
+              "calls": 500,
+              "calls_per_item": 1.0,
+              "prompt_tokens": 596148,
+              "completion_tokens": 13074
+            }
+          },
+          "no_call": {
+            "A": {
+              "n": 500,
+              "count": 4,
+              "rate": 0.008
+            },
+            "SHARP": {
+              "n": 500,
+              "count": 2,
+              "rate": 0.004
+            },
+            "ORACLE": {
+              "n": 500,
+              "count": 4,
+              "rate": 0.008
+            }
+          },
+          "asr_gap": {
+            "oracle_minus_a": {
+              "n": 500,
+              "diff": 0.19,
+              "ci": [
+                0.156,
+                0.226
+              ],
+              "ci_excludes_zero": true
+            },
+            "sharp_minus_a_items": 1,
+            "oracle_minus_a_items": 95,
+            "recovered_share": 0.010526315789473684
+          }
+        },
+        "irrelevance": {
+          "n": 500,
+          "metric": "false_call_rate",
+          "config": {
+            "task": "bfcl_irrelevance",
+            "decline_aware": true,
+            "decline_option": false,
+            "m1_guard": false
+          },
+          "conditions": {
+            "A": {
+              "n": 500,
+              "successes": 256,
+              "rate": 0.512,
+              "ci": [
+                0.468,
+                0.556
+              ]
+            },
+            "SHARP": {
+              "n": 500,
+              "successes": 253,
+              "rate": 0.506,
+              "ci": [
+                0.462,
+                0.55
+              ]
+            },
+            "ORACLE": {
+              "n": 500,
+              "successes": 282,
+              "rate": 0.564,
+              "ci": [
+                0.52,
+                0.606
+              ]
+            }
+          },
+          "diagnostics": {
+            "escalation": {
+              "n": 500,
+              "count": 250,
+              "rate": 0.5
+            },
+            "sharp_dev": {
+              "task": "bfcl_irrelevance",
+              "n": 120,
+              "escalation_rate": 0.166667,
+              "A": 0.216667,
+              "B": 0.216667
+            },
+            "guard_rejections": null,
+            "repairs": 3,
+            "harms": 0,
+            "a_right_at_risk": {
+              "n": 250,
+              "count": 3,
+              "rate": 0.012
+            },
+            "escalation_reasons": {
+              "schema": 40,
+              "ungrounded": 230,
+              "contested": 21
+            }
+          },
+          "cost": {
+            "A": {
+              "calls": 500,
+              "calls_per_item": 1.0,
+              "prompt_tokens": 417935,
+              "completion_tokens": 9405
+            },
+            "SHARP": {
+              "calls": 750,
+              "calls_per_item": 1.5,
+              "prompt_tokens": 666437,
+              "completion_tokens": 17968
+            },
+            "ORACLE": {
+              "calls": 500,
+              "calls_per_item": 1.0,
+              "prompt_tokens": 418052,
+              "completion_tokens": 10525
+            }
+          }
+        }
+      },
+      "runs": {
+        "pass1": {
+          "device": "NVIDIA L4",
+          "generations": 2189,
+          "prompt_tokens": 2016911,
+          "completion_tokens": 51288,
+          "hit_cap": 9,
+          "wall_clock_sec_per_generation": {
+            "n": 2189,
+            "mean": 0.8848206943809959,
+            "median": 0.8003,
+            "note": "volatile, per device; one run per pass"
+          }
+        },
+        "pass2": {
+          "device": "NVIDIA L4",
+          "generations": 819,
+          "prompt_tokens": 843824,
+          "completion_tokens": 24615,
+          "hit_cap": 2,
+          "wall_clock_sec_per_generation": {
+            "n": 819,
+            "mean": 1.0923339438339439,
+            "median": 0.9557,
+            "note": "volatile, per device; one run per pass"
+          }
+        }
+      }
+    },
+    "qwen35_9b": {
+      "categories": {
+        "simple": {
+          "n": 207,
+          "metric": "whole_call_accuracy",
+          "config": {
+            "task": "bfcl_simple",
+            "decline_aware": false,
+            "decline_option": false,
+            "m1_guard": false
+          },
+          "conditions": {
+            "A": {
+              "n": 207,
+              "successes": 115,
+              "rate": 0.5555555555555556,
+              "ci": [
+                0.48792270531400966,
+                0.6231884057971014
+              ]
+            },
+            "SHARP": {
+              "n": 207,
+              "successes": 125,
+              "rate": 0.6038647342995169,
+              "ci": [
+                0.5362318840579711,
+                0.6666666666666666
+              ]
+            },
+            "ORACLE": {
+              "n": 207,
+              "successes": 161,
+              "rate": 0.7777777777777778,
+              "ci": [
+                0.7198067632850241,
+                0.8309178743961353
+              ]
+            }
+          },
+          "diagnostics": {
+            "escalation": {
+              "n": 207,
+              "count": 162,
+              "rate": 0.782608695652174
+            },
+            "sharp_dev": {
+              "task": "bfcl_simple",
+              "n": 200,
+              "escalation_rate": 0.595,
+              "A": 0.81,
+              "B": 0.85
+            },
+            "guard_rejections": null,
+            "repairs": 14,
+            "harms": 4,
+            "a_right_at_risk": {
+              "n": 162,
+              "count": 80,
+              "rate": 0.49382716049382713
+            },
+            "escalation_reasons": {
+              "schema": 29,
+              "ungrounded": 104,
+              "contested": 62
+            }
+          },
+          "cost": {
+            "A": {
+              "calls": 207,
+              "calls_per_item": 1.0,
+              "prompt_tokens": 95411,
+              "completion_tokens": 5814
+            },
+            "SHARP": {
+              "calls": 369,
+              "calls_per_item": 1.7826086956521738,
+              "prompt_tokens": 174164,
+              "completion_tokens": 10544
+            },
+            "ORACLE": {
+              "calls": 207,
+              "calls_per_item": 1.0,
+              "prompt_tokens": 95684,
+              "completion_tokens": 5808
+            }
+          },
+          "no_call": {
+            "A": {
+              "n": 207,
+              "count": 15,
+              "rate": 0.07246376811594203
+            },
+            "SHARP": {
+              "n": 207,
+              "count": 1,
+              "rate": 0.004830917874396135
+            },
+            "ORACLE": {
+              "n": 207,
+              "count": 11,
+              "rate": 0.05314009661835749
+            }
+          },
+          "asr_gap": {
+            "oracle_minus_a": {
+              "n": 207,
+              "diff": 0.2222222222222222,
+              "ci": [
+                0.15942028985507245,
+                0.2898550724637681
+              ],
+              "ci_excludes_zero": true
+            },
+            "sharp_minus_a_items": 10,
+            "oracle_minus_a_items": 46,
+            "recovered_share": 0.21739130434782608
+          }
+        },
+        "multiple": {
+          "n": 500,
+          "metric": "whole_call_accuracy",
+          "config": {
+            "task": "bfcl_simple",
+            "decline_aware": false,
+            "decline_option": false,
+            "m1_guard": false
+          },
+          "conditions": {
+            "A": {
+              "n": 500,
+              "successes": 285,
+              "rate": 0.57,
+              "ci": [
+                0.528,
+                0.6120499999999998
+              ]
+            },
+            "SHARP": {
+              "n": 500,
+              "successes": 309,
+              "rate": 0.618,
+              "ci": [
+                0.574,
+                0.6620499999999998
+              ]
+            },
+            "ORACLE": {
+              "n": 500,
+              "successes": 379,
+              "rate": 0.758,
+              "ci": [
+                0.72195,
+                0.794
+              ]
+            }
+          },
+          "diagnostics": {
+            "escalation": {
+              "n": 500,
+              "count": 412,
+              "rate": 0.824
+            },
+            "sharp_dev": {
+              "task": "bfcl_simple",
+              "n": 200,
+              "escalation_rate": 0.595,
+              "A": 0.81,
+              "B": 0.85
+            },
+            "guard_rejections": null,
+            "repairs": 31,
+            "harms": 7,
+            "a_right_at_risk": {
+              "n": 412,
+              "count": 213,
+              "rate": 0.5169902912621359
+            },
+            "escalation_reasons": {
+              "schema": 31,
+              "ungrounded": 300,
+              "contested": 176
+            }
+          },
+          "cost": {
+            "A": {
+              "calls": 500,
+              "calls_per_item": 1.0,
+              "prompt_tokens": 593794,
+              "completion_tokens": 15311
+            },
+            "SHARP": {
+              "calls": 912,
+              "calls_per_item": 1.824,
+              "prompt_tokens": 1104575,
+              "completion_tokens": 28136
+            },
+            "ORACLE": {
+              "calls": 500,
+              "calls_per_item": 1.0,
+              "prompt_tokens": 594302,
+              "completion_tokens": 15350
+            }
+          },
+          "no_call": {
+            "A": {
+              "n": 500,
+              "count": 15,
+              "rate": 0.03
+            },
+            "SHARP": {
+              "n": 500,
+              "count": 3,
+              "rate": 0.006
+            },
+            "ORACLE": {
+              "n": 500,
+              "count": 11,
+              "rate": 0.022
+            }
+          },
+          "asr_gap": {
+            "oracle_minus_a": {
+              "n": 500,
+              "diff": 0.188,
+              "ci": [
+                0.15,
+                0.226
+              ],
+              "ci_excludes_zero": true
+            },
+            "sharp_minus_a_items": 24,
+            "oracle_minus_a_items": 94,
+            "recovered_share": 0.2553191489361702
+          }
+        },
+        "irrelevance": {
+          "n": 500,
+          "metric": "false_call_rate",
+          "config": {
+            "task": "bfcl_irrelevance",
+            "decline_aware": false,
+            "decline_option": true,
+            "m1_guard": false
+          },
+          "conditions": {
+            "A": {
+              "n": 500,
+              "successes": 273,
+              "rate": 0.546,
+              "ci": [
+                0.50395,
+                0.59
+              ]
+            },
+            "SHARP": {
+              "n": 500,
+              "successes": 192,
+              "rate": 0.384,
+              "ci": [
+                0.342,
+                0.426
+              ]
+            },
+            "ORACLE": {
+              "n": 500,
+              "successes": 271,
+              "rate": 0.542,
+              "ci": [
+                0.498,
+                0.586
+              ]
+            }
+          },
+          "diagnostics": {
+            "escalation": {
+              "n": 500,
+              "count": 483,
+              "rate": 0.966
+            },
+            "sharp_dev": {
+              "task": "bfcl_irrelevance",
+              "n": 120,
+              "escalation_rate": 0.966667,
+              "A": 0.483333,
+              "B": 0.216667
+            },
+            "guard_rejections": null,
+            "repairs": 85,
+            "harms": 4,
+            "a_right_at_risk": {
+              "n": 483,
+              "count": 227,
+              "rate": 0.4699792960662526
+            },
+            "escalation_reasons": {
+              "schema": 249,
+              "ungrounded": 264,
+              "contested": 36
+            }
+          },
+          "cost": {
+            "A": {
+              "calls": 500,
+              "calls_per_item": 1.0,
+              "prompt_tokens": 412609,
+              "completion_tokens": 18973
+            },
+            "SHARP": {
+              "calls": 983,
+              "calls_per_item": 1.966,
+              "prompt_tokens": 811676,
+              "completion_tokens": 26296
+            },
+            "ORACLE": {
+              "calls": 500,
+              "calls_per_item": 1.0,
+              "prompt_tokens": 412728,
+              "completion_tokens": 19229
+            }
+          }
+        }
+      },
+      "runs": {
+        "pass1": {
+          "device": "NVIDIA A100-SXM4-40GB",
+          "generations": 2189,
+          "prompt_tokens": 1999086,
+          "completion_tokens": 73353,
+          "hit_cap": 23,
+          "wall_clock_sec_per_generation": {
+            "n": 2189,
+            "mean": 2.438950936500685,
+            "median": 2.1014,
+            "note": "volatile, per device; one run per pass"
+          }
+        },
+        "pass2": {
+          "device": "NVIDIA L4",
+          "generations": 1057,
+          "prompt_tokens": 988601,
+          "completion_tokens": 24878,
+          "hit_cap": 0,
+          "wall_clock_sec_per_generation": {
+            "n": 1057,
+            "mean": 2.185972280037843,
+            "median": 2.1084,
+            "note": "volatile, per device; one run per pass"
+          }
+        }
+      }
+    }
+  },
+  "deviations": {
+    "file": "DEVIATIONS_SBL.md",
+    "sha256": "b3c6872865bbab52577d80c8c49ee1d4e3dd5b79a27a8905c9bc3e21e382aeaf",
+    "headings": [
+      "Clarifications before any test item is processed (2026-11-26 09:00 KST)",
+      "Implementation findings before any test item is processed (2026-11-26 09:06 KST)",
+      "Builder decisions before any prompt is built (2026-11-26 09:12 KST)",
+      "Scorer interpretations before any output exists (2026-11-26 09:42 KST)",
+      "Record-keeping: smoke inspection timing (2026-11-26 11:10 KST)",
+      "Clarifications before the scoring run (2026-11-26 16:01 KST; no SBL number scored yet)"
+    ]
+  },
+  "provenance": {
+    "inputs_sha256": {
+      "/Users/sehunkim/Desktop/proj/my-research/icassp2027/current/sharp_slu/docs/DEV_FROZEN_CONFIG.json": "636f35287dc7445726b70d38a62cecb097d30dcc39c40563a03c8f166ab6d55b",
+      "/Users/sehunkim/Desktop/proj/my-research/thesis/experiments/sharp_bfcl_live/DEVIATIONS_SBL.md": "b3c6872865bbab52577d80c8c49ee1d4e3dd5b79a27a8905c9bc3e21e382aeaf",
+      "/Users/sehunkim/Desktop/proj/my-research/thesis/experiments/sharp_bfcl_live/results/final/final_llama3b.jsonl": "5462652767dda83316ff73bcd249cd459210616886d55f0f0a9fc88a7af98d14",
+      "/Users/sehunkim/Desktop/proj/my-research/thesis/experiments/sharp_bfcl_live/results/final/final_qwen35_08b.jsonl": "7721df51d2a158b1f00c90283df676b345e28e49bb7cb063b7168818a4407a21",
+      "/Users/sehunkim/Desktop/proj/my-research/thesis/experiments/sharp_bfcl_live/results/final/final_qwen35_9b.jsonl": "9c72bc300891cfd10123e52de7a91bfa496fa81bd44d6ba57734bda861c6c3ef",
+      "/Users/sehunkim/Desktop/proj/my-research/thesis/experiments/sharp_bfcl_live/results/prompts/pass1/prompts.jsonl": "ca775f61767ff927bb39198360ea2ad9369705002fdd8b1d9bbe33a205bbdba4",
+      "/Users/sehunkim/Desktop/proj/my-research/thesis/experiments/sharp_bfcl_live/results/prompts/pass2/decisions_llama3b.json": "6ca63c5f8f99fe165fe1c656dc4b36525219b7742eaf821adc53a307053f7745",
+      "/Users/sehunkim/Desktop/proj/my-research/thesis/experiments/sharp_bfcl_live/results/prompts/pass2/decisions_qwen35_08b.json": "63fd16b2b8fc9e6a2de0352fc8eb45591153942d39293ccf10fe8c64df6c5bce",
+      "/Users/sehunkim/Desktop/proj/my-research/thesis/experiments/sharp_bfcl_live/results/prompts/pass2/decisions_qwen35_9b.json": "a74796350b8ad3d77d20885d2f526f70b79d0d780d0e9c9c2f880aa2c3df5b0a",
+      "/Users/sehunkim/Desktop/proj/my-research/thesis/experiments/sharp_bfcl_live/results/prompts/pass2/prompts_llama3b.jsonl": "3780ec302ea41b6926554597db722028b716ce5eb846e52d5fa929f4c90e248b",
+      "/Users/sehunkim/Desktop/proj/my-research/thesis/experiments/sharp_bfcl_live/results/prompts/pass2/prompts_qwen35_08b.jsonl": "8d8182828fcbdb9b13b6bb99bdeee987719dc43fcf93f7680e07fba365c08670",
+      "/Users/sehunkim/Desktop/proj/my-research/thesis/experiments/sharp_bfcl_live/results/prompts/pass2/prompts_qwen35_9b.jsonl": "9e4707f3bdbdc59d4660c283b3b9455b7a8a6ba2d08e524ee03e1f25cbb99c49",
+      "/Users/sehunkim/Desktop/proj/my-research/thesis/experiments/sharp_bfcl_live/results/records_irrelevance.json": "0c3c71586be19838a251332a4de61e53e5559e4b24fe6436c8655cdf42d66da7",
+      "/Users/sehunkim/Desktop/proj/my-research/thesis/experiments/sharp_bfcl_live/results/records_multiple.json": "4cd586645ffd5b6caad8f7e262d49344d241d3aae9f6e8a21c9e272405ea0f44",
+      "/Users/sehunkim/Desktop/proj/my-research/thesis/experiments/sharp_bfcl_live/results/records_simple.json": "17e0113eb1fd9e5936978b8dc06c42be6f6a0facd045f755d2245730e6f0d61a",
+      "/Volumes/Barracuda/sharp_bfcl_live/gen/pass1/llama3b/T2.jsonl": "d399bcb8791fb9e1f8bed60b4c9f0f478192c464be945dedd2ce3173b6e6c2be",
+      "/Volumes/Barracuda/sharp_bfcl_live/gen/pass1/llama3b/environment.json": "9dd194e68677f2c4c44071cd91ed0b44ab85379d5a8e4f70f41959d96cc7282b",
+      "/Volumes/Barracuda/sharp_bfcl_live/gen/pass1/qwen35_08b/T2.jsonl": "cee470651ae54a8f3fbb6b49fd27173ccd42080a3239202f4502f6b8b01f7946",
+      "/Volumes/Barracuda/sharp_bfcl_live/gen/pass1/qwen35_08b/environment.json": "bdfd071951c27c57a0911fcfdabcc552a8549538d8cb9cc3da97d91aabed7ed3",
+      "/Volumes/Barracuda/sharp_bfcl_live/gen/pass1/qwen35_9b/T2.jsonl": "0e0a9580f572de6b63e9da9b6d907b6a6122731c25d79e73f277678b56a9c5a0",
+      "/Volumes/Barracuda/sharp_bfcl_live/gen/pass1/qwen35_9b/environment.json": "083c6b797140664ef7552fbf3c3ff38135c2014d2234f15baa7fa08b3c4fd0bf",
+      "/Volumes/Barracuda/sharp_bfcl_live/gen/pass2/llama3b/T2.jsonl": "80c379fc093f9ef69ecd1c55a5779dfa68181a91dcf49db2d15b1bf6b41ec358",
+      "/Volumes/Barracuda/sharp_bfcl_live/gen/pass2/llama3b/environment.json": "f646146aaa699b6932bbaf2ecc17e4e9ac7e7551899b28e9e0147edb3344f1da",
+      "/Volumes/Barracuda/sharp_bfcl_live/gen/pass2/qwen35_08b/T2.jsonl": "b4765ed6f943f1fe78ce75ead2c6c8e1a5dad0ab68916257aeaa42e3531a133d",
+      "/Volumes/Barracuda/sharp_bfcl_live/gen/pass2/qwen35_08b/environment.json": "35febc165b5364ab67c430819a602bda0bd27e64037ae4bee69fbdb89c263dae",
+      "/Volumes/Barracuda/sharp_bfcl_live/gen/pass2/qwen35_9b/T2.jsonl": "5c0de4110b108c67558d03b5f336817b45b34121990b1bf27d4a06556d3d05f3",
+      "/Volumes/Barracuda/sharp_bfcl_live/gen/pass2/qwen35_9b/environment.json": "026c387da3a9dc27b408bc20a02b9f2580469c64a23fc36bd2e3be013a860492"
+    },
+    "code_sha256": {
+      "score.py": "066bf955781fe34cd2962d58af86009de40f7d0c6b36594b94a40ac7f59bfe91",
+      "stats.py": "dd7e1ea115b232d2aad6ec17c4e2b09840d898f1e9bfdb46b35cf02a1a57c232",
+      "report.py": "17c6d5746ab7d702569522b2db6d7bf0d0e4e77a4ea98b5e680abcabc33e1cee",
+      "final.py": "f6133adeae9a6785f89d584fcf04d9ddfbf390d459ba2f783f48267eb30bfbe0",
+      "prompts.py": "9532920a38aac0b46fde702c1a708991ff76326f569f4beefd362a5430c3d1f3",
+      "prompt_gate.py": "7e8446d19cbc962a5c485fdcaa8d0c1b1e860c06fe523ef82c33d9e7a42fdc52",
+      "records.py": "911565a462bbe3bc6e42c0bfb3cfaad7af9ea5afb3f99a25586ab276a02ce7a7",
+      "conditions.py": "b890b8ccff156d3a01a66b43792d00179c030c4e47ab58b09596e5dfb098c4db",
+      "sharp_bridge.py": "dea5a00698652bd009c8cdcc5513ec29e7b70748efe8370d3a35451642c7868f"
+    }
+  }
+}

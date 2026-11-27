@@ -1,0 +1,26 @@
+Loading MSCOCO/CLIP-B/32 features ...
+  backbone: CLIP-B/32, img: (5000, 512), txt: (5000, 512)
+Computing ground truth on original embeddings (top_k=100) ...
+
+Running t->i variants ...
+
+Running i->t variants ...
+
+================================================================
+Variant            t->i R@10  t->i R@100   i->t R@10  i->t R@100
+================================================================
+Vanilla               0.3953      0.5701      0.2826      0.4940
+MeanShift-Q           0.3732      0.5344      0.2974      0.4908
+PMC alpha=1           0.4551      0.6232      0.3843      0.6032
+Center-DB             0.2982      0.4716      0.3601      0.5827
+Center-Both           0.4270      0.5803      0.4763      0.6402
+Sanity(==PMC)         0.4551      0.6232      0.3843      0.6032
+================================================================
+
+=== Summary ===
+
+1. PMC alpha=1 wins t->i (R@100=0.6232 vs Vanilla 0.5701), confirming DB-side build-time correction as optimal.
+2. MeanShift-Q degrades both directions (t->i: 0.5344 vs 0.5701; i->t: 0.4908 vs 0.4940) -- IVF centroids remain aligned to original DB, so shifted queries fall outside the correct Voronoi cells.
+3. Center-DB alone is harmful (t->i R@100=0.4716): removing the DB mean introduces a new gap to the query distribution.
+4. Center-Both (t->i R@100=0.5803) requires query-side modification at search time -- operationally inferior to PMC's build-time-only correction.
+5. Sanity == PMC check: R@100 0.6232 vs 0.6232 (PASS) -- algebraic equivalence of normalize(DB+gap) and normalize(DB-mu_db+mu_q) confirmed.

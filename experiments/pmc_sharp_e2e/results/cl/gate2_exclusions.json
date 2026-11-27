@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "decided": "2026-11-26T02:17:11+09:00",
+  "basis": "PREREG_CL.md sec. 8 gate 2(b); DEVIATIONS_CL.md CL-D1, CL-D2",
+  "rules": {
+    "all": "R item whose gold-image description equals or contains its spoken caption under vab.norm.",
+    "C4": "R item for which the C4 rule yields, for any of the 5,000 images, a description that equals or contains its spoken caption under vab.norm."
+  },
+  "all": [
+    "r495183_518499"
+  ],
+  "C4": [
+    "r337139_557172",
+    "r366630_345242",
+    "r41077_549891",
+    "r441453_649864",
+    "r453622_223029",
+    "r575389_517773"
+  ],
+  "scan": {
+    "n_items": 1000,
+    "n_images": 5000,
+    "gold_description_hits": [
+      {
+        "uid": "r495183_518499",
+        "image_id": "495183"
+      }
+    ],
+    "nongold_description_hits": [],
+    "c4_pairs": [
+      {
+        "uid": "r41077_549891",
+        "image_id": "425906",
+        "gold": false
+      },
+      {
+        "uid": "r41077_549891",
+        "image_id": "440871",
+        "gold": false
+      },
+      {
+        "uid": "r41077_549891",
+        "image_id": "49731",
+        "gold": false
+      },
+      {
+        "uid": "r337139_557172",
+        "image_id": "162503",
+        "gold": false
+      },
+      {
+        "uid": "r366630_345242",
+        "image_id": "432534",
+        "gold": false
+      },
+      {
+        "uid": "r441453_649864",
+        "image_id": "441453",
+        "gold": true
+      },
+      {
+        "uid": "r453622_223029",
+        "image_id": "439472",
+        "gold": false
+      },
+      {
+        "uid": "r575389_517773",
+        "image_id": "208623",
+        "gold": false
+      }
+    ]
+  }
+}

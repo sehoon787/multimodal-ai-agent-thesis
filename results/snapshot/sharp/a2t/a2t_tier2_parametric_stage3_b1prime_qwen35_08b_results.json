@@ -1,0 +1,66 @@
+{
+  "provenance": {
+    "script": "scripts/a2t_stage3.py",
+    "argv": [
+      "scripts/a2t_stage3.py",
+      "--arm",
+      "qwen35_08b",
+      "--model-id",
+      "Qwen/Qwen3.5-0.8B",
+      "--allowed-values-vocab",
+      "results/a2t/a2t_tier2_value_vocab.json",
+      "--a-out",
+      "results/a2t/gpu_outputs/out_a2t_tier2_qwen35_08b.jsonl",
+      "--b-out",
+      "results/a2t/gpu_outputs/out_a2t_tier2_b1prime_qwen35_08b.jsonl"
+    ],
+    "track": "a2t_tier2_parametric",
+    "model_id": "Qwen/Qwen3.5-0.8B",
+    "git_rev": "1363c281",
+    "n": 400,
+    "metric": "A2T Tool-Acc/Exact-Match/Slot-F1 (paper §5.2); normalization unpublished -> our implementation of their definition",
+    "gates": "identical to VAB, unchanged"
+  },
+  "escalation": {
+    "n": 397,
+    "rate": 0.9925
+  },
+  "A": {
+    "n": 400,
+    "tool_acc": 0.055,
+    "exact_match": 0.0125,
+    "slot_precision": 0.238095,
+    "slot_recall": 0.016807,
+    "slot_f1": 0.031397,
+    "slot_tp": 10,
+    "slot_fp": 32,
+    "slot_fn": 585
+  },
+  "B": {
+    "n": 400,
+    "tool_acc": 0.5825,
+    "exact_match": 0.1675,
+    "slot_precision": 0.346203,
+    "slot_recall": 0.452101,
+    "slot_f1": 0.392128,
+    "slot_tp": 269,
+    "slot_fp": 508,
+    "slot_fn": 326
+  },
+  "exact_match_bootstrap_B_minus_A": {
+    "point": 0.155,
+    "lo": 0.12,
+    "hi": 0.19,
+    "excludes_0": true,
+    "draws": 2000,
+    "seed": 42,
+    "n": 400
+  },
+  "edit_precision": {
+    "fixes": 62,
+    "breaks": 0,
+    "precision_at_edit": 1.0,
+    "prereg_break_even": 0.5,
+    "clears_prereg": true
+  }
+}

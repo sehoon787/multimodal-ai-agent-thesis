@@ -1,0 +1,151 @@
+{
+ "provenance": {
+  "script": "scripts/analysis/_analysis_a2t_pooled800.py",
+  "split": "test-400 + expansion-400 (expansion2 EXCLUDED: not promoted, 2026-08-24)",
+  "bootstrap": {
+   "draws": 2000,
+   "seed": 42
+  },
+  "backs": "paper Sec. 3 'Limitations of the protocol' doubled-test-set sentence"
+ },
+ "headline": {
+  "n_arms_excluding_zero": 5,
+  "delta_range": [
+   0.0563,
+   0.1412
+  ],
+  "mean_ci_tightening": 0.2729
+ },
+ "arms": {
+  "qwen35_9b": {
+   "n": 800,
+   "exact_match_A": 0.25125,
+   "exact_match_B": 0.3125,
+   "delta": {
+    "point": 0.06125,
+    "lo": 0.03625,
+    "hi": 0.0875,
+    "excludes_0": true,
+    "draws": 2000,
+    "seed": 42,
+    "n": 800
+   },
+   "test400_delta": {
+    "point": 0.05,
+    "lo": 0.015,
+    "hi": 0.085,
+    "excludes_0": true,
+    "draws": 2000,
+    "seed": 42,
+    "n": 400
+   },
+   "ci_width_test400": 0.07,
+   "ci_width_pooled800": 0.05125,
+   "ci_tightening": 0.267857
+  },
+  "gemma4_12b": {
+   "n": 800,
+   "exact_match_A": 0.29,
+   "exact_match_B": 0.34625,
+   "delta": {
+    "point": 0.05625,
+    "lo": 0.03125,
+    "hi": 0.0825,
+    "excludes_0": true,
+    "draws": 2000,
+    "seed": 42,
+    "n": 800
+   },
+   "test400_delta": {
+    "point": 0.0575,
+    "lo": 0.02,
+    "hi": 0.0925,
+    "excludes_0": true,
+    "draws": 2000,
+    "seed": 42,
+    "n": 400
+   },
+   "ci_width_test400": 0.0725,
+   "ci_width_pooled800": 0.05125,
+   "ci_tightening": 0.293103
+  },
+  "gemma4_e4b": {
+   "n": 800,
+   "exact_match_A": 0.2775,
+   "exact_match_B": 0.3525,
+   "delta": {
+    "point": 0.075,
+    "lo": 0.05,
+    "hi": 0.10125,
+    "excludes_0": true,
+    "draws": 2000,
+    "seed": 42,
+    "n": 800
+   },
+   "test400_delta": {
+    "point": 0.0775,
+    "lo": 0.045,
+    "hi": 0.1125,
+    "excludes_0": true,
+    "draws": 2000,
+    "seed": 42,
+    "n": 400
+   },
+   "ci_width_test400": 0.0675,
+   "ci_width_pooled800": 0.05125,
+   "ci_tightening": 0.240741
+  },
+  "llama3b": {
+   "n": 800,
+   "exact_match_A": 0.2875,
+   "exact_match_B": 0.34375,
+   "delta": {
+    "point": 0.05625,
+    "lo": 0.03125,
+    "hi": 0.08125,
+    "excludes_0": true,
+    "draws": 2000,
+    "seed": 42,
+    "n": 800
+   },
+   "test400_delta": {
+    "point": 0.0625,
+    "lo": 0.03,
+    "hi": 0.0975,
+    "excludes_0": true,
+    "draws": 2000,
+    "seed": 42,
+    "n": 400
+   },
+   "ci_width_test400": 0.0675,
+   "ci_width_pooled800": 0.05,
+   "ci_tightening": 0.259259
+  },
+  "qwen35_08b": {
+   "n": 800,
+   "exact_match_A": 0.0125,
+   "exact_match_B": 0.15375,
+   "delta": {
+    "point": 0.14125,
+    "lo": 0.11625,
+    "hi": 0.165,
+    "excludes_0": true,
+    "draws": 2000,
+    "seed": 42,
+    "n": 800
+   },
+   "test400_delta": {
+    "point": 0.155,
+    "lo": 0.12,
+    "hi": 0.19,
+    "excludes_0": true,
+    "draws": 2000,
+    "seed": 42,
+    "n": 400
+   },
+   "ci_width_test400": 0.07,
+   "ci_width_pooled800": 0.04875,
+   "ci_tightening": 0.303571
+  }
+ }
+}

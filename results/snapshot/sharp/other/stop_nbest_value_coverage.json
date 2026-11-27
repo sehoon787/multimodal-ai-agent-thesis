@@ -1,0 +1,46 @@
+{
+  "metric": "fraction of gold STOP slot values (fold-normalized, whole-word-boundary substring match -- SAME matching function as scripts/slurp_nbest_value_coverage.py, imported not reimplemented) present in ANY of the N-best candidate texts, per STOP ASR tier",
+  "tiers": {
+    "base.en": {
+      "n_utts": 2000,
+      "n_utts_missing_cache": 73640,
+      "n_utts_unparseable_gold": 0,
+      "n_leaves": 3421,
+      "n_empty_leaves_excluded": 0,
+      "n_covered": 3123,
+      "coverage": 0.912890967553347,
+      "wer": 0.072748
+    },
+    "small.en": {
+      "n_utts": 2000,
+      "n_utts_missing_cache": 73640,
+      "n_utts_unparseable_gold": 0,
+      "n_leaves": 3421,
+      "n_empty_leaves_excluded": 0,
+      "n_covered": 3187,
+      "coverage": 0.9315989476761181,
+      "wer": 0.053818
+    },
+    "medium.en": {
+      "n_utts": 2000,
+      "n_utts_missing_cache": 73640,
+      "n_utts_unparseable_gold": 0,
+      "n_leaves": 3421,
+      "n_empty_leaves_excluded": 0,
+      "n_covered": 3210,
+      "coverage": 0.938322128032739,
+      "wer": 0.045742
+    },
+    "large-v3": {
+      "n_utts": 2000,
+      "n_utts_missing_cache": 73640,
+      "n_utts_unparseable_gold": 0,
+      "n_leaves": 3421,
+      "n_empty_leaves_excluded": 0,
+      "n_covered": 3221,
+      "coverage": 0.9415375621163402,
+      "wer": 0.044386
+    }
+  },
+  "coverage_range_across_tiers": 0.028646594562993233
+}

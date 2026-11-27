@@ -1,0 +1,66 @@
+{
+  "provenance": {
+    "script": "scripts/a2t_stage3.py",
+    "argv": [
+      "scripts/a2t_stage3.py",
+      "--a-out",
+      "results/a2t/gpu_outputs/out_a2t_tier2_llama3b.jsonl",
+      "--b-out",
+      "results/a2t/gpu_outputs/out_a2t_tier2_b1prime_llama3b.jsonl",
+      "--model-id",
+      "meta-llama/Llama-3.2-3B-Instruct",
+      "--allowed-values-vocab",
+      "results/a2t/a2t_tier2_value_vocab.json",
+      "--arm",
+      "llama3b"
+    ],
+    "track": "a2t_tier2_parametric",
+    "model_id": "meta-llama/Llama-3.2-3B-Instruct",
+    "git_rev": "1363c281",
+    "n": 400,
+    "metric": "A2T Tool-Acc/Exact-Match/Slot-F1 (paper §5.2); normalization unpublished -> our implementation of their definition",
+    "gates": "identical to VAB, unchanged"
+  },
+  "escalation": {
+    "n": 285,
+    "rate": 0.7125
+  },
+  "A": {
+    "n": 400,
+    "tool_acc": 0.985,
+    "exact_match": 0.295,
+    "slot_precision": 0.39302,
+    "slot_recall": 0.435294,
+    "slot_f1": 0.413078,
+    "slot_tp": 259,
+    "slot_fp": 400,
+    "slot_fn": 336
+  },
+  "B": {
+    "n": 400,
+    "tool_acc": 0.985,
+    "exact_match": 0.3575,
+    "slot_precision": 0.454819,
+    "slot_recall": 0.507563,
+    "slot_f1": 0.479746,
+    "slot_tp": 302,
+    "slot_fp": 362,
+    "slot_fn": 293
+  },
+  "exact_match_bootstrap_B_minus_A": {
+    "point": 0.0625,
+    "lo": 0.03,
+    "hi": 0.0975,
+    "excludes_0": true,
+    "draws": 2000,
+    "seed": 42,
+    "n": 400
+  },
+  "edit_precision": {
+    "fixes": 39,
+    "breaks": 14,
+    "precision_at_edit": 0.735849,
+    "prereg_break_even": 0.5,
+    "clears_prereg": true
+  }
+}

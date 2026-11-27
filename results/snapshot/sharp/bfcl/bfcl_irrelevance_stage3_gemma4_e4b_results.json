@@ -1,0 +1,54 @@
+{
+  "provenance": {
+    "script": "scripts/bfcl_stage3.py",
+    "argv": [
+      "scripts/bfcl_stage3.py",
+      "--category",
+      "irrelevance",
+      "--a-out",
+      "results/bfcl/gpu_outputs/out_bfcl_irrelevance_gemma4_e4b.jsonl",
+      "--b-out",
+      "results/bfcl/gpu_outputs/out_bfcl_irrelevance_a2_gemma4_e4b.jsonl",
+      "--model-id",
+      "google/gemma-4-E4B-it",
+      "--arm",
+      "gemma4_e4b"
+    ],
+    "track": "bfcl_irrelevance",
+    "arm": "gemma4_e4b",
+    "model_id": "google/gemma-4-E4B-it",
+    "git_rev": "1363c281",
+    "n": 240,
+    "official_scoring": "gorilla bfcl_eval AST checker (faithful port) — our number IS official",
+    "gates": "V2-A2 escalation SET (decline_aware=False)",
+    "generation": "GPU batch, greedy do_sample=False"
+  },
+  "category": "irrelevance",
+  "escalation": {
+    "n": 217,
+    "rate": 0.904167
+  },
+  "false_call_rate_A": 0.370833,
+  "false_call_rate_B": 0.258333,
+  "restraint_delta_A_minus_B": {
+    "point": 0.1125,
+    "lo": 0.070833,
+    "hi": 0.158333,
+    "excludes_0": true,
+    "draws": 2000,
+    "seed": 42,
+    "n": 240
+  },
+  "escalation_split": {
+    "A_declined": {
+      "n": 151,
+      "escalated": 151,
+      "rate": 1.0
+    },
+    "A_called": {
+      "n": 89,
+      "escalated": 66,
+      "rate": 0.741573
+    }
+  }
+}

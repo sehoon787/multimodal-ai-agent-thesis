@@ -1,0 +1,535 @@
+{
+  "provenance": {
+    "script": "scripts/pipeline/devlane_score.py",
+    "argv": [
+      "scripts/pipeline/devlane_score.py",
+      "--lane",
+      "E07"
+    ],
+    "scorers": [
+      "scripts/pipeline/bfcl_devprotocol.py",
+      "scripts/vab_stage3_gpu.compute",
+      "scripts/a2t_stage3.compute"
+    ],
+    "bootstrap": {
+      "draws": 2000,
+      "seed": 42
+    }
+  },
+  "E07": {
+    "status": [
+      {
+        "lane": "E07",
+        "cell": "multiple/qwen35_9b",
+        "file": "out_bfcl_multiple_e07b_qwen35_9b.jsonl",
+        "have_a": 200,
+        "want_a": 200,
+        "have": 110,
+        "want": 110,
+        "state": "READY"
+      },
+      {
+        "lane": "E07",
+        "cell": "multiple/gemma4_12b",
+        "file": "out_bfcl_multiple_e07b_gemma4_12b.jsonl",
+        "have_a": 200,
+        "want_a": 200,
+        "have": 95,
+        "want": 95,
+        "state": "READY"
+      },
+      {
+        "lane": "E07",
+        "cell": "multiple/gemma4_e4b",
+        "file": "out_bfcl_multiple_e07b_gemma4_e4b.jsonl",
+        "have_a": 200,
+        "want_a": 200,
+        "have": 99,
+        "want": 99,
+        "state": "READY"
+      },
+      {
+        "lane": "E07",
+        "cell": "multiple/llama3b",
+        "file": "out_bfcl_multiple_e07b_llama3b.jsonl",
+        "have_a": 200,
+        "want_a": 200,
+        "have": 105,
+        "want": 105,
+        "state": "READY"
+      },
+      {
+        "lane": "E07",
+        "cell": "multiple/qwen35_08b",
+        "file": "out_bfcl_multiple_e07b_qwen35_08b.jsonl",
+        "have_a": 200,
+        "want_a": 200,
+        "have": 135,
+        "want": 135,
+        "state": "READY"
+      },
+      {
+        "lane": "E07",
+        "cell": "parallel/qwen35_9b",
+        "file": "out_bfcl_parallel_e07b_qwen35_9b.jsonl",
+        "have_a": 200,
+        "want_a": 200,
+        "have": 127,
+        "want": 127,
+        "state": "READY"
+      },
+      {
+        "lane": "E07",
+        "cell": "parallel/gemma4_12b",
+        "file": "out_bfcl_parallel_e07b_gemma4_12b.jsonl",
+        "have_a": 200,
+        "want_a": 200,
+        "have": 112,
+        "want": 112,
+        "state": "READY"
+      },
+      {
+        "lane": "E07",
+        "cell": "parallel/gemma4_e4b",
+        "file": "out_bfcl_parallel_e07b_gemma4_e4b.jsonl",
+        "have_a": 200,
+        "want_a": 200,
+        "have": 110,
+        "want": 110,
+        "state": "READY"
+      },
+      {
+        "lane": "E07",
+        "cell": "parallel/llama3b",
+        "file": "out_bfcl_parallel_e07b_llama3b.jsonl",
+        "have_a": 200,
+        "want_a": 200,
+        "have": 117,
+        "want": 117,
+        "state": "READY"
+      },
+      {
+        "lane": "E07",
+        "cell": "parallel/qwen35_08b",
+        "file": "out_bfcl_parallel_e07b_qwen35_08b.jsonl",
+        "have_a": 200,
+        "want_a": 200,
+        "have": 141,
+        "want": 141,
+        "state": "READY"
+      },
+      {
+        "lane": "E07",
+        "cell": "parallel_multiple/qwen35_9b",
+        "file": "out_bfcl_parallel_multiple_e07b_qwen35_9b.jsonl",
+        "have_a": 200,
+        "want_a": 200,
+        "have": 122,
+        "want": 122,
+        "state": "READY"
+      },
+      {
+        "lane": "E07",
+        "cell": "parallel_multiple/gemma4_12b",
+        "file": "out_bfcl_parallel_multiple_e07b_gemma4_12b.jsonl",
+        "have_a": 200,
+        "want_a": 200,
+        "have": 113,
+        "want": 113,
+        "state": "READY"
+      },
+      {
+        "lane": "E07",
+        "cell": "parallel_multiple/gemma4_e4b",
+        "file": "out_bfcl_parallel_multiple_e07b_gemma4_e4b.jsonl",
+        "have_a": 200,
+        "want_a": 200,
+        "have": 106,
+        "want": 106,
+        "state": "READY"
+      },
+      {
+        "lane": "E07",
+        "cell": "parallel_multiple/llama3b",
+        "file": "out_bfcl_parallel_multiple_e07b_llama3b.jsonl",
+        "have_a": 200,
+        "want_a": 200,
+        "have": 118,
+        "want": 118,
+        "state": "READY"
+      },
+      {
+        "lane": "E07",
+        "cell": "parallel_multiple/qwen35_08b",
+        "file": "out_bfcl_parallel_multiple_e07b_qwen35_08b.jsonl",
+        "have_a": 200,
+        "want_a": 200,
+        "have": 125,
+        "want": 125,
+        "state": "READY"
+      }
+    ],
+    "table": [
+      {
+        "category": "multiple",
+        "arm": "qwen35_9b",
+        "dev": {
+          "guard_off": 0.85,
+          "guard_on": 0.85
+        },
+        "guard_chosen": false,
+        "test_half": {
+          "n": 100,
+          "A": 0.83,
+          "B": 0.87,
+          "escalation_rate": 0.54,
+          "delta": {
+            "point": 0.04,
+            "lo": -0.02,
+            "hi": 0.1,
+            "excludes_0": false,
+            "draws": 2000,
+            "seed": 42,
+            "n": 100
+          }
+        }
+      },
+      {
+        "category": "multiple",
+        "arm": "gemma4_12b",
+        "dev": {
+          "guard_off": 0.85,
+          "guard_on": 0.85
+        },
+        "guard_chosen": false,
+        "test_half": {
+          "n": 100,
+          "A": 0.82,
+          "B": 0.9,
+          "escalation_rate": 0.48,
+          "delta": {
+            "point": 0.08,
+            "lo": 0.03,
+            "hi": 0.13,
+            "excludes_0": true,
+            "draws": 2000,
+            "seed": 42,
+            "n": 100
+          }
+        }
+      },
+      {
+        "category": "multiple",
+        "arm": "gemma4_e4b",
+        "dev": {
+          "guard_off": 0.85,
+          "guard_on": 0.85
+        },
+        "guard_chosen": false,
+        "test_half": {
+          "n": 100,
+          "A": 0.84,
+          "B": 0.91,
+          "escalation_rate": 0.5,
+          "delta": {
+            "point": 0.07,
+            "lo": 0.02,
+            "hi": 0.13,
+            "excludes_0": true,
+            "draws": 2000,
+            "seed": 42,
+            "n": 100
+          }
+        }
+      },
+      {
+        "category": "multiple",
+        "arm": "llama3b",
+        "dev": {
+          "guard_off": 0.82,
+          "guard_on": 0.84
+        },
+        "guard_chosen": true,
+        "test_half": {
+          "n": 100,
+          "A": 0.85,
+          "B": 0.86,
+          "escalation_rate": 0.52,
+          "delta": {
+            "point": 0.01,
+            "lo": -0.02,
+            "hi": 0.05,
+            "excludes_0": false,
+            "draws": 2000,
+            "seed": 42,
+            "n": 100
+          }
+        }
+      },
+      {
+        "category": "multiple",
+        "arm": "qwen35_08b",
+        "dev": {
+          "guard_off": 0.56,
+          "guard_on": 0.58
+        },
+        "guard_chosen": true,
+        "test_half": {
+          "n": 100,
+          "A": 0.6,
+          "B": 0.62,
+          "escalation_rate": 0.66,
+          "delta": {
+            "point": 0.02,
+            "lo": -0.02,
+            "hi": 0.06,
+            "excludes_0": false,
+            "draws": 2000,
+            "seed": 42,
+            "n": 100
+          }
+        }
+      },
+      {
+        "category": "parallel",
+        "arm": "qwen35_9b",
+        "dev": {
+          "guard_off": 0.52,
+          "guard_on": 0.52
+        },
+        "guard_chosen": false,
+        "test_half": {
+          "n": 100,
+          "A": 0.52,
+          "B": 0.55,
+          "escalation_rate": 0.62,
+          "delta": {
+            "point": 0.03,
+            "lo": -0.01,
+            "hi": 0.08,
+            "excludes_0": false,
+            "draws": 2000,
+            "seed": 42,
+            "n": 100
+          }
+        }
+      },
+      {
+        "category": "parallel",
+        "arm": "gemma4_12b",
+        "dev": {
+          "guard_off": 0.45,
+          "guard_on": 0.45
+        },
+        "guard_chosen": false,
+        "test_half": {
+          "n": 100,
+          "A": 0.38,
+          "B": 0.41,
+          "escalation_rate": 0.57,
+          "delta": {
+            "point": 0.03,
+            "lo": 0.0,
+            "hi": 0.07,
+            "excludes_0": false,
+            "draws": 2000,
+            "seed": 42,
+            "n": 100
+          }
+        }
+      },
+      {
+        "category": "parallel",
+        "arm": "gemma4_e4b",
+        "dev": {
+          "guard_off": 0.43,
+          "guard_on": 0.43
+        },
+        "guard_chosen": false,
+        "test_half": {
+          "n": 100,
+          "A": 0.41,
+          "B": 0.45,
+          "escalation_rate": 0.56,
+          "delta": {
+            "point": 0.04,
+            "lo": 0.01,
+            "hi": 0.08,
+            "excludes_0": true,
+            "draws": 2000,
+            "seed": 42,
+            "n": 100
+          }
+        }
+      },
+      {
+        "category": "parallel",
+        "arm": "llama3b",
+        "dev": {
+          "guard_off": 0.47,
+          "guard_on": 0.48
+        },
+        "guard_chosen": true,
+        "test_half": {
+          "n": 100,
+          "A": 0.57,
+          "B": 0.47,
+          "escalation_rate": 0.6,
+          "delta": {
+            "point": -0.1,
+            "lo": -0.16,
+            "hi": -0.04,
+            "excludes_0": true,
+            "draws": 2000,
+            "seed": 42,
+            "n": 100
+          }
+        }
+      },
+      {
+        "category": "parallel",
+        "arm": "qwen35_08b",
+        "dev": {
+          "guard_off": 0.23,
+          "guard_on": 0.23
+        },
+        "guard_chosen": false,
+        "test_half": {
+          "n": 100,
+          "A": 0.22,
+          "B": 0.23,
+          "escalation_rate": 0.7,
+          "delta": {
+            "point": 0.01,
+            "lo": 0.0,
+            "hi": 0.03,
+            "excludes_0": false,
+            "draws": 2000,
+            "seed": 42,
+            "n": 100
+          }
+        }
+      },
+      {
+        "category": "parallel_multiple",
+        "arm": "qwen35_9b",
+        "dev": {
+          "guard_off": 0.25,
+          "guard_on": 0.25
+        },
+        "guard_chosen": false,
+        "test_half": {
+          "n": 100,
+          "A": 0.37,
+          "B": 0.35,
+          "escalation_rate": 0.64,
+          "delta": {
+            "point": -0.02,
+            "lo": -0.05,
+            "hi": 0.0,
+            "excludes_0": false,
+            "draws": 2000,
+            "seed": 42,
+            "n": 100
+          }
+        }
+      },
+      {
+        "category": "parallel_multiple",
+        "arm": "gemma4_12b",
+        "dev": {
+          "guard_off": 0.28,
+          "guard_on": 0.28
+        },
+        "guard_chosen": false,
+        "test_half": {
+          "n": 100,
+          "A": 0.36,
+          "B": 0.37,
+          "escalation_rate": 0.61,
+          "delta": {
+            "point": 0.01,
+            "lo": 0.0,
+            "hi": 0.03,
+            "excludes_0": false,
+            "draws": 2000,
+            "seed": 42,
+            "n": 100
+          }
+        }
+      },
+      {
+        "category": "parallel_multiple",
+        "arm": "gemma4_e4b",
+        "dev": {
+          "guard_off": 0.26,
+          "guard_on": 0.26
+        },
+        "guard_chosen": false,
+        "test_half": {
+          "n": 100,
+          "A": 0.35,
+          "B": 0.33,
+          "escalation_rate": 0.58,
+          "delta": {
+            "point": -0.02,
+            "lo": -0.05,
+            "hi": 0.0,
+            "excludes_0": false,
+            "draws": 2000,
+            "seed": 42,
+            "n": 100
+          }
+        }
+      },
+      {
+        "category": "parallel_multiple",
+        "arm": "llama3b",
+        "dev": {
+          "guard_off": 0.29,
+          "guard_on": 0.3
+        },
+        "guard_chosen": true,
+        "test_half": {
+          "n": 100,
+          "A": 0.41,
+          "B": 0.39,
+          "escalation_rate": 0.61,
+          "delta": {
+            "point": -0.02,
+            "lo": -0.05,
+            "hi": 0.0,
+            "excludes_0": false,
+            "draws": 2000,
+            "seed": 42,
+            "n": 100
+          }
+        }
+      },
+      {
+        "category": "parallel_multiple",
+        "arm": "qwen35_08b",
+        "dev": {
+          "guard_off": 0.16,
+          "guard_on": 0.16
+        },
+        "guard_chosen": false,
+        "test_half": {
+          "n": 100,
+          "A": 0.16,
+          "B": 0.16,
+          "escalation_rate": 0.63,
+          "delta": {
+            "point": 0.0,
+            "lo": 0.0,
+            "hi": 0.0,
+            "excludes_0": false,
+            "draws": 2000,
+            "seed": 42,
+            "n": 100
+          }
+        }
+      }
+    ]
+  }
+}

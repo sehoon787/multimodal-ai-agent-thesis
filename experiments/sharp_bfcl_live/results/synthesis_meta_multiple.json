@@ -1,0 +1,39 @@
+{
+  "category": "multiple",
+  "manifest": "results/manifest_multiple.jsonl",
+  "manifest_sha256": "dc21217efbc6a96d88a4a461148aad417d7127b3a326e695bfc97814eeb9672f",
+  "n_items": 500,
+  "espeak_ng": {
+    "version": "(1, 52, 0)",
+    "library": "/opt/homebrew/Cellar/espeak-ng/1.52.0/lib/libespeak-ng.1.dylib",
+    "data_path": "/opt/homebrew/Cellar/espeak-ng/1.52.0/share/espeak-ng-data",
+    "fallback_path": "misaki.en.G2P(fallback=misaki.espeak.EspeakFallback) via kokoro.KPipeline"
+  },
+  "n_fallback_total": 315,
+  "n_items_with_fallback": 219,
+  "packages": {
+    "kokoro": "0.9.4",
+    "misaki": "0.9.4",
+    "torch": "2.15.0",
+    "spacy": "3.8.18",
+    "en_core_web_sm": "3.8.0"
+  },
+  "repo_id": "hexgrad/Kokoro-82M",
+  "weights_revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+  "speed": 1.0,
+  "seed": 0,
+  "sample_rate": 24000,
+  "subtype": "PCM_16",
+  "voice_file_sha256": {
+    "af_bella": "8cb64e02fcc8de0327a8e13817e49c76c945ecf0052ceac97d3081480e8e48d6",
+    "af_heart": "0ab5709b8ffab19bfd849cd11d98f75b60af7733253ad0d67b12382a102cb4ff",
+    "am_fenrir": "98e507eca1db08230ae3b6232d59c10aec9630022d19accac4f5d12fcec3c37a",
+    "am_michael": "9a443b79a4b22489a5b0ab7c651a0bcd1a30bef675c28333f06971abbd47bd37",
+    "bf_emma": "d0a423deabf4a52b4f49318c51742c54e21bb89bbbe9a12141e7758ddb5da701",
+    "bf_isabella": "cdd4c37003805104d1d08fb1e05855c8fb2c68de24ca6e71f264a30aaa59eefd",
+    "bm_fable": "d44935f3135257a9064df99f007fc1342ff1aa767552b4a4fa4c3b2e6e59079c",
+    "bm_george": "f1bc812213dc59774769e5c80004b13eeb79bd78130b11b2d7f934542dab811b"
+  },
+  "start_utc": "2026-11-26T00:35:39.950372+00:00",
+  "end_utc": "2026-11-26T00:51:07.560134+00:00"
+}

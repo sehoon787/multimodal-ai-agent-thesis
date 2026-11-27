@@ -1,0 +1,611 @@
+{
+  "provenance": {
+    "protocol": "docs/DEV_PROTOCOL.md §3b — BFCL dev/test partition, offline re-derivation",
+    "script": "scripts/pipeline/bfcl_devprotocol.py",
+    "argv": [
+      "scripts/pipeline/devlane_score.py",
+      "--lane",
+      "all"
+    ],
+    "scorer": "scripts/bfcl_stage3.compute (the paper's own metric wiring)",
+    "selection_rule": "primary metric on the DEV half only (simple: max whole_call_acc_B; irrelevance: min false_call_rate_B); ties within 0.005 absolute go to the config with fewer knobs ON (every knob defaults OFF)",
+    "bootstrap": {
+      "draws": 2000,
+      "seed": 42,
+      "impl": "src.experiments.vab.bootstrap_delta"
+    },
+    "gpu_calls": 0,
+    "asr_extraction": "none — all completions and N-best caches already on disk",
+    "splits": {
+      "bfcl_simple": {
+        "manifest": "results/sources/bfcl/bfcl_simple_devsplit_manifest.json",
+        "seed": 46,
+        "n_dev": 200,
+        "n_test": 200
+      },
+      "bfcl_irrelevance": {
+        "manifest": "results/sources/bfcl/bfcl_irrelevance_devsplit_manifest.json",
+        "seed": 45,
+        "n_dev": 120,
+        "n_test": 120
+      }
+    },
+    "date": "2026-08-19"
+  },
+  "results": {
+    "bfcl_simple": {
+      "qwen35_9b": {
+        "frozen_config": {
+          "decline_option": false,
+          "m1_guard": false
+        },
+        "test_half_frozen": {
+          "config": {
+            "decline_option": false,
+            "m1_guard": false
+          },
+          "n": 200,
+          "A": 0.81,
+          "B": 0.85,
+          "escalation_rate": 0.63,
+          "delta": {
+            "point": 0.04,
+            "lo": 0.01,
+            "hi": 0.075,
+            "excludes_0": true,
+            "draws": 2000,
+            "seed": 42,
+            "n": 200
+          }
+        },
+        "paper_config": {
+          "decline_option": false,
+          "m1_guard": false
+        },
+        "test_half_paper_config": {
+          "config": {
+            "decline_option": false,
+            "m1_guard": false
+          },
+          "n": 200,
+          "A": 0.81,
+          "B": 0.85,
+          "escalation_rate": 0.63,
+          "delta": {
+            "point": 0.04,
+            "lo": 0.01,
+            "hi": 0.075,
+            "excludes_0": true,
+            "draws": 2000,
+            "seed": 42,
+            "n": 200
+          }
+        },
+        "configs_differ": false,
+        "paper_reported_full_set": {
+          "file": "results/sources/bfcl/bfcl_simple_stage3_results.json",
+          "n": 400,
+          "A": 0.81,
+          "B": 0.85
+        }
+      },
+      "gemma4_12b": {
+        "frozen_config": {
+          "decline_option": false,
+          "m1_guard": false
+        },
+        "test_half_frozen": {
+          "config": {
+            "decline_option": false,
+            "m1_guard": false
+          },
+          "n": 200,
+          "A": 0.795,
+          "B": 0.855,
+          "escalation_rate": 0.59,
+          "delta": {
+            "point": 0.06,
+            "lo": 0.025,
+            "hi": 0.1,
+            "excludes_0": true,
+            "draws": 2000,
+            "seed": 42,
+            "n": 200
+          }
+        },
+        "paper_config": {
+          "decline_option": true,
+          "m1_guard": true
+        },
+        "test_half_paper_config": {
+          "config": {
+            "decline_option": true,
+            "m1_guard": true
+          },
+          "n": 200,
+          "A": 0.795,
+          "B": 0.85,
+          "escalation_rate": 0.59,
+          "delta": {
+            "point": 0.055,
+            "lo": 0.02,
+            "hi": 0.09,
+            "excludes_0": true,
+            "draws": 2000,
+            "seed": 42,
+            "n": 200
+          }
+        },
+        "configs_differ": true,
+        "paper_reported_full_set": {
+          "file": "results/sources/bfcl/bfcl_simple_stage3_gemma4_12b_m1_results.json",
+          "n": 400,
+          "A": 0.79,
+          "B": 0.835
+        }
+      },
+      "gemma4_e4b": {
+        "frozen_config": {
+          "decline_option": true,
+          "m1_guard": false
+        },
+        "test_half_frozen": {
+          "config": {
+            "decline_option": true,
+            "m1_guard": false
+          },
+          "n": 200,
+          "A": 0.825,
+          "B": 0.905,
+          "escalation_rate": 0.58,
+          "delta": {
+            "point": 0.08,
+            "lo": 0.04,
+            "hi": 0.125,
+            "excludes_0": true,
+            "draws": 2000,
+            "seed": 42,
+            "n": 200
+          }
+        },
+        "paper_config": {
+          "decline_option": true,
+          "m1_guard": true
+        },
+        "test_half_paper_config": {
+          "config": {
+            "decline_option": true,
+            "m1_guard": true
+          },
+          "n": 200,
+          "A": 0.825,
+          "B": 0.905,
+          "escalation_rate": 0.58,
+          "delta": {
+            "point": 0.08,
+            "lo": 0.04,
+            "hi": 0.125,
+            "excludes_0": true,
+            "draws": 2000,
+            "seed": 42,
+            "n": 200
+          }
+        },
+        "configs_differ": true,
+        "paper_reported_full_set": {
+          "file": "results/sources/bfcl/bfcl_simple_stage3_gemma4_e4b_m1_results.json",
+          "n": 400,
+          "A": 0.8125,
+          "B": 0.8825
+        }
+      },
+      "llama3b": {
+        "frozen_config": {
+          "decline_option": true,
+          "m1_guard": true
+        },
+        "test_half_frozen": {
+          "config": {
+            "decline_option": true,
+            "m1_guard": true
+          },
+          "n": 200,
+          "A": 0.885,
+          "B": 0.885,
+          "escalation_rate": 0.63,
+          "delta": {
+            "point": 0.0,
+            "lo": -0.02,
+            "hi": 0.02,
+            "excludes_0": false,
+            "draws": 2000,
+            "seed": 42,
+            "n": 200
+          }
+        },
+        "paper_config": {
+          "decline_option": true,
+          "m1_guard": true
+        },
+        "test_half_paper_config": {
+          "config": {
+            "decline_option": true,
+            "m1_guard": true
+          },
+          "n": 200,
+          "A": 0.885,
+          "B": 0.885,
+          "escalation_rate": 0.63,
+          "delta": {
+            "point": 0.0,
+            "lo": -0.02,
+            "hi": 0.02,
+            "excludes_0": false,
+            "draws": 2000,
+            "seed": 42,
+            "n": 200
+          }
+        },
+        "configs_differ": false,
+        "paper_reported_full_set": {
+          "file": "results/sources/bfcl/bfcl_simple_stage3_llama3b_m1_results.json",
+          "n": 400,
+          "A": 0.87,
+          "B": 0.8725
+        }
+      },
+      "qwen35_08b": {
+        "frozen_config": {
+          "decline_option": true,
+          "m1_guard": true
+        },
+        "test_half_frozen": {
+          "config": {
+            "decline_option": true,
+            "m1_guard": true
+          },
+          "n": 200,
+          "A": 0.58,
+          "B": 0.61,
+          "escalation_rate": 0.76,
+          "delta": {
+            "point": 0.03,
+            "lo": 0.01,
+            "hi": 0.055,
+            "excludes_0": true,
+            "draws": 2000,
+            "seed": 42,
+            "n": 200
+          }
+        },
+        "paper_config": {
+          "decline_option": true,
+          "m1_guard": true
+        },
+        "test_half_paper_config": {
+          "config": {
+            "decline_option": true,
+            "m1_guard": true
+          },
+          "n": 200,
+          "A": 0.58,
+          "B": 0.61,
+          "escalation_rate": 0.76,
+          "delta": {
+            "point": 0.03,
+            "lo": 0.01,
+            "hi": 0.055,
+            "excludes_0": true,
+            "draws": 2000,
+            "seed": 42,
+            "n": 200
+          }
+        },
+        "configs_differ": false,
+        "paper_reported_full_set": {
+          "file": "results/sources/bfcl/bfcl_simple_stage3_qwen35_08b_m1_results.json",
+          "n": 400,
+          "A": 0.585,
+          "B": 0.6025
+        }
+      }
+    },
+    "bfcl_irrelevance": {
+      "qwen35_9b": {
+        "frozen_config": {
+          "decline_option": true,
+          "decline_aware": false,
+          "m1_guard": false
+        },
+        "test_half_frozen": {
+          "config": {
+            "decline_option": true,
+            "decline_aware": false,
+            "m1_guard": false
+          },
+          "n": 120,
+          "A": 0.491667,
+          "B": 0.216667,
+          "escalation_rate": 0.908333,
+          "delta": {
+            "point": 0.275,
+            "lo": 0.191667,
+            "hi": 0.358333,
+            "excludes_0": true,
+            "draws": 2000,
+            "seed": 42,
+            "n": 120
+          }
+        },
+        "paper_config": {
+          "decline_option": true,
+          "decline_aware": false,
+          "m1_guard": false
+        },
+        "test_half_paper_config": {
+          "config": {
+            "decline_option": true,
+            "decline_aware": false,
+            "m1_guard": false
+          },
+          "n": 120,
+          "A": 0.491667,
+          "B": 0.216667,
+          "escalation_rate": 0.908333,
+          "delta": {
+            "point": 0.275,
+            "lo": 0.191667,
+            "hi": 0.358333,
+            "excludes_0": true,
+            "draws": 2000,
+            "seed": 42,
+            "n": 120
+          }
+        },
+        "configs_differ": false,
+        "paper_reported_full_set": {
+          "file": "results/sources/bfcl/bfcl_irrelevance_stage3_qwen35_9b_results.json",
+          "n": 240,
+          "A": 0.4875,
+          "B": 0.216667
+        }
+      },
+      "gemma4_12b": {
+        "frozen_config": {
+          "decline_option": true,
+          "decline_aware": true,
+          "m1_guard": false
+        },
+        "test_half_frozen": {
+          "config": {
+            "decline_option": true,
+            "decline_aware": true,
+            "m1_guard": false
+          },
+          "n": 120,
+          "A": 0.141667,
+          "B": 0.133333,
+          "escalation_rate": 0.091667,
+          "delta": {
+            "point": 0.008333,
+            "lo": 0.0,
+            "hi": 0.025,
+            "excludes_0": false,
+            "draws": 2000,
+            "seed": 42,
+            "n": 120
+          }
+        },
+        "paper_config": {
+          "decline_option": true,
+          "decline_aware": true,
+          "m1_guard": false
+        },
+        "test_half_paper_config": {
+          "config": {
+            "decline_option": true,
+            "decline_aware": true,
+            "m1_guard": false
+          },
+          "n": 120,
+          "A": 0.141667,
+          "B": 0.133333,
+          "escalation_rate": 0.091667,
+          "delta": {
+            "point": 0.008333,
+            "lo": 0.0,
+            "hi": 0.025,
+            "excludes_0": false,
+            "draws": 2000,
+            "seed": 42,
+            "n": 120
+          }
+        },
+        "configs_differ": false,
+        "paper_reported_full_set": {
+          "file": "results/sources/bfcl/bfcl_irrelevance_stage3_gemma4_12b_a1_results.json",
+          "n": 240,
+          "A": 0.1375,
+          "B": 0.129167
+        }
+      },
+      "gemma4_e4b": {
+        "frozen_config": {
+          "decline_option": true,
+          "decline_aware": true,
+          "m1_guard": false
+        },
+        "test_half_frozen": {
+          "config": {
+            "decline_option": true,
+            "decline_aware": true,
+            "m1_guard": false
+          },
+          "n": 120,
+          "A": 0.358333,
+          "B": 0.25,
+          "escalation_rate": 0.3,
+          "delta": {
+            "point": 0.108333,
+            "lo": 0.058333,
+            "hi": 0.166667,
+            "excludes_0": true,
+            "draws": 2000,
+            "seed": 42,
+            "n": 120
+          }
+        },
+        "paper_config": {
+          "decline_option": true,
+          "decline_aware": false,
+          "m1_guard": false
+        },
+        "test_half_paper_config": {
+          "config": {
+            "decline_option": true,
+            "decline_aware": false,
+            "m1_guard": false
+          },
+          "n": 120,
+          "A": 0.358333,
+          "B": 0.25,
+          "escalation_rate": 0.9,
+          "delta": {
+            "point": 0.108333,
+            "lo": 0.058333,
+            "hi": 0.166667,
+            "excludes_0": true,
+            "draws": 2000,
+            "seed": 42,
+            "n": 120
+          }
+        },
+        "configs_differ": true,
+        "paper_reported_full_set": {
+          "file": "results/sources/bfcl/bfcl_irrelevance_stage3_gemma4_e4b_results.json",
+          "n": 240,
+          "A": 0.370833,
+          "B": 0.258333
+        }
+      },
+      "llama3b": {
+        "frozen_config": {
+          "decline_option": false,
+          "decline_aware": true,
+          "m1_guard": false
+        },
+        "test_half_frozen": {
+          "config": {
+            "decline_option": false,
+            "decline_aware": true,
+            "m1_guard": false
+          },
+          "n": 120,
+          "A": 0.241667,
+          "B": 0.241667,
+          "escalation_rate": 0.175,
+          "delta": {
+            "point": 0.0,
+            "lo": 0.0,
+            "hi": 0.0,
+            "excludes_0": false,
+            "draws": 2000,
+            "seed": 42,
+            "n": 120
+          }
+        },
+        "paper_config": {
+          "decline_option": true,
+          "decline_aware": true,
+          "m1_guard": false
+        },
+        "test_half_paper_config": {
+          "config": {
+            "decline_option": true,
+            "decline_aware": true,
+            "m1_guard": false
+          },
+          "n": 120,
+          "A": 0.241667,
+          "B": 0.233333,
+          "escalation_rate": 0.175,
+          "delta": {
+            "point": 0.008333,
+            "lo": 0.0,
+            "hi": 0.025,
+            "excludes_0": false,
+            "draws": 2000,
+            "seed": 42,
+            "n": 120
+          }
+        },
+        "configs_differ": true,
+        "paper_reported_full_set": {
+          "file": "results/sources/bfcl/bfcl_irrelevance_stage3_llama3b_a1_results.json",
+          "n": 240,
+          "A": 0.229167,
+          "B": 0.225
+        }
+      },
+      "qwen35_08b": {
+        "frozen_config": {
+          "decline_option": false,
+          "decline_aware": true,
+          "m1_guard": false
+        },
+        "test_half_frozen": {
+          "config": {
+            "decline_option": false,
+            "decline_aware": true,
+            "m1_guard": false
+          },
+          "n": 120,
+          "A": 0.533333,
+          "B": 0.525,
+          "escalation_rate": 0.608333,
+          "delta": {
+            "point": 0.008333,
+            "lo": -0.016667,
+            "hi": 0.033333,
+            "excludes_0": false,
+            "draws": 2000,
+            "seed": 42,
+            "n": 120
+          }
+        },
+        "paper_config": {
+          "decline_option": true,
+          "decline_aware": true,
+          "m1_guard": false
+        },
+        "test_half_paper_config": {
+          "config": {
+            "decline_option": true,
+            "decline_aware": true,
+            "m1_guard": false
+          },
+          "n": 120,
+          "A": 0.533333,
+          "B": 0.525,
+          "escalation_rate": 0.608333,
+          "delta": {
+            "point": 0.008333,
+            "lo": -0.016667,
+            "hi": 0.041667,
+            "excludes_0": false,
+            "draws": 2000,
+            "seed": 42,
+            "n": 120
+          }
+        },
+        "configs_differ": true,
+        "paper_reported_full_set": {
+          "file": "results/sources/bfcl/bfcl_irrelevance_stage3_qwen35_08b_a1_results.json",
+          "n": 240,
+          "A": 0.583333,
+          "B": 0.579167
+        }
+      }
+    }
+  }
+}

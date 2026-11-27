@@ -1,0 +1,243 @@
+{
+  "provenance": {
+    "script": "scripts/analysis/a2t_vocab_size_sweep.py",
+    "argv": [
+      "scripts/analysis/a2t_vocab_size_sweep.py"
+    ],
+    "purpose": "Dose-response: vocabulary material-pool size -> condition-B exact match, test-400 and all completions held fixed. Motivates the test/dev/expansion split boundary as a measured near-saturation point, not an assumed one.",
+    "test_set": "results/sources/a2t/a2t_tier2_parametric_gold.json (reported test-400, unchanged)",
+    "eligible_material_pool": 2360,
+    "seeds": [
+      11,
+      23,
+      42
+    ],
+    "gpu_calls": 0,
+    "date": "2026-08-24"
+  },
+  "condition_A_em": {
+    "qwen35_9b": 0.355,
+    "gemma4_12b": 0.3225,
+    "gemma4_e4b": 0.3025,
+    "llama3b": 0.37,
+    "qwen35_08b": 0.0125
+  },
+  "points": [
+    {
+      "material_n": 100,
+      "vocab_keys_mean": 86.0,
+      "em_A": {
+        "qwen35_9b": 0.3117,
+        "gemma4_12b": 0.3117,
+        "gemma4_e4b": 0.2975,
+        "llama3b": 0.3283,
+        "qwen35_08b": 0.0125
+      },
+      "em_B": {
+        "qwen35_9b": 0.3583,
+        "gemma4_12b": 0.3667,
+        "gemma4_e4b": 0.3758,
+        "llama3b": 0.3633,
+        "qwen35_08b": 0.1675
+      }
+    },
+    {
+      "material_n": 200,
+      "vocab_keys_mean": 101.7,
+      "em_A": {
+        "qwen35_9b": 0.3358,
+        "gemma4_12b": 0.3125,
+        "gemma4_e4b": 0.2975,
+        "llama3b": 0.3517,
+        "qwen35_08b": 0.0125
+      },
+      "em_B": {
+        "qwen35_9b": 0.3825,
+        "gemma4_12b": 0.3683,
+        "gemma4_e4b": 0.3775,
+        "llama3b": 0.3683,
+        "qwen35_08b": 0.1675
+      }
+    },
+    {
+      "material_n": 400,
+      "vocab_keys_mean": 115.3,
+      "em_A": {
+        "qwen35_9b": 0.3433,
+        "gemma4_12b": 0.3158,
+        "gemma4_e4b": 0.2983,
+        "llama3b": 0.3583,
+        "qwen35_08b": 0.0125
+      },
+      "em_B": {
+        "qwen35_9b": 0.39,
+        "gemma4_12b": 0.3717,
+        "gemma4_e4b": 0.3792,
+        "llama3b": 0.37,
+        "qwen35_08b": 0.1675
+      }
+    },
+    {
+      "material_n": 600,
+      "vocab_keys_mean": 127.3,
+      "em_A": {
+        "qwen35_9b": 0.3433,
+        "gemma4_12b": 0.3158,
+        "gemma4_e4b": 0.2983,
+        "llama3b": 0.3583,
+        "qwen35_08b": 0.0125
+      },
+      "em_B": {
+        "qwen35_9b": 0.3917,
+        "gemma4_12b": 0.3725,
+        "gemma4_e4b": 0.3808,
+        "llama3b": 0.37,
+        "qwen35_08b": 0.1675
+      }
+    },
+    {
+      "material_n": 800,
+      "vocab_keys_mean": 135.0,
+      "em_A": {
+        "qwen35_9b": 0.35,
+        "gemma4_12b": 0.3167,
+        "gemma4_e4b": 0.2983,
+        "llama3b": 0.365,
+        "qwen35_08b": 0.0125
+      },
+      "em_B": {
+        "qwen35_9b": 0.4008,
+        "gemma4_12b": 0.375,
+        "gemma4_e4b": 0.3833,
+        "llama3b": 0.3725,
+        "qwen35_08b": 0.1675
+      }
+    },
+    {
+      "material_n": 1000,
+      "vocab_keys_mean": 139.7,
+      "em_A": {
+        "qwen35_9b": 0.3508,
+        "gemma4_12b": 0.3175,
+        "gemma4_e4b": 0.2992,
+        "llama3b": 0.3658,
+        "qwen35_08b": 0.0125
+      },
+      "em_B": {
+        "qwen35_9b": 0.4017,
+        "gemma4_12b": 0.3758,
+        "gemma4_e4b": 0.3842,
+        "llama3b": 0.3733,
+        "qwen35_08b": 0.1675
+      }
+    },
+    {
+      "material_n": 1200,
+      "vocab_keys_mean": 143.7,
+      "em_A": {
+        "qwen35_9b": 0.3508,
+        "gemma4_12b": 0.3175,
+        "gemma4_e4b": 0.2992,
+        "llama3b": 0.3658,
+        "qwen35_08b": 0.0125
+      },
+      "em_B": {
+        "qwen35_9b": 0.4025,
+        "gemma4_12b": 0.3767,
+        "gemma4_e4b": 0.385,
+        "llama3b": 0.3742,
+        "qwen35_08b": 0.1675
+      }
+    },
+    {
+      "material_n": 1500,
+      "vocab_keys_mean": 152.3,
+      "em_A": {
+        "qwen35_9b": 0.3517,
+        "gemma4_12b": 0.3192,
+        "gemma4_e4b": 0.3,
+        "llama3b": 0.3667,
+        "qwen35_08b": 0.0125
+      },
+      "em_B": {
+        "qwen35_9b": 0.4058,
+        "gemma4_12b": 0.3808,
+        "gemma4_e4b": 0.3875,
+        "llama3b": 0.3742,
+        "qwen35_08b": 0.1675
+      }
+    },
+    {
+      "material_n": 1750,
+      "vocab_keys_mean": 158.3,
+      "em_A": {
+        "qwen35_9b": 0.3525,
+        "gemma4_12b": 0.32,
+        "gemma4_e4b": 0.3008,
+        "llama3b": 0.3675,
+        "qwen35_08b": 0.0125
+      },
+      "em_B": {
+        "qwen35_9b": 0.4075,
+        "gemma4_12b": 0.3825,
+        "gemma4_e4b": 0.3883,
+        "llama3b": 0.375,
+        "qwen35_08b": 0.1675
+      }
+    },
+    {
+      "material_n": 1960,
+      "vocab_keys_mean": 162.0,
+      "em_A": {
+        "qwen35_9b": 0.3533,
+        "gemma4_12b": 0.3208,
+        "gemma4_e4b": 0.3017,
+        "llama3b": 0.3683,
+        "qwen35_08b": 0.0125
+      },
+      "em_B": {
+        "qwen35_9b": 0.41,
+        "gemma4_12b": 0.385,
+        "gemma4_e4b": 0.3892,
+        "llama3b": 0.3758,
+        "qwen35_08b": 0.1675
+      }
+    },
+    {
+      "material_n": 2160,
+      "vocab_keys_mean": 165.3,
+      "em_A": {
+        "qwen35_9b": 0.355,
+        "gemma4_12b": 0.3217,
+        "gemma4_e4b": 0.3025,
+        "llama3b": 0.37,
+        "qwen35_08b": 0.0125
+      },
+      "em_B": {
+        "qwen35_9b": 0.4125,
+        "gemma4_12b": 0.3867,
+        "gemma4_e4b": 0.39,
+        "llama3b": 0.3775,
+        "qwen35_08b": 0.1675
+      }
+    },
+    {
+      "material_n": 2360,
+      "vocab_keys_mean": 168.0,
+      "em_A": {
+        "qwen35_9b": 0.355,
+        "gemma4_12b": 0.3225,
+        "gemma4_e4b": 0.3025,
+        "llama3b": 0.37,
+        "qwen35_08b": 0.0125
+      },
+      "em_B": {
+        "qwen35_9b": 0.4125,
+        "gemma4_12b": 0.3875,
+        "gemma4_e4b": 0.39,
+        "llama3b": 0.3775,
+        "qwen35_08b": 0.1675
+      }
+    }
+  ]
+}

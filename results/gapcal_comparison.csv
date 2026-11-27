@@ -1,0 +1,12 @@
+# 중심 정렬 6전략 비교 (표 3.7 정본)
+# 생성: cikm2026/final/scripts/reproduce_gapcal_comparison.py  (2026-08-12 로컬 재실행)
+# 설정: MSCOCO Karpathy val5k, CLIP-B/32(d=512), IVFRaBitQFastScan,
+#       정답 = 원본(비이동) 임베딩에 대한 정확 내적 top-100
+# 로그 원본: /tmp/gapcal_run.log
+variant,apply_time,apply_side,ti_r10,ti_r100,it_r10,it_r100
+Vanilla,none,none,0.3953,0.5701,0.2826,0.4940
+MeanShift-Q,query,query,0.3732,0.5344,0.2974,0.4908
+PMC alpha=1,build,db,0.4551,0.6232,0.3843,0.6032
+Center-DB,build,db,0.2982,0.4716,0.3601,0.5827
+Center-Both,build+query,both,0.4270,0.5803,0.4763,0.6402
+Sanity(==PMC),build,db,0.4551,0.6232,0.3843,0.6032

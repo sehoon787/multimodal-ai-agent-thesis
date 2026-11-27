@@ -1,0 +1,14 @@
+{
+  "draw_method": "numpy.random.default_rng(42).standard_normal(dim), scaled to the pmc_primary gap norm",
+  "rng_seed": 42,
+  "direction_norm": 0.8242509365081786,
+  "pmc_primary_gap_norm": 0.8242509365081787,
+  "cosine_to_pmc_primary_gap": 0.022889342821980137,
+  "alpha": 1.0,
+  "build_seconds": 0.03898720799770672,
+  "faiss": "1.13.2",
+  "nlist": 71,
+  "index_seed": 42,
+  "index_path": "/Volumes/Barracuda/pmc_sharp_e2e/indexes/pmc_randdir.faiss",
+  "index_sha256": "59b8cbad24a35e38460e251370ad97088db285a01407499e973a1c3ab63bbe88"
+}

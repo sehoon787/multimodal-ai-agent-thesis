@@ -1,0 +1,56 @@
+{
+  "provenance": {
+    "script": "scripts/bfcl_stage3.py",
+    "argv": [
+      "scripts/bfcl_stage3.py",
+      "--category",
+      "irrelevance",
+      "--a-out",
+      "results/bfcl/gpu_outputs/out_bfcl_irrelevance_qwen35_08b.jsonl",
+      "--b-out",
+      "results/bfcl/gpu_outputs/out_bfcl_irrelevance_a2_qwen35_08b.jsonl",
+      "--model-id",
+      "Qwen/Qwen3.5-0.8B",
+      "--arm",
+      "qwen35_08b",
+      "--decline-aware"
+    ],
+    "track": "bfcl_irrelevance",
+    "arm": "qwen35_08b",
+    "model_id": "Qwen/Qwen3.5-0.8B",
+    "git_rev": "1363c281",
+    "n": 240,
+    "official_scoring": "gorilla bfcl_eval AST checker (faithful port) — our number IS official",
+    "gates": "V2-A1 gate (decline_aware=True): a no-call gated on 'unparseable' ALONE is treated as a legitimate decline and NOT escalated -- scored OFFLINE from the same A2-prompt B generation, no new GPU calls",
+    "m1_edit_acceptance_guard": false,
+    "generation": "GPU batch, greedy do_sample=False"
+  },
+  "category": "irrelevance",
+  "escalation": {
+    "n": 158,
+    "rate": 0.658333
+  },
+  "false_call_rate_A": 0.583333,
+  "false_call_rate_B": 0.579167,
+  "restraint_delta_A_minus_B": {
+    "point": 0.004167,
+    "lo": -0.008333,
+    "hi": 0.020833,
+    "excludes_0": false,
+    "draws": 2000,
+    "seed": 42,
+    "n": 240
+  },
+  "escalation_split": {
+    "A_declined": {
+      "n": 100,
+      "escalated": 29,
+      "rate": 0.29
+    },
+    "A_called": {
+      "n": 140,
+      "escalated": 129,
+      "rate": 0.921429
+    }
+  }
+}

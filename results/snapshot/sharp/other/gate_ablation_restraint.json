@@ -1,0 +1,420 @@
+{
+  "provenance": {
+    "script": "scripts/_analysis_gate_ablation_restraint.py",
+    "command": "python3 scripts/_analysis_gate_ablation_restraint.py",
+    "argv": [
+      "scripts/_analysis_gate_ablation_restraint.py"
+    ],
+    "git_rev": "d27aef8f",
+    "track": "bfcl_irrelevance",
+    "arm": "qwen35_9b",
+    "model_id": "Qwen/Qwen3.5-9B",
+    "n": 240,
+    "gpu": "NONE — read-back only. No GPU, no new LLM inference, no new generation. Every completion consumed here was already frozen on disk.",
+    "inputs": {
+      "gold": "results/bfcl/bfcl_irrelevance_gold.json",
+      "condition_A": "results/bfcl/gpu_outputs/out_bfcl_irrelevance.jsonl",
+      "condition_B_escalation": "results/bfcl/gpu_outputs/out_bfcl_irrelevance_a2_escalation.jsonl",
+      "nbest_cache": "cache path from vab.BfclTrack('irrelevance').nbest_cache_path(uid)",
+      "reference_artefact": "results/bfcl/bfcl_irrelevance_stage3_qwen35_9b_results.json"
+    },
+    "gates": "V2-A2 escalation SET (decline_aware=False), M1 edit-acceptance guard OFF — the canonical qwen35_9b irrelevance configuration",
+    "metric": "false-call rate = vab_official.bfcl_emits_call (1 = emitted a valid call where the gold action is DECLINE); LOWER IS BETTER. restraint delta = A - B (positive = the harness declines more than the baseline).",
+    "method": "Offline gate-subset replay. should_escalate's reason list is a UNION over the three gate predicates, so R(subset) ⊆ R(full); the frozen B file covers R(full) exactly, hence every subset policy is scorable with no new generation. For each subset: B where that subset escalates, A elsewhere (scripts/bfcl_stage3.py::_effective_b semantics), re-scored with the official BFCL AST checker.",
+    "bootstrap": "vab.bootstrap_delta — paired per-utterance, 2000 resamples, seed 42, 95% percentile interval; identical function and parameters to every other CI in the paper.",
+    "seed": 42,
+    "companion": "results/gate_policy_baselines.json (same 7 combinations on the VAB whole-call ACCURACY axis, n=400)"
+  },
+  "verification": {
+    "n_gold": 240,
+    "n_condition_A_outputs": 240,
+    "n_frozen_B_completions": 225,
+    "n_full_gate": 225,
+    "full_gate_equals_frozen_B_keys": true,
+    "triple_combo_equals_should_escalate": true,
+    "monotone_all_subsets_within_full": true,
+    "n_subset_utterances_missing_a_B_completion": {
+      "schema_only": 0,
+      "grounding_only": 0,
+      "consensus_only": 0,
+      "schema+grounding": 0,
+      "schema+consensus": 0,
+      "grounding+consensus": 0,
+      "full_schema+grounding+consensus": 0
+    },
+    "gate_reason_union_evidence": "src/experiments/vab.py::should_escalate builds `reasons` as a union over the three independent predicates (schema_violations / grounding_report['ungrounded'] / partially-supported 'contested' args) and returns escalate=bool(reasons); the escalation prompt (build_escalation_prompt) does not receive the reasons, so B's completion is invariant to which subset fired."
+  },
+  "sanity_checks": {
+    "reference_file": "results/bfcl/bfcl_irrelevance_stage3_qwen35_9b_results.json",
+    "full_gate_false_call_rate_B": {
+      "expected": 0.216667,
+      "got": 0.216667,
+      "pass": true
+    },
+    "full_gate_restraint_delta_point": {
+      "expected": 0.270833,
+      "got": 0.270833,
+      "pass": true
+    },
+    "full_gate_restraint_delta_ci": {
+      "expected": [
+        0.216667,
+        0.333333
+      ],
+      "got": [
+        0.216667,
+        0.333333
+      ],
+      "pass": true
+    },
+    "A_only_false_call_rate": {
+      "expected": 0.4875,
+      "got": 0.4875,
+      "pass": true
+    },
+    "full_gate_escalation_n": {
+      "expected": 225,
+      "got": 225,
+      "pass": true
+    },
+    "monotonicity": {
+      "expected": true,
+      "got": true,
+      "pass": true
+    },
+    "no_missing_B_completions": {
+      "expected": 0,
+      "got": 0,
+      "pass": true
+    },
+    "all_pass": true
+  },
+  "policies": {
+    "A_1best_no_gate": {
+      "n": 240,
+      "n_escalated": 0,
+      "escalation_rate": 0.0,
+      "false_call_rate_A": 0.4875,
+      "false_call_rate_B": 0.4875,
+      "restraint_delta_A_minus_B": {
+        "point": 0.0,
+        "lo": 0.0,
+        "hi": 0.0,
+        "excludes_0": false,
+        "draws": 2000,
+        "seed": 42,
+        "n": 240
+      },
+      "restraint_edits": {
+        "declines_gained": 0,
+        "calls_manufactured": 0,
+        "outcome_changing_edits": 0,
+        "precision_at_edit": null
+      },
+      "escalation_split": {
+        "A_declined": {
+          "n": 123,
+          "escalated": 0,
+          "rate": 0.0
+        },
+        "A_called": {
+          "n": 117,
+          "escalated": 0,
+          "rate": 0.0
+        }
+      },
+      "adjudication_calls": 0,
+      "total_llm_calls_per_utt": 1.0
+    },
+    "sharp_gate_full": {
+      "n": 240,
+      "n_escalated": 225,
+      "escalation_rate": 0.9375,
+      "false_call_rate_A": 0.4875,
+      "false_call_rate_B": 0.216667,
+      "restraint_delta_A_minus_B": {
+        "point": 0.270833,
+        "lo": 0.216667,
+        "hi": 0.333333,
+        "excludes_0": true,
+        "draws": 2000,
+        "seed": 42,
+        "n": 240
+      },
+      "restraint_edits": {
+        "declines_gained": 68,
+        "calls_manufactured": 3,
+        "outcome_changing_edits": 71,
+        "precision_at_edit": 0.957746
+      },
+      "escalation_split": {
+        "A_declined": {
+          "n": 123,
+          "escalated": 123,
+          "rate": 1.0
+        },
+        "A_called": {
+          "n": 117,
+          "escalated": 102,
+          "rate": 0.871795
+        }
+      },
+      "adjudication_calls": 225,
+      "total_llm_calls_per_utt": 1.9375
+    }
+  },
+  "ablations": {
+    "schema_only": {
+      "n": 240,
+      "n_escalated": 125,
+      "escalation_rate": 0.520833,
+      "false_call_rate_A": 0.4875,
+      "false_call_rate_B": 0.491667,
+      "restraint_delta_A_minus_B": {
+        "point": -0.004167,
+        "lo": -0.020833,
+        "hi": 0.0125,
+        "excludes_0": false,
+        "draws": 2000,
+        "seed": 42,
+        "n": 240
+      },
+      "restraint_edits": {
+        "declines_gained": 2,
+        "calls_manufactured": 3,
+        "outcome_changing_edits": 5,
+        "precision_at_edit": 0.4
+      },
+      "escalation_split": {
+        "A_declined": {
+          "n": 123,
+          "escalated": 123,
+          "rate": 1.0
+        },
+        "A_called": {
+          "n": 117,
+          "escalated": 2,
+          "rate": 0.017094
+        }
+      },
+      "adjudication_calls": 125,
+      "total_llm_calls_per_utt": 1.520833
+    },
+    "grounding_only": {
+      "n": 240,
+      "n_escalated": 104,
+      "escalation_rate": 0.433333,
+      "false_call_rate_A": 0.4875,
+      "false_call_rate_B": 0.233333,
+      "restraint_delta_A_minus_B": {
+        "point": 0.254167,
+        "lo": 0.2,
+        "hi": 0.3125,
+        "excludes_0": true,
+        "draws": 2000,
+        "seed": 42,
+        "n": 240
+      },
+      "restraint_edits": {
+        "declines_gained": 63,
+        "calls_manufactured": 2,
+        "outcome_changing_edits": 65,
+        "precision_at_edit": 0.969231
+      },
+      "escalation_split": {
+        "A_declined": {
+          "n": 123,
+          "escalated": 11,
+          "rate": 0.089431
+        },
+        "A_called": {
+          "n": 117,
+          "escalated": 93,
+          "rate": 0.794872
+        }
+      },
+      "adjudication_calls": 104,
+      "total_llm_calls_per_utt": 1.433333
+    },
+    "consensus_only": {
+      "n": 240,
+      "n_escalated": 21,
+      "escalation_rate": 0.0875,
+      "false_call_rate_A": 0.4875,
+      "false_call_rate_B": 0.445833,
+      "restraint_delta_A_minus_B": {
+        "point": 0.041667,
+        "lo": 0.020833,
+        "hi": 0.066667,
+        "excludes_0": true,
+        "draws": 2000,
+        "seed": 42,
+        "n": 240
+      },
+      "restraint_edits": {
+        "declines_gained": 10,
+        "calls_manufactured": 0,
+        "outcome_changing_edits": 10,
+        "precision_at_edit": 1.0
+      },
+      "escalation_split": {
+        "A_declined": {
+          "n": 123,
+          "escalated": 3,
+          "rate": 0.02439
+        },
+        "A_called": {
+          "n": 117,
+          "escalated": 18,
+          "rate": 0.153846
+        }
+      },
+      "adjudication_calls": 21,
+      "total_llm_calls_per_utt": 1.0875
+    },
+    "schema+grounding": {
+      "n": 240,
+      "n_escalated": 216,
+      "escalation_rate": 0.9,
+      "false_call_rate_A": 0.4875,
+      "false_call_rate_B": 0.2375,
+      "restraint_delta_A_minus_B": {
+        "point": 0.25,
+        "lo": 0.195833,
+        "hi": 0.308333,
+        "excludes_0": true,
+        "draws": 2000,
+        "seed": 42,
+        "n": 240
+      },
+      "restraint_edits": {
+        "declines_gained": 63,
+        "calls_manufactured": 3,
+        "outcome_changing_edits": 66,
+        "precision_at_edit": 0.954545
+      },
+      "escalation_split": {
+        "A_declined": {
+          "n": 123,
+          "escalated": 123,
+          "rate": 1.0
+        },
+        "A_called": {
+          "n": 117,
+          "escalated": 93,
+          "rate": 0.794872
+        }
+      },
+      "adjudication_calls": 216,
+      "total_llm_calls_per_utt": 1.9
+    },
+    "schema+consensus": {
+      "n": 240,
+      "n_escalated": 143,
+      "escalation_rate": 0.595833,
+      "false_call_rate_A": 0.4875,
+      "false_call_rate_B": 0.45,
+      "restraint_delta_A_minus_B": {
+        "point": 0.0375,
+        "lo": 0.008333,
+        "hi": 0.070833,
+        "excludes_0": true,
+        "draws": 2000,
+        "seed": 42,
+        "n": 240
+      },
+      "restraint_edits": {
+        "declines_gained": 12,
+        "calls_manufactured": 3,
+        "outcome_changing_edits": 15,
+        "precision_at_edit": 0.8
+      },
+      "escalation_split": {
+        "A_declined": {
+          "n": 123,
+          "escalated": 123,
+          "rate": 1.0
+        },
+        "A_called": {
+          "n": 117,
+          "escalated": 20,
+          "rate": 0.17094
+        }
+      },
+      "adjudication_calls": 143,
+      "total_llm_calls_per_utt": 1.595833
+    },
+    "grounding+consensus": {
+      "n": 240,
+      "n_escalated": 113,
+      "escalation_rate": 0.470833,
+      "false_call_rate_A": 0.4875,
+      "false_call_rate_B": 0.2125,
+      "restraint_delta_A_minus_B": {
+        "point": 0.275,
+        "lo": 0.220833,
+        "hi": 0.333333,
+        "excludes_0": true,
+        "draws": 2000,
+        "seed": 42,
+        "n": 240
+      },
+      "restraint_edits": {
+        "declines_gained": 68,
+        "calls_manufactured": 2,
+        "outcome_changing_edits": 70,
+        "precision_at_edit": 0.971429
+      },
+      "escalation_split": {
+        "A_declined": {
+          "n": 123,
+          "escalated": 11,
+          "rate": 0.089431
+        },
+        "A_called": {
+          "n": 117,
+          "escalated": 102,
+          "rate": 0.871795
+        }
+      },
+      "adjudication_calls": 113,
+      "total_llm_calls_per_utt": 1.470833
+    },
+    "full_schema+grounding+consensus": {
+      "n": 240,
+      "n_escalated": 225,
+      "escalation_rate": 0.9375,
+      "false_call_rate_A": 0.4875,
+      "false_call_rate_B": 0.216667,
+      "restraint_delta_A_minus_B": {
+        "point": 0.270833,
+        "lo": 0.216667,
+        "hi": 0.333333,
+        "excludes_0": true,
+        "draws": 2000,
+        "seed": 42,
+        "n": 240
+      },
+      "restraint_edits": {
+        "declines_gained": 68,
+        "calls_manufactured": 3,
+        "outcome_changing_edits": 71,
+        "precision_at_edit": 0.957746
+      },
+      "escalation_split": {
+        "A_declined": {
+          "n": 123,
+          "escalated": 123,
+          "rate": 1.0
+        },
+        "A_called": {
+          "n": 117,
+          "escalated": 102,
+          "rate": 0.871795
+        }
+      },
+      "adjudication_calls": 225,
+      "total_llm_calls_per_utt": 1.9375
+    }
+  }
+}
